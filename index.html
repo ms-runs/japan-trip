@@ -1469,6 +1469,7 @@ function adopt(row) {
   trip = normalize(row.trip) || trip;
   sync.base = row.saved_at; sync.dirty = false;
   writeLocal(); writeSync(); renderAll(); setStatus('synced');
+  FILES.warm();
 }
 async function push() {
   sync.timer = null;
@@ -1503,6 +1504,7 @@ async function initRemote() {
     else { if (sync.dirty) toast('Newer shared changes replaced edits made while offline.'); adopt(row); }
   } catch (e) { console.warn(e); setStatus('offline'); }
   mergeSeeds();
+  FILES.warm(); addEventListener('online', () => FILES.warm());
   setInterval(poll, 15000);
   addEventListener('focus', poll);
   loadBudget(); setInterval(loadBudget, 15000); addEventListener('focus', loadBudget);
@@ -1807,18 +1809,32 @@ const idb = () => new Promise((ok, fail) => { const r = indexedDB.open('japanTri
 const idbDo = (mode, fn) => idb().then(db => new Promise((ok, fail) => { const tx = db.transaction('files', mode), req = fn(tx.objectStore('files')); tx.oncomplete = () => ok(req?.result); tx.onerror = () => fail(tx.error); }));
 const toB64 = buf => { let s = '', a = new Uint8Array(buf); for (let i = 0; i < a.length; i += 0x8000) s += String.fromCharCode(...a.subarray(i, i + 0x8000)); return btoa(s); };
 const fromB64 = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
+// Every phone keeps its own copy of each booking PDF in this browser (IndexedDB), so a booking opens with no signal.
+// When the plan is shared, the copy in Supabase is the one everyone gets; each phone fetches it once and keeps it.
 const FILES = {
+  local: id => idbDo('readonly', st => st.get(id)).then(r => r ? new Blob([r.data], {type: 'application/pdf'}) : null).catch(() => null),
   async put(id, name, buf) {
     if (!REMOTE) return idbDo('readwrite', st => st.put({name, data: buf}, id));
     if (sync.foreign) throw new Error('this share code belongs to another trip.');
     const ok = await rpc('save_file', {p_key: TRIP_KEY, p_id: id, p_name: name, p_type: 'application/pdf', p_data: toB64(buf)});
     if (ok !== true) throw new Error('The shared plan must be saved before files can be added.');
+    idbDo('readwrite', st => st.put({name, data: buf}, id)).catch(() => {});
   },
   async get(id) {
-    if (!REMOTE) { const r = await idbDo('readonly', st => st.get(id)); return r ? new Blob([r.data], {type: 'application/pdf'}) : null; }
-    const [r] = await rpc('get_file', {p_key: TRIP_KEY, p_id: id}); return r ? new Blob([fromB64(r.data)], {type: 'application/pdf'}) : null;
+    const mine = await FILES.local(id); if (mine || !REMOTE) return mine;
+    const [r] = await rpc('get_file', {p_key: TRIP_KEY, p_id: id}); if (!r) return null;
+    const bytes = fromB64(r.data); idbDo('readwrite', st => st.put({name: r.name || id, data: bytes.buffer}, id)).catch(() => {});
+    return new Blob([bytes], {type: 'application/pdf'});
   },
-  async del(id) { if (!REMOTE) return idbDo('readwrite', st => st.delete(id)); await rpc('delete_file', {p_key: TRIP_KEY, p_id: id}); },
+  async del(id) { idbDo('readwrite', st => st.delete(id)).catch(() => {}); if (REMOTE) await rpc('delete_file', {p_key: TRIP_KEY, p_id: id}); },
+  // Copy every booking PDF to this phone while there is a connection. Quiet and one at a time; failures retry on the next sync.
+  async warm() {
+    if (!REMOTE || sync.foreign || FILES.busy || !navigator.onLine) return;
+    FILES.busy = true;
+    try { for (const b of trip.bookings) if (b.fileId && !(await FILES.local(b.fileId))) await FILES.get(b.fileId); }
+    catch (e) { console.warn('Could not copy a booking PDF to this phone yet.', e); }
+    finally { FILES.busy = false; }
+  },
 };
 
 // Upload queue → read → review dialog → save
@@ -3512,6 +3528,9 @@ if (REMOTE) initRemote(); else mergeSeeds();
 setPage(tripToday().state === 'in' && (!view.page || view.page === 'plan') ? 'today' : ['today', 'ideas', 'changes', 'checklist', 'budget'].includes(view.page) ? view.page : 'plan');
 addEventListener('focus', renderToday); document.addEventListener('visibilitychange', () => { if (!document.hidden) renderToday(); });
 runChecks().then(R => $('#checks-btn').dataset.state = checksState(R));
+// Offline start: sw.js keeps the page and fonts on this phone. Needs https (GitHub Pages) and is skipped in embeds.
+if ('serviceWorker' in navigator && /^https?:$/.test(location.protocol) && !document.documentElement.classList.contains('embedded'))
+  addEventListener('load', () => navigator.serviceWorker.register('sw.js').catch(e => console.warn('Offline start unavailable:', e)));
 </script>
 </body>
 </html>
