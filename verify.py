@@ -199,6 +199,8 @@ with sync_playwright() as p:
     print("\n5. Playback, copy/load")
     pg.click("[data-action=step][data-d='1']"); pg.click("[data-action=step][data-d='1']")
     check("day marker shown and label reads day 2", T(pg, "document.querySelectorAll('#pins .bob').length") == 1 and "Day 2" in pg.inner_text("#day-label"), pg.inner_text("#day-label"))
+    check("playback marker adds no second stop number", T(pg, "document.querySelectorAll('#pins .bob text').length") == 0)
+    check("the map key starts folded", T(pg, "document.querySelector('#legend').classList.contains('min')"))
     exported = T(pg, "JSON.stringify(trip)")
     T(pg, "trip.stops[2].nights = 9; save(); renderAll()")
     pg.click("[data-action=import]"); pg.fill("#import-text", exported); pg.click("#import-dlg button[value=load]"); pg.wait_for_timeout(200)
