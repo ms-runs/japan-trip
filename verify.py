@@ -400,7 +400,7 @@ with sync_playwright() as p:
     check("it shows under Latest and in settle-up straight away", "ramen" in pg.inner_text(".qx-recent") and "Vid" in pg.inner_text("#budget"))
     pg.locator("#toast button").click(); pg.wait_for_timeout(200)
     check("Undo in the toast removes it", T(pg, "budget.lines.filter(l => l.quick).length") == 0)
-    pg.fill("#qx-amount", "3000"); pg.locator("input[name=qx-split][value=Sam]").evaluate("e => e.click()"); pg.locator("input[name=qx-cat][value=transport]").evaluate("e => e.click()"); pg.locator("input[name=qx-cur][value=GBP]").evaluate("e => e.click()")
+    pg.fill("#qx-amount", "3000"); pg.select_option("select[name=qx-split]", "Sam"); pg.select_option("select[name=qx-cat]", "transport"); pg.locator("input[name=qx-cur][value=GBP]").evaluate("e => e.click()")
     pg.click(".qx-go"); pg.wait_for_timeout(300)
     q = T(pg, "budget.lines.filter(l => l.quick)")
     check("'Just Sam', Travel and £ are respected; blank 'what' falls back to the type", len(q) == 1 and q[0]["split"] == "Sam" and q[0]["cat"] == "transport" and q[0]["cur"] == "GBP" and q[0]["item"] == "Trains and local transport", str(q))
