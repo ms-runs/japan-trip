@@ -24,17 +24,18 @@ if (matchMedia('(display-mode: standalone)').matches || navigator.standalone) do
   /* One radius scale: small controls, cards, panels. Pills stay 99px, avatars 50%. */
   --r-sm:4px;--r-md:8px;--r-lg:12px;--r-xl:16px;}
 *{box-sizing:border-box;margin:0;padding:0}
-body{font:14px/1.45 'DM Sans',system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;height:100dvh}
+body{font:14px/1.45 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',system-ui,sans-serif;color:var(--ink);background:var(--paper);display:flex;flex-direction:column;height:100dvh}
 button,input,select,textarea{font:inherit;color:inherit}
 button{cursor:pointer}
 :focus-visible{outline:2px solid var(--accent);outline-offset:2px}
+header :focus-visible,.tabs :focus-visible{outline-color:var(--paper)}
 input,select,textarea{border:1px solid var(--line2);border-radius:var(--r-sm);background:#fff;padding:6px 8px;font-size:12.5px}
 
 header{display:flex;align-items:center;gap:14px;padding:9px 16px;padding-top:max(9px,env(safe-area-inset-top));background:var(--ink);color:var(--paper);flex-wrap:wrap}
-.logo{font:600 18px 'Shippori Mincho',serif;letter-spacing:.03em}
-.logo small{opacity:.45;font-size:12px;margin-left:6px}
-#trip-summary{font:600 15px 'Shippori Mincho',serif;font-variant-numeric:tabular-nums}
-#trip-summary small{font:400 11px 'DM Sans',sans-serif;opacity:.6;margin-left:6px}
+.logo{font:600 18px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;letter-spacing:.03em}
+.logo small{opacity:.7;font-size:12px;margin-left:6px}
+#trip-summary{font:600 15px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;font-variant-numeric:tabular-nums}
+#trip-summary small{font:400 11px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;opacity:.6;margin-left:6px}
 #status{font-size:11px;padding:3px 9px;border-radius:99px;background:rgba(255,255,255,.1)}
 #status[data-kind=synced]{background:#1f4d33}
 #status[data-kind=offline]{background:#6b4a0c}
@@ -70,19 +71,19 @@ header{display:flex;align-items:center;gap:14px;padding:9px 16px;padding-top:max
 .stop.open{background:#efece3;border-left-color:var(--c)}
 .stop.hover{background:#e7eef6}
 .stop-head{display:flex;align-items:center;gap:12px;padding:12px 16px;cursor:pointer}
-.num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 12px 'Shippori Mincho',serif;font-variant-numeric:tabular-nums;flex-shrink:0}
+.num{width:28px;height:28px;border-radius:50%;background:var(--c);color:#fff;display:grid;place-items:center;font:600 12px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;font-variant-numeric:tabular-nums;flex-shrink:0}
 .s-meta{flex:1;min-width:0;display:flex;flex-direction:column;gap:4px}
-.s-name{font:600 15.5px 'Shippori Mincho',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.s-name{font:600 15.5px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .s-sub{font-size:11px;color:var(--muted);display:flex;flex-wrap:wrap;align-items:center;gap:2px 8px;font-variant-numeric:tabular-nums}
 .s-sub em{font-style:normal;color:#665829;font-weight:500}
 .s-sub em svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round;vertical-align:-1px;margin-right:2px}
-.name-in{font:600 14px 'Shippori Mincho',serif;padding:3px 6px}
+.name-in{font:600 14px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;padding:3px 6px}
 .region-in{font-size:11px;padding:2px 6px}
 .nights{display:flex;align-items:center;flex-shrink:0}
 .nights button{width:32px;height:32px;border:1px solid var(--line2);background:var(--paper)}
 .nights button:first-child{border-radius:var(--r-sm) 0 0 var(--r-sm)}
 .nights button:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
-.nights input{width:36px;height:32px;border-radius:0;border-width:1px 0;padding:0;text-align:center;font:600 14px 'Shippori Mincho',serif;font-variant-numeric:tabular-nums;background:var(--paper);-moz-appearance:textfield}
+.nights input{width:36px;height:32px;border-radius:0;border-width:1px 0;padding:0;text-align:center;font:600 14px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;font-variant-numeric:tabular-nums;background:var(--paper);-moz-appearance:textfield}
 .nights input::-webkit-inner-spin-button{display:none}
 .nights input.bumped{animation:bump .38s cubic-bezier(.2,.8,.3,1)}
 @keyframes bump{from{transform:translateY(-2px);opacity:.5}to{transform:none;opacity:1}}
@@ -91,7 +92,7 @@ header{display:flex;align-items:center;gap:14px;padding:9px 16px;padding-top:max
 .edit-ctl button{width:32px;height:32px;border:1px solid var(--line2);border-radius:var(--r-sm);background:var(--paper);font-size:10px;color:var(--muted)}
 .edit-ctl button:disabled{opacity:.35;cursor:default}
 .stop-body{padding:0 16px 16px 52px}
-.stop-body h4{font:600 12px 'DM Sans',sans-serif;color:var(--muted);margin:12px 0 6px}
+.stop-body h4{font:600 12px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--muted);margin:12px 0 6px}
 .things{list-style:none;display:flex;flex-direction:column;gap:5px}
 .things li{display:flex;flex-wrap:wrap;align-items:baseline;gap:3px 6px;font-size:13px}
 .things li::before{content:'';width:5px;height:5px;border-radius:50%;background:#c0b8b0;transform:translateY(-2px)}
@@ -142,7 +143,7 @@ header{display:flex;align-items:center;gap:14px;padding:9px 16px;padding-top:max
 
 dialog{margin:auto;border:0;border-radius:var(--r-lg);padding:20px;width:min(460px,92vw);background:var(--paper);box-shadow:0 20px 60px rgba(0,0,0,.3)}
 dialog::backdrop{background:rgba(28,25,23,.45)}
-dialog h3{font:600 18px 'Shippori Mincho',serif}
+dialog h3{font:600 18px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif}
 dialog form{display:flex;flex-direction:column;gap:10px}
 dialog label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weight:500;color:var(--muted)}
 dialog textarea.json{min-height:200px;font:11px ui-monospace,monospace}
@@ -167,16 +168,17 @@ dialog textarea.json{min-height:200px;font:11px ui-monospace,monospace}
 .pl-counts{flex:1;font-size:11.5px;color:var(--muted);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 .chev{font-size:10px;color:var(--muted);transition:transform .15s}
 .pl-toggle[aria-expanded=true] .chev{transform:rotate(180deg)}
-.stop-body h5{font:600 11.5px 'DM Sans',sans-serif;color:var(--ink);margin:10px 0 5px}
+.stop-body h5{font:600 11.5px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--ink);margin:10px 0 5px}
 .pl-meta{display:flex;gap:6px;margin-top:5px}
 .pl-meta select{font-size:11px;padding:2px 4px;flex:1;min-width:0}
-.things li .x{width:20px;height:20px;font-size:10px;opacity:.55}
+.things li .x{width:20px;height:20px;font-size:10px;opacity:.75}
 .things li .x:hover{opacity:1}
 
 .tabs{display:flex;gap:2px;max-width:100%;overflow-x:auto;scrollbar-width:none;background:rgba(255,255,255,.08);border-radius:var(--r-md);padding:3px}
 .tabs button{white-space:nowrap;flex:none;border:0;background:none;color:rgba(246,241,233,.65);border-radius:var(--r-sm);padding:4px 11px;font-size:12.5px}
 .tabs button[aria-pressed=true]{background:var(--paper);color:var(--ink);font-weight:500}
-.tabs small{opacity:.6;margin-left:4px}
+.tabs small{color:rgba(246,241,233,.8);margin-left:4px}
+.tabs button[aria-pressed=true] small{color:#5a534c}
 .ideas{display:none;flex:1;min-height:0;overflow-y:auto;padding:18px clamp(12px,3vw,32px) 40px}
 body[data-page=ideas] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}   /* kept laid out so map checks still work */
 body[data-page=ideas] .ideas{display:block}
@@ -195,7 +197,7 @@ body[data-page=checklist] .checklist{display:block}
 .ck-item .ck-text{font-weight:500;font-size:14px;border:0;background:none;padding:0;width:100%;font:inherit;font-weight:500}
 .ck-item .ck-note{grid-column:2;font-size:12.5px;color:var(--muted);border:0;background:none;padding:0;width:100%;font:inherit;font-size:12.5px;resize:vertical;line-height:1.4;field-sizing:content;min-height:1.4em}
 .ck-item.done .ck-text{text-decoration:line-through;color:var(--muted)}
-.ck-item .x{opacity:.5}.ck-item .x:hover{opacity:1}
+.ck-item .x{opacity:.75}.ck-item .x:hover{opacity:1}
 .ck-add{display:flex;gap:8px;margin-top:14px}
 .ck-group{font-size:12px;font-weight:600;color:var(--muted);margin:16px 0 8px}
 .ck-item{grid-template-columns:auto 1fr auto auto}
@@ -209,7 +211,7 @@ body[data-page=budget] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;
 body[data-page=budget] .budget{display:block}
 .bd-wrap{max-width:1120px;margin:0 auto;display:flex;flex-direction:column;gap:18px}
 .bd-head{display:flex;flex-wrap:wrap;gap:10px 18px;align-items:flex-end;justify-content:space-between}
-.bd-head h2{font:600 22px 'Shippori Mincho',serif}
+.bd-head h2{font:600 22px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif}
 .bd-settings{display:flex;flex-wrap:wrap;gap:8px 12px;align-items:center;font-size:12px;color:var(--muted)}
 .bd-settings label{display:flex;gap:6px;align-items:center}
 .bd-settings input{width:86px}.bd-settings input.wide{width:180px}
@@ -246,7 +248,7 @@ body[data-page=budget] .budget{display:block}
 .empty{color:var(--muted);font-size:12.5px}
 .qx form{display:flex;flex-direction:column;gap:12px;margin-top:6px}
 .qx-amt{display:flex;gap:12px;align-items:center;flex-wrap:wrap}
-.qx-amt input{font:600 26px 'DM Sans',sans-serif;width:100%;max-width:210px;padding:8px 12px;font-variant-numeric:tabular-nums}
+.qx-amt input{font:600 26px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;width:100%;max-width:210px;padding:8px 12px;font-variant-numeric:tabular-nums}
 .qx #qx-what{font-size:15px;padding:10px 12px}
 .qx-row{display:flex;gap:10px;align-items:center}
 .qx-lbl{font-size:12px;color:var(--muted);width:52px;flex:none}
@@ -294,18 +296,18 @@ body[data-page=changes] .playbar{display:none}
 .prop-state{font-size:10.5px;letter-spacing:.04em;padding:2px 8px;border-radius:99px;background:#fdf1d8;color:#7a5200}
 .prop-state[data-s=accepted]{background:#dcefe2;color:var(--ok)}
 .prop-state[data-s=dismissed]{background:var(--paper2);color:var(--muted)}
-.prop h2{font:600 21px/1.25 'Shippori Mincho',serif;text-wrap:balance}
+.prop h2{font:600 21px/1.25 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif;text-wrap:balance}
 .prop p{font-size:13px;line-height:1.5;color:#403a35}
 .prop ul.why{display:flex;flex-direction:column;gap:5px;padding-left:16px;font-size:12.5px;color:#403a35;line-height:1.45}
 .prop-totals{display:flex;flex-wrap:wrap;gap:6px 14px;align-items:baseline;padding:10px 12px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);font-size:12.5px}
-.prop-totals b{font:600 15px 'Shippori Mincho',serif}
+.prop-totals b{font:600 15px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif}
 .prop-totals .delta{font-size:11.5px;font-weight:600;padding:1px 8px;border-radius:99px;background:#fdf1d8;color:#7a5200}
 .prop-totals .delta.down{background:#dcefe2;color:var(--ok)}
 .prop-view{display:flex;gap:2px;background:var(--paper2);border-radius:var(--r-md);padding:3px;align-self:flex-start}
 .prop-view button{border:0;background:none;border-radius:var(--r-sm);padding:4px 12px;font-size:12px;color:var(--muted)}
 .prop-view button[aria-pressed=true]{background:#fff;color:var(--ink);font-weight:500;box-shadow:0 1px 2px rgba(0,0,0,.08)}
 .cmp{display:grid;grid-template-columns:1fr 1fr;gap:10px}
-.cmp h3,.prop h3{font:600 12px 'DM Sans',sans-serif;color:var(--muted);margin-bottom:8px}
+.cmp h3,.prop h3{font:600 12px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--muted);margin-bottom:8px}
 .cmp ol{list-style:none;display:flex;flex-direction:column;gap:3px;font-size:12.5px}
 .cmp li{display:grid;grid-template-columns:10px 1fr auto;gap:6px;align-items:baseline;min-width:0}
 .cmp li i{width:8px;height:8px;border-radius:50%;background:var(--c);display:inline-block}
@@ -332,20 +334,20 @@ body[data-page=changes] .playbar{display:none}
 #roads .rd-exp{stroke:#4f8f62;stroke-width:2.4px;vector-effect:non-scaling-stroke;opacity:.85}
 .prop-vars{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 .prop-vars button{display:flex;flex-direction:column;gap:3px;text-align:left;border:1px solid var(--line2);background:#fff;border-radius:var(--r-lg);padding:9px 11px}
-.prop-vars button b{font:600 14px 'Shippori Mincho',serif}
+.prop-vars button b{font:600 14px 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif}
 .prop-vars button small{font-size:11.5px;line-height:1.4;color:var(--muted)}
 .prop-vars button[aria-pressed=true]{border-color:var(--ink);box-shadow:inset 0 0 0 1px var(--ink)}
 .prop-vars button:disabled{opacity:.45}
 .prop-days{list-style:none;display:flex;flex-direction:column;border:1px solid var(--line);border-radius:var(--r-lg);overflow:hidden;background:var(--line);gap:1px}
 .prop-days li{display:grid;grid-template-columns:62px 1fr;gap:10px;padding:9px 11px;background:#fff}
-.pd-date{font:600 12px 'DM Sans',sans-serif;color:var(--muted);line-height:1.3;padding-top:1px}
+.pd-date{font:600 12px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--muted);line-height:1.3;padding-top:1px}
 .pd-body{display:flex;flex-direction:column;gap:3px;min-width:0;font-size:12.5px}
 .pd-body b{font-weight:600}
 .pd-drive{align-self:flex-start;font-size:11px;font-weight:600;padding:1px 8px;border-radius:99px;background:#f6edd6;color:#6b500f}
 .pd-body p{font-size:12.5px;line-height:1.45;color:#403a35}
 .pd-body small{font-size:11.5px;color:var(--muted)}
 .prop-archive{margin-top:28px;border-top:1px solid var(--line);padding-top:12px}
-.prop-archive summary{cursor:pointer;font:600 12px 'DM Sans',sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
+.prop-archive summary{cursor:pointer;font:600 12px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--muted);display:flex;flex-wrap:wrap;gap:4px 10px;align-items:baseline}
 .prop-archive summary small{font-weight:400;font-size:12px}
 .prop-archive-list{margin-top:14px;opacity:.85}
 @media (max-width:520px){.prop-vars{grid-template-columns:1fr}}
@@ -364,7 +366,7 @@ body[data-page=changes] .playbar{display:none}
 .idea-tags span{font-size:10.5px;padding:1px 7px;border-radius:var(--r-sm);background:var(--paper2);color:var(--muted)}
 .idea-tags .src-ig{margin-left:auto;display:inline-flex;align-items:center;color:var(--muted)}
 .idea-tags .where{background:#e3ecf6;color:var(--accent);font-weight:500}
-.idea h3{font:600 15px/1.3 'Shippori Mincho',serif}
+.idea h3{font:600 15px/1.3 'Shippori Mincho','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',serif}
 .idea p{font-size:12.5px;color:#403a35;line-height:1.45}
 .idea-items{list-style:none;display:flex;flex-direction:column;gap:4px;border-top:1px dashed var(--line2);padding-top:7px}
 .idea-items li{display:flex;align-items:center;gap:8px;font-size:12.5px}
@@ -390,7 +392,7 @@ body[data-page=changes] .playbar{display:none}
 .clip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
 .bar.upload label.btn{border:1px solid var(--line2);background:#fff;border-radius:var(--r-md);padding:6px 10px;font-size:12.5px;color:var(--ink);cursor:pointer;font-weight:500}
 .bar.upload label.btn:hover{border-color:var(--accent);color:var(--accent)}
-#drop-hint{position:fixed;inset:0;z-index:40;background:rgba(27,72,120,.18);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font:600 20px 'DM Sans',sans-serif;color:var(--accent);pointer-events:none}
+#drop-hint{position:fixed;inset:0;z-index:40;background:rgba(27,72,120,.18);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font:600 20px 'DM Sans','Hiragino Sans','Hiragino Kaku Gothic ProN','Yu Gothic UI','Yu Gothic','Noto Sans JP','Meiryo',sans-serif;color:var(--accent);pointer-events:none}
 #drop-hint.on{display:flex}
 #bk-dlg .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
 #bk-dlg .grid .full{grid-column:1/-1}
@@ -424,6 +426,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
   .tabs button[aria-pressed=true] .ti{background:rgba(255,255,255,.16)}
   .tabs small{position:absolute;top:0;left:calc(50% + 9px);margin:0;opacity:1;font-size:9.5px;font-weight:600;line-height:15px;padding:0 5px;border-radius:99px;background:#3a3531;color:var(--paper)}
   .tabs small:empty{display:none}
+  .tabs button[aria-pressed=true] small{color:var(--paper)}
   /* Plan + Proposals: map on top, list below, grab handle in between */
   .app{display:flex;flex-direction:column}
   .map{order:0;flex:none;height:var(--map-h,40dvh);transition:height .22s ease}
@@ -502,7 +505,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
 </head>
 <body>
 <header>
-  <div class="logo">Japan trip<small>日本の旅</small></div>
+  <div class="logo">Japan trip<small lang="ja">日本の旅</small></div>
   <nav class="tabs" aria-label="Pages">
     <button data-action="page" data-v="plan" aria-pressed="true"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 4 3 6v14l6-2 6 2 6-2V4l-6 2-6-2Z"/><path d="M9 4v14M15 6v14"/></svg>Plan</button>
     <button data-action="page" data-v="ideas" aria-pressed="false"><svg class="ti" viewBox="0 0 24 24" aria-hidden="true"><path d="M9 18h6M10 21h4"/><path d="M12 3a6 6 0 0 0-3.5 10.9c.6.5 1 1.2 1 2.1h5c0-.9.4-1.6 1-2.1A6 6 0 0 0 12 3Z"/></svg>Ideas<small id="ideas-count"></small></button>
@@ -2564,7 +2567,7 @@ function renderOverlay() {
       ${moved ? `<line x1="${p.tx}" y1="${p.ty}" x2="${p.x}" y2="${p.y}" stroke="${esc(s.color)}" stroke-width="${1.2*k}"/><circle cx="${p.tx}" cy="${p.ty}" r="${2.2*k}" fill="${esc(s.color)}"/>` : ''}
       <circle cx="${p.x + k}" cy="${p.y + 2*k}" r="${r}" fill="rgba(0,0,0,.2)"/>
       <circle cx="${p.x}" cy="${p.y}" r="${r}" fill="${esc(s.color)}" stroke="#fff" stroke-width="${(active ? 2.5 : 2)*k}"/>
-      <text x="${p.x}" y="${p.y}" font-size="${(active ? 10.5 : 9.5)*k}" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Shippori Mincho,serif">${i + 1}</text>
+      <text x="${p.x}" y="${p.y}" font-size="${(active ? 10.5 : 9.5)*k}" font-weight="700" fill="#fff" text-anchor="middle" dominant-baseline="central" font-family="Shippori Mincho,Hiragino Sans,Yu Gothic UI,Noto Sans JP,serif">${i + 1}</text>
     </g>`;
   }).join('') + (info ? dayMarker(info, pos, k) : '');
 }
