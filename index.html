@@ -86,6 +86,8 @@ header{display:flex;align-items:center;gap:14px;padding:9px 16px;padding-top:max
 .nights button:last-child{border-radius:0 var(--r-sm) var(--r-sm) 0}
 .nights input{width:36px;height:32px;border-radius:0;border-width:1px 0;padding:0;text-align:center;font:600 14px var(--f-serif);font-variant-numeric:tabular-nums;background:var(--paper);-moz-appearance:textfield}
 .nights input::-webkit-inner-spin-button{display:none}
+.nights-ro{flex-shrink:0;font-size:12px;color:var(--muted);font-variant-numeric:tabular-nums;white-space:nowrap}
+.nights-ro b{font:600 15px var(--f-serif);color:var(--ink);margin-right:2px}
 .nights input.bumped{animation:bump .38s cubic-bezier(.2,.8,.3,1)}
 @keyframes bump{from{transform:translateY(-2px);opacity:.5}to{transform:none;opacity:1}}
 @media (prefers-reduced-motion:reduce){.nights input.bumped{animation:none}}
@@ -150,6 +152,7 @@ dialog label{display:flex;flex-direction:column;gap:4px;font-size:12px;font-weig
 dialog textarea.json{min-height:200px;font:11px ui-monospace,monospace}
 .muted{color:var(--muted);font-size:12.5px}
 .actions{display:flex;justify-content:flex-end;gap:8px;margin-top:4px}
+.actions .danger{background:var(--bad);border-color:var(--bad);color:#fff}
 .actions button{padding:7px 14px;border-radius:var(--r-md);border:1px solid var(--line2);background:var(--paper)}
 .actions .primary{background:var(--accent);border-color:var(--accent);color:#fff}
 .checks{list-style:none;display:flex;flex-direction:column;gap:7px;max-height:58vh;overflow:auto}
@@ -743,6 +746,13 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
   </form>
 </dialog>
 
+<dialog id="reset-dlg">
+  <form method="dialog">
+    <h3>Reset to the built-in plan?</h3>
+    <p class="muted" id="reset-msg"></p>
+    <div class="actions"><button value="cancel" class="primary" autofocus>Cancel</button><button value="reset" id="reset-ok" class="danger"></button></div>
+  </form>
+</dialog>
 <dialog id="checks-dlg">
   <form method="dialog">
     <h3>Checks</h3>
@@ -1604,11 +1614,11 @@ function stopHTML(s, i) {
       <span class="num">${i + 1}</span>
       <span class="s-meta">${title}</span>
       ${editCtl}
-      <span class="nights" title="Nights here">
+      ${ui.edit ? `<span class="nights" title="Nights here">
         <button data-action="nights" data-id="${s.id}" data-d="-1" aria-label="One night fewer">−</button>
         <input type="number" min="0" max="30" data-bind="${p}nights" data-int data-rerender value="${s.nights}" aria-label="Nights in ${esc(s.name)}">
         <button data-action="nights" data-id="${s.id}" data-d="1" aria-label="One night more">+</button>
-      </span>
+      </span>` : `<span class="nights-ro" title="Nights here"><b>${s.nights}</b> ${s.nights === 1 ? 'night' : 'nights'}</span>`}
     </div>
     ${open ? `<div class="stop-body">${bodyHTML(s, i)}</div>` : ''}
   </section>`;
@@ -2989,7 +2999,8 @@ const byId = id => trip.stops.find(s => s.id === id);
 const ACTIONS = {
   'toggle-stop': d => { ui.openStop = ui.openStop === d.id ? null : d.id; renderStops(); renderMap(); if (ui.openStop) zoomToStop(d.id); },
   'toggle-leg': d => { ui.openLeg = ui.openLeg === d.id ? null : d.id; renderStops(); },
-  'nights': d => { const s = byId(d.id); s.nights = clamp(s.nights + +d.d, 0, 30); save(); renderAll();
+  'nights': d => { const s = byId(d.id), n = clamp(s.nights + +d.d, 0, 30); if (n === s.nights) return;
+    undoable(`${s.name}: ${nightsWord(n)}.${REMOTE ? ' Changed for everyone.' : ''}`, () => { s.nights = n; });
     // The dates further down the list shift too, so mark the count that changed.
     const f = document.querySelector(`.stop[data-sid="${CSS.escape(s.id)}"] .nights input`);
     if (f) { f.classList.remove('bumped'); void f.offsetWidth; f.classList.add('bumped'); } },
@@ -3008,7 +3019,11 @@ const ACTIONS = {
   'fit': () => fitAll(),
   'copy': () => navigator.clipboard.writeText(JSON.stringify(trip, null, 1)).then(() => toast('Plan copied. Paste it into a chat with Claude to have the file updated.'), () => toast('Copy was blocked by the browser.')),
   'import': () => { $('#import-text').value = ''; openDlg('#import-dlg'); },
-  'reset': () => { if (!confirm(`Go back to the built-in plan?${REMOTE ? ' This changes it for everyone sharing the plan.' : ''} Your edits will be lost.`)) return; trip = normalize(structuredClone(DEFAULT_TRIP)); ui.openStop = ui.openLeg = null; save(); renderAll(); fitAll(); },
+  'reset': () => {
+    $('#reset-msg').textContent = REMOTE ? 'This replaces the shared plan for everyone who uses it, not just you. Stops, nights and saved places go back to the built-in plan.' : 'Stops, nights and saved places go back to the built-in plan. Your edits will be lost.';
+    $('#reset-ok').textContent = REMOTE ? 'Reset the shared plan' : 'Reset the plan';
+    openDlg('#reset-dlg');
+  },
   'checks': () => showChecks(),
   'page': d => setPage(d.v),
   'bd-cur': d => { view.budgetCur = d.v; saveView(); renderBudget(); },
@@ -3184,6 +3199,10 @@ document.addEventListener('dragenter', e => { if (!hasFiles(e)) return; dragDept
 document.addEventListener('dragleave', e => { if (!hasFiles(e)) return; if (--dragDepth <= 0) { dragDepth = 0; $('#drop-hint').classList.remove('on'); } });
 document.addEventListener('dragover', e => { if (hasFiles(e)) e.preventDefault(); });
 document.addEventListener('drop', e => { if (!hasFiles(e)) return; e.preventDefault(); dragDepth = 0; $('#drop-hint').classList.remove('on'); queuePdfs(e.dataTransfer.files); });
+$('#reset-dlg').addEventListener('close', () => {
+  if ($('#reset-dlg').returnValue !== 'reset') return;
+  trip = normalize(structuredClone(DEFAULT_TRIP)); ui.openStop = ui.openLeg = null; save(); renderAll(); fitAll(); toast('Back to the built-in plan.');
+});
 $('#bk-dlg').addEventListener('close', async e => {
   if (e.target.returnValue === 'save') await saveBooking();
   ui.bkBusy = false; nextPdf();
