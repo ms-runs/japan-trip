@@ -111,10 +111,12 @@ HIMEJI = "https://www.google.com/maps/place/Himeji+Castle/@34.8394,134.6939,17z/
 
 with sync_playwright() as p:
     browser = p.chromium.launch()
+    # Service workers off everywhere except the offline test, so they can't interfere with the page.route fakes.
+    ctx_new = lambda **kw: browser.new_context(**{'service_workers': 'block', **kw})
 
     print("\n1. Loads cleanly and in-app checks pass")
     errors = []
-    ctx = browser.new_context(viewport={"width": 1400, "height": 860})
+    ctx = ctx_new(viewport={"width": 1400, "height": 860})
     pg = new_page(ctx, errors); pg.goto(f"{BASE}/_local_test.html"); pg.wait_for_timeout(400)
     R = T(pg, "runChecks()")
     for r in R:
@@ -161,7 +163,11 @@ with sync_playwright() as p:
     check("'New stop at this place' inserts it before the last stop, in the right prefecture", st[-2][0] == "Nikko" and st[-2][1] == "JP09", str([x[0] for x in st]))
 
     print("\n3. Changes save as they're made and survive a reload")
+    check("nights are read-only until Edit stops is on", pg.locator('.stop[data-sid=sapporo] [data-action=nights]').count() == 0 and pg.locator('.stop[data-sid=sapporo] .nights-ro').count() == 1)
+    pg.click("#edit-btn")
     pg.locator('.stop[data-sid=sapporo] [data-action=nights][data-d="1"]').click()
+    check("a night change can be undone from the toast", pg.locator("#toast.undo").count() == 1)
+    pg.click("#edit-btn")
     pg.locator('.stop[data-sid=sapporo] .stop-head').click()
     pg.locator('.stop[data-sid=sapporo] textarea').press_sequentially("Book Nijo market breakfast")
     pg.locator('[data-action=toggle-leg][data-id=sapporo]').click()
@@ -197,12 +203,17 @@ with sync_playwright() as p:
     T(pg, "trip.stops[2].nights = 9; save(); renderAll()")
     pg.click("[data-action=import]"); pg.fill("#import-text", exported); pg.click("#import-dlg button[value=load]"); pg.wait_for_timeout(200)
     check("loading copied plan text restores it", T(pg, "trip.stops[2].nights") != 9)
+    n0 = T(pg, "trip.stops.length")
+    pg.click("[data-action=reset]")
+    check("Reset opens a dialog with Cancel focused, not a native confirm", pg.locator("#reset-dlg[open]").count() == 1 and pg.evaluate("document.activeElement.value") == "cancel")
+    pg.click("#reset-dlg button[value=cancel]")
+    check("Cancel leaves the plan alone", T(pg, "trip.stops.length") == n0 and pg.locator("#reset-dlg[open]").count() == 0)
     check("no script errors so far", not errors, "; ".join(errors[:3]))
     ctx.close()
 
     print("\n6. Older saved plans (previous version's format) are upgraded")
     errors = []
-    ctx = browser.new_context(); pg = new_page(ctx, errors)
+    ctx = ctx_new(); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_local_test.html")
     old = {"startDate": None, "stops": [
         {"id": "tokyo1", "name": "Tokyo", "region": "Kantō", "lat": 35.6895, "lng": 139.6917, "color": "#be3a2a", "nights": 1, "prefIds": ["JP13"],
@@ -219,7 +230,7 @@ with sync_playwright() as p:
 
     print("\n7. Categories, collapsing saved places, removing things")
     errors = []
-    ctx = browser.new_context(viewport={"width": 1400, "height": 860}); pg = new_page(ctx, errors)
+    ctx = ctx_new(viewport={"width": 1400, "height": 860}); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_local_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(300)
     paste(pg, "#paste-in", "Diggers Bar https://www.google.com/maps/place/Diggers+Bar/@34.6697,135.5010,17z/data=!3d34.6697!4d135.5010")
     pg.wait_for_selector("#place-dlg[open]")
@@ -260,7 +271,7 @@ with sync_playwright() as p:
     ctx.close()
 
     print("\n8. Google Maps list import happens once")
-    ctx = browser.new_context(); pg = new_page(ctx, errors)
+    ctx = ctx_new(); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_seed_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(300)
     where = T(pg, "Object.fromEntries(trip.stops.flatMap(s => s.places.map(p => [p.name, [s.id, p.cat, p.note]])))")
     check("list places filed under their nearest stop", where.get("Bar Benfiddich", [""])[0] in ("tokyo1", "tokyo2") and where.get("Kuromon Market", [""])[0] == "osaka", str(where))
@@ -276,7 +287,7 @@ with sync_playwright() as p:
     print("\n9. The real Google Maps list")
     (HERE / "_list_test.html").write_text(FULL_LIST_SRC)
     expected = json.loads((HERE / "seeds.json").read_text()) if (HERE / "seeds.json").exists() else None
-    ctx = browser.new_context(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
+    ctx = ctx_new(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_list_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
     got = T(pg, "trip.stops.flatMap(s => s.places.map(p => ({name: p.name, stop: s.id, cat: p.cat, note: p.note, side: Boolean(p.side)})))")
     check("all 102 list places imported", len(got) == 102, str(len(got)))
@@ -298,7 +309,7 @@ with sync_playwright() as p:
     ctx.close()
 
     print("\n10. Instagram ideas page")
-    ctx = browser.new_context(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
+    ctx = ctx_new(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_list_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
     pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
     check("ideas page opens and the map/plan is hidden", pg.locator("#ideas").is_visible() and not pg.locator(".app").is_visible())
@@ -400,7 +411,7 @@ with sync_playwright() as p:
     check("it shows under Latest and in settle-up straight away", "ramen" in pg.inner_text(".qx-recent") and "Vid" in pg.inner_text("#budget"))
     pg.locator("#toast button").click(); pg.wait_for_timeout(200)
     check("Undo in the toast removes it", T(pg, "budget.lines.filter(l => l.quick).length") == 0)
-    pg.fill("#qx-amount", "3000"); pg.locator("input[name=qx-split][value=Sam]").evaluate("e => e.click()"); pg.locator("input[name=qx-cat][value=transport]").evaluate("e => e.click()"); pg.locator("input[name=qx-cur][value=GBP]").evaluate("e => e.click()")
+    pg.fill("#qx-amount", "3000"); pg.select_option("select[name=qx-split]", "Sam"); pg.select_option("select[name=qx-cat]", "transport"); pg.locator("input[name=qx-cur][value=GBP]").evaluate("e => e.click()")
     pg.click(".qx-go"); pg.wait_for_timeout(300)
     q = T(pg, "budget.lines.filter(l => l.quick)")
     check("'Just Sam', Travel and £ are respected; blank 'what' falls back to the type", len(q) == 1 and q[0]["split"] == "Sam" and q[0]["cat"] == "transport" and q[0]["cur"] == "GBP" and q[0]["item"] == "Trains and local transport", str(q))
@@ -425,7 +436,7 @@ with sync_playwright() as p:
     R = T(pg, "runChecks()")
     check("in-app checks clean with quick expenses", not [r for r in R if r["state"] == "fail"], "; ".join(f"{r['name']}: {r['detail']}" for r in R if r["state"] == "fail"))
     pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
-    mob = browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); mp = new_page(mob, errors)
+    mob = ctx_new(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); mp = new_page(mob, errors)
     mp.goto(f"{BASE}/_list_test.html"); mp.wait_for_timeout(400); mp.click("[data-action=page][data-v=ideas]"); mp.wait_for_timeout(200)
     mp.screenshot(path=str(SHOTS / "shot-ideas-mobile.png"))
     check("no script errors on the ideas page", not errors, "; ".join(errors[:3]))
@@ -435,7 +446,7 @@ with sync_playwright() as p:
         print("\n11. Booking PDFs: skipped (needs testpdfs/ and a local pdf.js; set PDFJS_DIR)")
     else:
         print("\n11. Booking PDFs")
-        ctx = browser.new_context(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
+        ctx = ctx_new(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
         pg.goto(f"{BASE}/_local_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(400)
         pg.set_input_files("#bk-file", str(PDFS / "ANA-eticket.pdf")); pg.wait_for_selector("#bk-dlg[open]", timeout=15000)
         got = {k: pg.input_value(f"#bk-{k}") for k in ("kind", "provider", "ref", "names", "dates", "times", "number", "attach", "title")}
@@ -499,9 +510,42 @@ with sync_playwright() as p:
         check("no script errors with bookings", not errors, "; ".join(errors[:3]))
         ctx.close()
 
+    print("\n10e. Today tab")
+    ctxT = ctx_new(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    ctxT.clock.set_fixed_time(datetime.datetime(2026, 12, 29, 12, 0))
+    tp = new_page(ctxT, errors); tp.goto(f"{BASE}/_local_test.html"); tp.wait_for_timeout(300)
+    check("before a start date is set, Today asks for one", (tp.evaluate("renderToday(), setPage('today'), $('#today').innerText")).lower().count("start date") == 1)
+    T(tp, """trip.startDate = '2026-12-28'; const s2 = dayInfo(2).s;
+        trip.bookings.push({id: 'tb1', kind: 'stay', title: 'Test Hotel', ref: 'ABC123', attach: 'stop:' + s2.id, dates: [], times: [], names: '', address: '1 Test St'}); save()""")
+    T(tp, "view.page = 'plan'; saveView()"); tp.reload(); tp.wait_for_timeout(500)
+    check("during the trip the app opens on Today", T(tp, "document.body.dataset.page") == "today")
+    txt = tp.inner_text("#today")
+    check("Today names tonight's stop, hotel and booking ref", T(tp, "dayInfo(2).s.name") in txt and "Test Hotel" in txt and "ABC123" in txt, txt[:200])
+    box = tp.locator(".td-ref").first.bounding_box()
+    check("the ref is a big tap-to-copy button", box and box["height"] >= 44, str(box))
+    check("tomorrow is folded away", tp.locator("details.td-next[open]").count() == 0 and tp.locator("details.td-next").count() == 1)
+    tp.click(".td-spend"); tp.wait_for_timeout(300)
+    check("+ ¥ on Today goes to Budget with the amount box ready", T(tp, "document.body.dataset.page") == "budget" and T(tp, "document.activeElement.id") == "qx-amount")
+    ctxT.close()
+
+    print("\n10f. Offline start (service worker)")
+    ctxO = browser.new_context(viewport={"width": 390, "height": 844})
+    op = ctxO.new_page(); oerrs = []; op.on("pageerror", lambda e: oerrs.append(str(e)))
+    op.route("https://fonts.g*/**", lambda r: r.abort())
+    op.goto(f"{BASE}/_local_test.html"); op.wait_for_timeout(300)
+    op.evaluate("navigator.serviceWorker.ready.then(() => true)"); op.wait_for_timeout(600)
+    T(op, "trip.stops[0].name = 'Offline marker'; save()")
+    check("service worker registered and active", T(op, "navigator.serviceWorker.getRegistration().then(r => Boolean(r && r.active))"))
+    ctxO.set_offline(True)
+    op.reload(); op.wait_for_timeout(700)
+    check("with no connection the page still opens and shows the plan", op.locator(".stop").count() > 3 and "Offline marker" in op.inner_text("#stops") if op.locator("#stops").count() else op.locator(".stop").count() > 3, str(op.locator(".stop").count()))
+    check("the saved plan is this phone's own copy", T(op, "trip.stops[0].name") == "Offline marker")
+    check("no script errors offline", not oerrs, str(oerrs[:2]))
+    ctxO.set_offline(False); ctxO.close()
+
     print("\n12. Sharing: two people editing the same plan")
     errA, errB = [], []
-    ctxA, ctxB = browser.new_context(), browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
+    ctxA, ctxB = ctx_new(), ctx_new(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
     A = new_page(ctxA, errA); A.goto(f"{BASE}/_shared_test.html#trip=lads-trip-2026-okinawa"); A.wait_for_timeout(700)
     check("first person's plan uploaded to the shared copy", "lads-trip-2026-okinawa" in store)
     A.wait_for_function("document.querySelector('#status').textContent.toLowerCase().includes('synced')", timeout=8000)
@@ -509,6 +553,7 @@ with sync_playwright() as p:
     check("the list reached the shared copy, once", sum(len(s["places"]) for s in store["lads-trip-2026-okinawa"]["trip"]["stops"]) == 102)
     B = new_page(ctxB, errB); B.goto(f"{BASE}/_shared_test.html#trip=lads-trip-2026-okinawa"); B.wait_for_timeout(700)
     check("second person gets the list from the shared copy without re-importing", T(B, "trip.stops.flatMap(s => s.places).length") == 102 and T(B, "trip.imports").count("gmaps-list-japan") == 1)
+    T(A, "ACTIONS['toggle-edit']()"); T(B, "ACTIONS['toggle-edit']()")
     A.locator('.stop[data-sid=kyoto] [data-action=nights][data-d="1"]').click(); A.wait_for_timeout(1000)
     check("A's change reaches the shared copy", store["lads-trip-2026-okinawa"]["trip"]["stops"][5]["nights"] == 3)
     T(B, "poll()"); B.wait_for_timeout(400)
@@ -538,15 +583,24 @@ with sync_playwright() as p:
 
     print("\n13. Enter key, and share codes used by the multi-trip planner")
     errC = []
-    C = new_page(browser.new_context(viewport={"width": 1400, "height": 900}), errC); C.goto(f"{BASE}/_local_test.html"); C.wait_for_timeout(400)
+    C = new_page(ctx_new(viewport={"width": 1400, "height": 900}), errC); C.goto(f"{BASE}/_local_test.html"); C.wait_for_timeout(400)
     C.fill("#paste-in", HIMEJI); C.press("#paste-in", "Enter"); C.wait_for_timeout(300)
     check("Enter in 'Add a place' opens the dialog and keeps it open", T(C, "$('#place-dlg').open"))
     C.keyboard.press("Escape")
+    # booking PDFs are kept on each phone, so they open with no signal
+    T(A, "FILES.put('f-offline', 'x.pdf', new Uint8Array([37, 80, 68, 70]).buffer)"); A.wait_for_timeout(300)
+    check("a stored booking PDF reaches the shared copy", ("lads-trip-2026-okinawa", "f-offline") in files_store)
+    T(A, "idbDo('readwrite', st => st.delete('f-offline'))")
+    check("this phone has no copy yet", T(A, "FILES.local('f-offline').then(b => b === null)"))
+    T(A, "FILES.get('f-offline')")
+    check("opening it once keeps a copy on this phone", T(A, "FILES.local('f-offline').then(b => b && b.size === 4)"))
+    T(A, "idbDo('readwrite', st => st.delete('f-offline'))"); T(A, "trip.bookings.push({id: 'bk-off', kind: 'other', title: 'x', fileId: 'f-offline', attach: 'stop:' + trip.stops[0].id, dates: [], times: [], names: ''}); FILES.warm()"); A.wait_for_timeout(500)
+    check("warm-up copies every booking PDF to the phone in the background", T(A, "FILES.local('f-offline').then(b => b && b.size === 4)"))
     store["tetons-code-in-use-1"] = {"trip": {"tripId": "tetons-yellowstone", "version": 3, "stops": [{"id": "jackson", "name": "Jackson", "lat": 43.48, "lng": -110.76, "nights": 2}]},
                                      "saved_at": "2026-01-01T00:00:00+00:00"}
     before = json.dumps(store["tetons-code-in-use-1"])
-    D = new_page(browser.new_context(viewport={"width": 1400, "height": 900}), errC); D.goto(f"{BASE}/_shared_test.html#trip=tetons-code-in-use-1"); D.wait_for_timeout(900)
-    D.locator('.stop [data-action=nights][data-d="1"]').first.click(); D.wait_for_timeout(1300)
+    D = new_page(ctx_new(viewport={"width": 1400, "height": 900}), errC); D.goto(f"{BASE}/_shared_test.html#trip=tetons-code-in-use-1"); D.wait_for_timeout(900)
+    T(D, "ACTIONS['toggle-edit']()"); D.locator('.stop [data-action=nights][data-d="1"]').first.click(); D.wait_for_timeout(1300)
     check("another planner's plan isn't loaded", T(D, "trip.stops[0].id") != "jackson")
     check("another planner's plan isn't overwritten", json.dumps(store["tetons-code-in-use-1"]) == before)
     check("the page says why", "another trip" in D.inner_text("#status"), D.inner_text("#status"))
