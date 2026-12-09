@@ -253,6 +253,10 @@ body[data-page=budget] .budget{display:block}
 .qx #qx-what{font-size:15px;padding:10px 12px}
 .qx-row{display:flex;gap:10px;align-items:center}
 .qx-lbl{font-size:12px;color:var(--muted);width:52px;flex:none}
+.qx-pair{gap:8px}
+.qx-sel{flex:1;min-width:0;display:flex;align-items:center;gap:6px}
+.qx-sel .qx-lbl{width:auto}
+.qx-sel select{flex:1;min-width:0;padding:8px 6px;font-size:14px}
 .qx-pills{display:flex;flex-wrap:wrap;gap:6px}
 .qx-pill{position:relative;display:inline-flex;cursor:pointer}
 .qx-pill input{position:absolute;inset:0;opacity:0;margin:0;cursor:pointer}
@@ -528,6 +532,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
   .qx-pill span{min-height:44px}
   label.qx-pill{min-width:44px}
   .playbar button,.zoom button{min-width:44px;height:44px}
+  .qx-go{position:sticky;bottom:8px;z-index:2}
 }
 </style>
 </head>
@@ -2783,12 +2788,13 @@ function stopForToday() {
 function captureQx() {
   const f = document.getElementById('qx-form');
   if (!f || budget.qxClear) { budget.qxClear = false; return null; }
-  return {amount: f.querySelector('#qx-amount').value, what: f.querySelector('#qx-what').value, picks: [...f.querySelectorAll('input[type=radio]:checked')].map(r => [r.name, r.value])};
+  return {amount: f.querySelector('#qx-amount').value, what: f.querySelector('#qx-what').value, picks: [...f.querySelectorAll('input[type=radio]:checked')].map(r => [r.name, r.value]), sels: [...f.querySelectorAll('select')].map(x => [x.name, x.value])};
 }
 function restoreQx(q) {
   const f = document.getElementById('qx-form'); if (!q || !f) return;
   f.querySelector('#qx-amount').value = q.amount; f.querySelector('#qx-what').value = q.what;
   q.picks.forEach(([n, v]) => { const r = [...f.querySelectorAll(`input[name="${n}"]`)].find(x => x.value === v); if (r) r.checked = true; });
+  (q.sels || []).forEach(([n, v]) => { const x = f.querySelector(`select[name="${n}"]`); if (x) x.value = v; });
 }
 function quickCard() {
   const people = trip.budget.travellers, cur = view.qxCur || 'JPY', cat = QX_CATS[view.qxCat] ? view.qxCat : 'food', payer = people.includes(view.qxPayer) ? view.qxPayer : '';
@@ -2801,8 +2807,10 @@ function quickCard() {
           <div class="qx-pills" role="radiogroup" aria-label="Currency">${pill('qx-cur', 'JPY', '¥', cur === 'JPY')}${pill('qx-cur', 'GBP', '£', cur === 'GBP')}</div></div>
         <input id="qx-what" placeholder="What for? (optional), e.g. ramen" aria-label="What for">
         <div class="qx-row"><span class="qx-lbl">Paid by</span><div class="qx-pills" role="radiogroup" aria-label="Paid by">${people.map(n => pill('qx-payer', n, n, n === payer)).join('')}</div></div>
-        <div class="qx-row"><span class="qx-lbl">For</span><div class="qx-pills" role="radiogroup" aria-label="Split between">${pill('qx-split', 'all', 'Everyone', true)}${people.map(n => pill('qx-split', n, `Just ${n}`, false)).join('')}</div></div>
-        <div class="qx-row"><span class="qx-lbl">Type</span><div class="qx-pills" role="radiogroup" aria-label="Type of spend">${Object.entries(QX_CATS).map(([k, t]) => pill('qx-cat', k, t, k === cat)).join('')}</div></div>
+        <div class="qx-row qx-pair">
+          <label class="qx-sel"><span class="qx-lbl">For</span><select name="qx-split" aria-label="Split between"><option value="all" selected>Everyone</option>${people.map(n => `<option value="${esc(n)}">Just ${esc(n)}</option>`).join('')}</select></label>
+          <label class="qx-sel"><span class="qx-lbl">Type</span><select name="qx-cat" aria-label="Type of spend">${Object.entries(QX_CATS).map(([k, t]) => `<option value="${k}"${k === cat ? ' selected' : ''}>${esc(t)}</option>`).join('')}</select></label>
+        </div>
         <button class="qx-go" type="submit">Add expense</button>
         <p class="qx-hint" id="qx-hint" role="status"></p>
       </form>
@@ -3111,7 +3119,7 @@ document.addEventListener('click', e => {
 document.addEventListener('submit', e => {
   if (e.target.id !== 'qx-form') return;
   e.preventDefault();
-  const f = e.target, pick = n => f.querySelector(`input[name="${n}"]:checked`)?.value, hint = m => { $('#qx-hint').textContent = m; };
+  const f = e.target, pick = n => (f.querySelector(`select[name="${n}"]`) || f.querySelector(`input[name="${n}"]:checked`))?.value, hint = m => { $('#qx-hint').textContent = m; };
   const amount = +$('#qx-amount').value, payer = pick('qx-payer');
   if (!(amount > 0)) { hint('Enter how much it was.'); return $('#qx-amount').focus(); }
   if (!payer) return hint('Pick who paid.');
@@ -3119,6 +3127,7 @@ document.addEventListener('submit', e => {
   Object.assign(view, {qxPayer: payer, qxCur: cur, qxCat: cat}); saveView();
   const line = {id: uid(), item: what, amount, cur, stop: stopForToday(), status: 'paid', cat, payer, split: pick('qx-split') || 'all', date: localISO(), notes: '', quick: true};
   budget.qxClear = true; putLine(line);
+  $('#qx-amount')?.focus({preventScroll: true});
   toast(`Added ${orig(line)} ${what}, paid by ${payer}.`, () => { budget.lines = budget.lines.filter(x => x.id !== line.id); budget.pending.add(line.id); writeBudget(); renderBudget(); flushBudget(); });
 });
 document.addEventListener('submit', e => {
