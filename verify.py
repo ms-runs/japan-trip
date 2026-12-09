@@ -508,6 +508,24 @@ with sync_playwright() as p:
         check("no script errors with bookings", not errors, "; ".join(errors[:3]))
         ctx.close()
 
+    print("\n10e. Today tab")
+    ctxT = browser.new_context(viewport={"width": 390, "height": 844}, has_touch=True, is_mobile=True)
+    ctxT.clock.set_fixed_time(datetime.datetime(2026, 12, 29, 12, 0))
+    tp = new_page(ctxT, errors); tp.goto(f"{BASE}/_local_test.html"); tp.wait_for_timeout(300)
+    check("before a start date is set, Today asks for one", (tp.evaluate("renderToday(), setPage('today'), $('#today').innerText")).lower().count("start date") == 1)
+    T(tp, """trip.startDate = '2026-12-28'; const s2 = dayInfo(2).s;
+        trip.bookings.push({id: 'tb1', kind: 'stay', title: 'Test Hotel', ref: 'ABC123', attach: 'stop:' + s2.id, dates: [], times: [], names: '', address: '1 Test St'}); save()""")
+    T(tp, "view.page = 'plan'; saveView()"); tp.reload(); tp.wait_for_timeout(500)
+    check("during the trip the app opens on Today", T(tp, "document.body.dataset.page") == "today")
+    txt = tp.inner_text("#today")
+    check("Today names tonight's stop, hotel and booking ref", T(tp, "dayInfo(2).s.name") in txt and "Test Hotel" in txt and "ABC123" in txt, txt[:200])
+    box = tp.locator(".td-ref").first.bounding_box()
+    check("the ref is a big tap-to-copy button", box and box["height"] >= 44, str(box))
+    check("tomorrow is folded away", tp.locator("details.td-next[open]").count() == 0 and tp.locator("details.td-next").count() == 1)
+    tp.click(".td-spend"); tp.wait_for_timeout(300)
+    check("+ ¥ on Today goes to Budget with the amount box ready", T(tp, "document.body.dataset.page") == "budget" and T(tp, "document.activeElement.id") == "qx-amount")
+    ctxT.close()
+
     print("\n12. Sharing: two people editing the same plan")
     errA, errB = [], []
     ctxA, ctxB = browser.new_context(), browser.new_context(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True)
