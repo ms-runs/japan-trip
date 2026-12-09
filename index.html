@@ -502,6 +502,33 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
 @media (max-width:860px) and (pointer:coarse){
   input,select,textarea{font-size:16px!important}
 }
+
+/* Touch: every control gets a 44px hit area (finding 3). Dense rows keep their look with an invisible extension. */
+@media (pointer:coarse){
+  button,select,summary,.add-stop{min-height:44px}
+  button{min-width:44px}
+  input:not([type=checkbox]):not([type=radio]):not([type=range]){min-height:44px}
+  .bd-add label,label:has(select){min-height:44px}
+  .menu-btn{min-width:44px}
+  .nights button{width:44px;height:44px}
+  .nights input{width:44px;height:44px}
+  .plus{width:44px;height:44px}
+  .idea footer a,.idea footer .hide{display:inline-flex;align-items:center;min-height:44px;padding:0 8px}
+  .chip{position:relative}
+  .chip::after{content:'';position:absolute;inset:-5px -2px}
+  .grip{position:relative}
+  .grip::after{content:'';position:absolute;left:0;right:0;top:-10px;bottom:-10px}
+  input[type=range]{height:44px}
+  .ck-item input[type=checkbox]{appearance:none;-webkit-appearance:none;position:relative;width:44px;height:44px;margin:-12px -14px -12px -14px;background:none;border:0}
+  .ck-item input[type=checkbox]::before{content:'';position:absolute;inset:12px;border:2px solid var(--muted);border-radius:var(--r-sm);background:#fff}
+  .ck-item input[type=checkbox]:checked::before{background:var(--ok) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 16 16'%3E%3Cpath d='m3 8.5 3.2 3L13 4.5' fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'/%3E%3C/svg%3E") center/14px no-repeat;border-color:var(--ok)}
+  .ck-item .ck-text{min-height:44px;padding:10px 0}
+  .ck-item .x,.things li .x{width:44px;height:44px}
+  .ck-who,.ck-cat{min-height:44px}
+  .qx-pill span{min-height:44px}
+  label.qx-pill{min-width:44px}
+  .playbar button,.zoom button{min-width:44px;height:44px}
+}
 </style>
 </head>
 <body>
