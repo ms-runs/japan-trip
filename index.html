@@ -2526,8 +2526,9 @@ function renderLand() {
     p.style.fill = s ? `color-mix(in srgb, ${s.color} ${pct}%, var(--land))` : '';
   });
   const used = [...new Set(T.stops.slice(1).map(s => s.leg.mode))];
-  const lg = $('#legend'); lg.classList.toggle('min', !!view.legendMin);
-  if (view.legendMin) { lg.innerHTML = `<button data-action="legend" aria-expanded="false" title="Show the map key">${preview ? 'Proposed route · ' : ''}Key ▴</button>`; return; }
+  const lg = $('#legend'), legendMin = view.legendMin ?? true;   // the key starts folded so it doesn't cover the map
+  lg.classList.toggle('min', legendMin);
+  if (legendMin) { lg.innerHTML = `<button data-action="legend" aria-expanded="false" title="Show the map key">${preview ? 'Proposed route · ' : ''}Key ▴</button>`; return; }
   lg.innerHTML = '<button class="legend-min" data-action="legend" aria-expanded="true" aria-label="Minimise the map key" title="Minimise">–</button>'
     + (preview ? '<span><b>Showing the proposed route</b></span>' : '')
     + used.map(k => `<span><i style="background:${MODES[k].color}"></i>${MODES[k].icon} ${MODES[k].label}</span>`).join('')
@@ -2542,8 +2543,8 @@ function pinPositions(k, T = shownTrip()) {
   const placed = [];
   return T.stops.map(s => {
     const [tx, ty] = project(s.lat, s.lng); let x = tx, y = ty;
-    for (let t = 0; t < 30 && placed.some(([px, py]) => Math.hypot(px - x, py - y) < 20*k); t++) {
-      const a = t*2.4, r = 20*k*(1 + t/6); x = tx + Math.cos(a)*r; y = ty + Math.sin(a)*r;
+    for (let t = 0; t < 30 && placed.some(([px, py]) => Math.hypot(px - x, py - y) < 24*k); t++) {
+      const a = t*2.4, r = 24*k*(1 + t/5); x = tx + Math.cos(a)*r; y = ty + Math.sin(a)*r;
     }
     placed.push([x, y]);
     return {x, y, tx, ty};
@@ -2670,7 +2671,7 @@ function dayMarker(info, pos, k) {
     const m = MODES[info.s.leg.mode] || MODES.train, {g} = legShape(shownTrip(), info.i, pos);
     out += `<g transform="translate(${g.mx} ${g.my})"><circle r="${13*k}" fill="${m.color}" stroke="#fff" stroke-width="${2*k}"/><text font-size="${13*k}" text-anchor="middle" dominant-baseline="central">${m.icon}</text></g>`;
   }
-  return out + `<g transform="translate(${p.x} ${p.y - 24*k})"><g class="bob"><circle r="${9.5*k}" fill="#f2b705" stroke="#1c1917" stroke-width="${1.6*k}"/><text font-size="${10*k}" font-weight="700" text-anchor="middle" dominant-baseline="central">${info.i + 1}</text></g></g>`;
+  return out + `<g transform="translate(${p.x} ${p.y - 24*k})"><g class="bob"><circle r="${6*k}" fill="#d6402b" stroke="#fff" stroke-width="${2*k}"/></g></g>`;   // today: a plain dot above the stop's own numbered pin
 }
 function renderMap() { renderLand(); renderOverlay(); }
 
@@ -3126,7 +3127,7 @@ const ACTIONS = {
   'step': d => goToDay((ui.showDay ? ui.day : 0) + +d.d),
   'play': () => togglePlay(),
   'zoom': d => zoomBy(+d.f),
-  'legend': () => { view.legendMin = !view.legendMin; saveView(); renderLand(); renderOverlay(); },
+  'legend': () => { view.legendMin = !(view.legendMin ?? true); saveView(); renderLand(); renderOverlay(); },
   'fit': () => fitAll(),
   'copy': () => navigator.clipboard.writeText(JSON.stringify(trip, null, 1)).then(() => toast('Plan copied. Paste it into a chat with Claude to have the file updated.'), () => toast('Copy was blocked by the browser.')),
   'import': () => { $('#import-text').value = ''; openDlg('#import-dlg'); },
