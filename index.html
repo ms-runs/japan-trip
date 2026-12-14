@@ -763,7 +763,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
       <label>Flight or train no.<input id="bk-number"></label>
       <label>Price<input id="bk-price"></label>
       <label class="full">Address<input id="bk-address"></label>
-      <label class="full">Notes<input id="bk-note" placeholder="Desk closes 19:00, pay at the hotel…"></label>
+      <label class="full">Notes<input id="bk-notes" placeholder="Desk closes 19:00, pay at the hotel…"></label>
       <label class="full">Attach to<select id="bk-attach"></select></label>
       <label class="full inline" id="bk-local-row" hidden><input type="checkbox" id="bk-local">Keep the PDF on this phone only</label>
     </div>
@@ -1931,7 +1931,7 @@ function fillBookingDialog(b, opts = {}) {
   ui.bkPending = {b, buf: opts.buf || null};
   $('#bk-kind').innerHTML = Object.entries(BK_KINDS).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join('');
   $('#bk-attach').innerHTML = attachOptions(b.attach);
-  const set = {title: b.title, kind: b.kind, provider: b.provider, ref: b.ref, names: b.names, dates: (b.dates || []).join(', '), times: (b.times || []).join(' → '), number: b.number, price: b.price, address: b.address, note: b.note};
+  const set = {title: b.title, kind: b.kind, provider: b.provider, ref: b.ref, names: b.names, dates: (b.dates || []).join(', '), times: (b.times || []).join(' → '), number: b.number, price: b.price, address: b.address, notes: b.notes};
   $('#bk-local-row').hidden = !(REMOTE && opts.buf); $('#bk-local').checked = false;
   Object.entries(set).forEach(([k, v]) => $(`#bk-${k}`).value = v || '');
   $('#bk-info').textContent = opts.info || 'Edit the booking details.';
@@ -1940,7 +1940,7 @@ function fillBookingDialog(b, opts = {}) {
 async function saveBooking() {
   const {b, buf} = ui.bkPending || {}; if (!b) return;
   const v = k => $(`#bk-${k}`).value.trim();
-  const rec = {...b, title: v('title') || 'Booking', kind: v('kind'), provider: v('provider'), ref: v('ref'), names: v('names'), price: v('price'), address: v('address'), number: v('number'), note: v('note'),
+  const rec = {...b, title: v('title') || 'Booking', kind: v('kind'), provider: v('provider'), ref: v('ref'), names: v('names'), price: v('price'), address: v('address'), number: v('number'), notes: v('notes'),
     dates: v('dates').split(/[,;]\s*/).filter(Boolean), times: v('times').split(/\s*(?:→|->|,)\s*/).filter(Boolean), attach: $('#bk-attach').value};
   rec.providerUrl = PROVIDERS.find(p => p.label.toLowerCase() === rec.provider.toLowerCase())?.url || (rec.provider === b.provider ? b.providerUrl : '');
   delete rec.empty; delete rec.airports;
@@ -3140,7 +3140,7 @@ function bkDayLine(b, iso) {
   if (iso === to) return `<span class="td-warn">${esc('Return today' + (t1 ? ` by ${t1}` : ''))}</span>${b.address ? ` · ${esc(b.address)}` : ''}`;
   return esc(`Return ${isoFmt(to)}${t1 ? ` by ${t1}` : ''}`);
 }
-const noteHTML = b => b.note ? `<p class="td-note">${esc(b.note)}</p>` : '';
+const noteHTML = b => b.notes ? `<p class="td-note">${esc(b.notes)}</p>` : '';
 const FILE_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
 function bkFileLine(b) {
   if (!b.fileId) return '';

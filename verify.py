@@ -526,7 +526,7 @@ with sync_playwright() as p:
     box = tp.locator(".td-ref").first.bounding_box()
     check("the ref is a big tap-to-copy button", box and box["height"] >= 44, str(box))
     check("tomorrow is folded away", tp.locator("details.td-next[open]").count() == 0 and tp.locator("details.td-next").count() == 1)
-    T(tp, """trip.bookings.push({id: 'tc1', kind: 'car', title: 'Test rental car', provider: 'Orix', ref: 'CAR777', attach: 'stop:' + dayInfo(2).s.id, dates: ['2026-12-29', '2026-12-31'], times: ['08:00', '19:00'], note: 'Desk closes 19:00', names: '', address: 'Sapporo Station'},
+    T(tp, """trip.bookings.push({id: 'tc1', kind: 'car', title: 'Test rental car', provider: 'Orix', ref: 'CAR777', attach: 'stop:' + dayInfo(2).s.id, dates: ['2026-12-29', '2026-12-31'], times: ['08:00', '19:00'], notes: 'Desk closes 19:00', names: '', address: 'Sapporo Station'},
         {id: 'tf0', kind: 'flight', title: 'Test flight in', ref: 'FLY001', attach: 'stop:' + trip.stops[0].id, dates: ['2026-12-27', '2026-12-28'], times: ['06:20'], names: '', address: ''}); save(); renderToday()""")
     txt = tp.inner_text("#today")
     check("a rental car shows on pick-up day with its time and note", "Pick up at 08:00" in txt and "Desk closes 19:00" in txt, txt[:300])
@@ -539,10 +539,10 @@ with sync_playwright() as p:
     check("booking refs in the list are 44px tap-to-copy buttons", box and box["height"] >= 44, str(box))
     tp.click("#td-bookings [data-action=bk-new]"); tp.wait_for_selector("#bk-dlg[open]")
     check("Add a booking opens the box without a PDF, and no phone-only option when not shared", T(tp, "$('#bk-local-row').hidden") and T(tp, "[...$('#bk-kind').options].some(o => o.value === 'car')"))
-    tp.fill("#bk-title", "Atami ryokan"); tp.fill("#bk-dates", "2027-01-12, 2027-01-13"); tp.fill("#bk-note", "Vid booked it"); tp.select_option("#bk-kind", "stay")
+    tp.fill("#bk-title", "Atami ryokan"); tp.fill("#bk-dates", "2027-01-12, 2027-01-13"); tp.fill("#bk-notes", "Vid booked it"); tp.select_option("#bk-kind", "stay")
     tp.click("#bk-dlg button[value=save]"); tp.wait_for_timeout(300)
     added = T(tp, "trip.bookings.find(b => b.title === 'Atami ryokan')")
-    check("a booking added by hand is saved with its note and no PDF", added and added.get("note") == "Vid booked it" and not added.get("fileId"), str(added)[:200])
+    check("a booking added by hand is saved with its note and no PDF", added and added.get("notes") == "Vid booked it" and not added.get("fileId"), str(added)[:200])
     check("Today lists the hand-added booking", "Atami ryokan" in tp.inner_text("#td-bookings"))
     T(tp, "setPage('today')"); tp.wait_for_timeout(200)
     tp.screenshot(path=str(SHOTS / "shot-today-bookings.png"), full_page=True)
