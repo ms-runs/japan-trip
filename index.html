@@ -214,6 +214,30 @@ body[data-page=today] .today{display:block}
 .td-next[open] summary{margin-bottom:8px}
 .td-spend{position:sticky;bottom:12px;align-self:stretch;border:0;border-radius:var(--r-lg);background:var(--accent);color:#fff;font-size:16px;font-weight:500;min-height:52px;padding:0 20px}
 .td-spend:hover{background:#163c66}
+.td-warn{color:var(--warn);font-weight:500}
+.td-note{font-size:13px;color:var(--ink);line-height:1.45}
+.td-bk-head{display:flex;align-items:baseline;justify-content:space-between;gap:12px;margin-bottom:8px}
+.td-bk-head h3{margin:0}
+.td-bk-head button{border:0;background:none;color:var(--accent);font-size:13px;min-height:44px;padding:0 2px}
+.td-bk{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg)}
+.td-bk-row{display:grid;grid-template-columns:56px minmax(0,1fr);gap:12px;padding:14px 16px;border-top:1px solid var(--line)}
+.td-bk-row:first-child{border-top:0}
+.td-bk-when{font-size:12px;line-height:1.35;color:var(--muted);font-variant-numeric:tabular-nums;padding-top:2px}
+.td-bk-when b{display:block;font-size:15px;font-weight:600;color:var(--ink)}
+.td-bk-main{min-width:0;display:flex;flex-direction:column;gap:8px}
+.td-bk-main .td-title{font-size:15px}
+.td-bk-acts{display:flex;flex-wrap:wrap;gap:8px}
+.td-bk-acts button{display:inline-flex;align-items:center;gap:6px;min-height:44px;padding:0 12px;border:1px solid var(--line2);border-radius:var(--r-md);background:#fff;color:var(--accent);font-size:13.5px}
+.td-bk-acts .ref{background:var(--paper);color:var(--ink);font:600 15px/1 ui-monospace,SFMono-Regular,Menlo,monospace;letter-spacing:.03em}
+.td-bk-file{font-size:12px;color:var(--muted);display:flex;align-items:center;gap:6px}
+.td-bk-file svg{width:14px;height:14px;fill:none;stroke:currentColor;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.td-bk-file.ok{color:var(--ok)}
+.td-bk-earlier summary{cursor:pointer;font-size:13.5px;color:var(--muted);min-height:44px;display:flex;align-items:center;padding:0 16px;border-top:1px solid var(--line)}
+.td-bk-earlier .td-bk-row{opacity:.7}
+.td-bk-earlier:first-child summary{border-top:0}
+.td-bk-empty{padding:14px 16px;font-size:13.5px;color:var(--muted)}
+dialog label.inline{flex-direction:row;align-items:center;gap:8px;font-size:13px;color:var(--ink);font-weight:400}
+dialog label.inline input{width:18px;height:18px;margin:0;accent-color:var(--accent)}
 /* Pre-trip checklist: full page, shared with everyone on the plan */
 .checklist{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 48px}
 body[data-page=checklist] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -426,8 +450,8 @@ body[data-page=changes] .playbar{display:none}
 .leg .bookings{grid-column:1/-1;margin:0}
 .clip{font-size:10.5px;color:var(--muted);white-space:nowrap;display:inline-flex;align-items:center;gap:3px}
 .clip svg{width:11px;height:11px;stroke:currentColor;fill:none;stroke-width:1.6;stroke-linecap:round;stroke-linejoin:round}
-.bar.upload label.btn{border:1px solid var(--line2);background:#fff;border-radius:var(--r-md);padding:6px 10px;font-size:12.5px;color:var(--ink);cursor:pointer;font-weight:500}
-.bar.upload label.btn:hover{border-color:var(--accent);color:var(--accent)}
+.bar.upload .btn{border:1px solid var(--line2);background:#fff;border-radius:var(--r-md);padding:6px 10px;font-size:12.5px;color:var(--ink);cursor:pointer;font-weight:500}
+.bar.upload .btn:hover{border-color:var(--accent);color:var(--accent)}
 #drop-hint{position:fixed;inset:0;z-index:40;background:rgba(27,72,120,.18);border:3px dashed var(--accent);display:none;align-items:center;justify-content:center;font:600 20px var(--f-sans);color:var(--accent);pointer-events:none}
 #drop-hint.on{display:flex}
 #bk-dlg .grid{display:grid;grid-template-columns:1fr 1fr;gap:8px}
@@ -483,7 +507,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
   /* Bigger targets for fingers */
   .stop-head{padding:13px 14px}
   .things li .x{width:32px;height:32px;font-size:12px}
-  .bar.upload span:last-child{display:none}
+  .bar.upload span:last-of-type{display:none}
   .prop-actions{background:var(--paper);margin:0 -16px;padding:10px 16px calc(10px + env(safe-area-inset-bottom));box-shadow:0 -6px 12px var(--paper)}
   .prop-actions button{flex:1;padding:12px 14px}
   /* Ideas: filters scroll sideways instead of filling the screen */
@@ -623,6 +647,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
       <span>Add a booking</span>
       <label class="btn" for="bk-file">Upload PDF</label>
       <input type="file" id="bk-file" accept="application/pdf,.pdf" multiple hidden>
+      <button type="button" class="btn" data-action="bk-new">Add by hand</button>
       <span>or drop PDFs on the page</span>
     </div>
     <div class="bar paste">
@@ -734,11 +759,13 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
       <label>Booking reference<input id="bk-ref"></label>
       <label>Names<input id="bk-names" placeholder="Who it's for"></label>
       <label>Dates<input id="bk-dates" placeholder="2026-11-15"></label>
-      <label>Times<input id="bk-times" placeholder="07:30 → 09:05"></label>
+      <label>Times<input id="bk-times" placeholder="07:30 → 09:05, or pick-up → return"></label>
       <label>Flight or train no.<input id="bk-number"></label>
       <label>Price<input id="bk-price"></label>
       <label class="full">Address<input id="bk-address"></label>
+      <label class="full">Notes<input id="bk-notes" placeholder="Desk closes 19:00, pay at the hotel…"></label>
       <label class="full">Attach to<select id="bk-attach"></select></label>
+      <label class="full inline" id="bk-local-row" hidden><input type="checkbox" id="bk-local">Keep the PDF on this phone only</label>
     </div>
     <div class="actions"><button value="cancel" formnovalidate>Cancel</button><button value="save" class="primary">Save booking</button></div>
   </form>
@@ -1449,7 +1476,7 @@ function normalize(t) {
   t.budget = {rate: 210, travellers: ['Miguel', 'Vid', 'Sam'], target: 0, ...(t.budget || {})};
   if (!t.proposals || typeof t.proposals !== 'object' || Array.isArray(t.proposals)) t.proposals = {};   // {id: {status, at, previous}}
   const targets = new Set(t.stops.flatMap((s, i) => [`stop:${s.id}`, ...(i ? [`leg:${s.id}`] : [])]));
-  t.bookings.forEach(b => { if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
+  t.bookings.forEach(b => { b.dates = Array.isArray(b.dates) ? b.dates : []; b.times = Array.isArray(b.times) ? b.times : []; if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
   return t;
 }
 let trip = normalize(readJSON(LS_KEY)) || normalize(readJSON(LS_OLD)) || normalize(structuredClone(DEFAULT_TRIP));
@@ -1716,7 +1743,7 @@ function renderStops() { $('#stops').innerHTML = trip.stops.map((s, i) => (i ? l
 // PDFs are read in the browser with pdf.js. Files are stored beside the plan: in this
 // browser (IndexedDB) when not shared, or in Supabase behind the trip code when shared.
 const PDFJS = 'https://cdnjs.cloudflare.com/ajax/libs/pdf.js/3.11.174/pdf.min.js';
-const BK_KINDS = {stay:{icon:'🏨', label:'Hotel or stay'}, flight:{icon:'✈', label:'Flight'}, train:{icon:'🚅', label:'Train'}, activity:{icon:'🎟', label:'Activity or ticket'}, other:{icon:'📄', label:'Other'}};
+const BK_KINDS = {stay:{icon:'🏨', label:'Hotel or stay'}, flight:{icon:'✈', label:'Flight'}, train:{icon:'🚅', label:'Train'}, activity:{icon:'🎟', label:'Activity or ticket'}, car:{icon:'🚗', label:'Rental car'}, other:{icon:'📄', label:'Other'}};
 // Known providers: how to spot them, and a web page that opens their app on phones where it's installed.
 const PROVIDERS = [
   {re:/booking\.com/i, label:'Booking.com', kind:'stay', url:'https://secure.booking.com/myreservations.html'},
@@ -1730,12 +1757,15 @@ const PROVIDERS = [
   {re:/\bJAL\b|japan airlines/i, label:'JAL', kind:'flight', url:'https://www.jal.co.jp/'},
   {re:/peach aviation|flypeach/i, label:'Peach', kind:'flight', url:'https://www.flypeach.com/'},
   {re:/jetstar/i, label:'Jetstar', kind:'flight', url:'https://www.jetstar.com/'},
+  {re:/air ?france/i, label:'Air France', kind:'flight', url:'https://www.airfrance.co.uk/'},
+  {re:/orix rent|orix car/i, label:'Orix', kind:'car', url:'https://car.orix.co.jp/eng/'},
+  {re:/times car|toyota rent|nippon rent|nissan rent/i, label:'Car rental', kind:'car', url:''},
   {re:/skymark/i, label:'Skymark', kind:'flight', url:'https://www.skymark.co.jp/en/'},
   {re:/qantas/i, label:'Qantas', kind:'flight', url:'https://www.qantas.com/'},
   {re:/smart ?ex|tokaido shinkansen|\bJR (?:central|west|east|kyushu)\b|shinkansen/i, label:'JR', kind:'train', url:'https://smart-ex.jp/en/'},
 ];
 const AIRPORTS = {HND:'tokyo', NRT:'tokyo', CTS:'sapporo', OKD:'sapporo', FUK:'fukuoka', NGS:'nagasaki', HIJ:'hiroshima', KIX:'osaka', ITM:'osaka', UKB:'kobe', OKA:'okinawa', NGO:'nagoya'};
-const CARRIERS = 'NH|JL|MM|GK|BC|JQ|QF|NZ|CX|SQ|UA|AA|DL|BA|EK|JX|7G|IJ|6J|HD|NU|VA|TR|KE|OZ';
+const CARRIERS = 'AF|KL|NH|JL|MM|GK|BC|JQ|QF|NZ|CX|SQ|UA|AA|DL|BA|EK|JX|7G|IJ|6J|HD|NU|VA|TR|KE|OZ';
 const MONTHS = {jan:1,feb:2,mar:3,apr:4,may:5,jun:6,jul:7,aug:8,sep:9,oct:10,nov:11,dec:12};
 
 function loadPdfJs() {
@@ -1841,27 +1871,35 @@ const fromB64 = b64 => Uint8Array.from(atob(b64), c => c.charCodeAt(0));
 // When the plan is shared, the copy in Supabase is the one everyone gets; each phone fetches it once and keeps it.
 const FILES = {
   local: id => idbDo('readonly', st => st.get(id)).then(r => r ? new Blob([r.data], {type: 'application/pdf'}) : null).catch(() => null),
-  async put(id, name, buf) {
-    if (!REMOTE) return idbDo('readwrite', st => st.put({name, data: buf}, id));
+  async put(id, name, buf, phoneOnly = false) {
+    if (!REMOTE || phoneOnly) return idbDo('readwrite', st => st.put({name, data: buf}, id)).then(() => ui.localFiles?.add(id));
     if (sync.foreign) throw new Error('this share code belongs to another trip.');
     const ok = await rpc('save_file', {p_key: TRIP_KEY, p_id: id, p_name: name, p_type: 'application/pdf', p_data: toB64(buf)});
     if (ok !== true) throw new Error('The shared plan must be saved before files can be added.');
-    idbDo('readwrite', st => st.put({name, data: buf}, id)).catch(() => {});
+    idbDo('readwrite', st => st.put({name, data: buf}, id)).then(() => ui.localFiles?.add(id)).catch(() => {});
   },
   async get(id) {
     const mine = await FILES.local(id); if (mine || !REMOTE) return mine;
+    if (trip.bookings.some(b => b.fileId === id && b.phoneOnly)) return null;   // kept on the phone that added it
     const [r] = await rpc('get_file', {p_key: TRIP_KEY, p_id: id}); if (!r) return null;
-    const bytes = fromB64(r.data); idbDo('readwrite', st => st.put({name: r.name || id, data: bytes.buffer}, id)).catch(() => {});
+    const bytes = fromB64(r.data); idbDo('readwrite', st => st.put({name: r.name || id, data: bytes.buffer}, id)).then(() => ui.localFiles?.add(id)).catch(() => {});
     return new Blob([bytes], {type: 'application/pdf'});
   },
-  async del(id) { idbDo('readwrite', st => st.delete(id)).catch(() => {}); if (REMOTE) await rpc('delete_file', {p_key: TRIP_KEY, p_id: id}); },
+  async del(id, phoneOnly = false) { idbDo('readwrite', st => st.delete(id)).then(() => ui.localFiles?.delete(id)).catch(() => {}); if (REMOTE && !phoneOnly) await rpc('delete_file', {p_key: TRIP_KEY, p_id: id}); },
+  // Which PDFs this phone already holds, for the "saved on this phone" line. Re-renders Today when that changes.
+  async refresh() {
+    const keys = await idbDo('readonly', st => st.getAllKeys()).catch(() => null); if (!keys) return;
+    const next = new Set(keys), prev = ui.localFiles;
+    ui.localFiles = next;
+    if (!prev || prev.size !== next.size || [...next].some(k => !prev.has(k))) renderToday();
+  },
   // Copy every booking PDF to this phone while there is a connection. Quiet and one at a time; failures retry on the next sync.
   async warm() {
     if (!REMOTE || sync.foreign || FILES.busy || !navigator.onLine) return;
     FILES.busy = true;
-    try { for (const b of trip.bookings) if (b.fileId && !(await FILES.local(b.fileId))) await FILES.get(b.fileId); }
+    try { for (const b of trip.bookings) if (b.fileId && !b.phoneOnly && !(await FILES.local(b.fileId))) await FILES.get(b.fileId); }
     catch (e) { console.warn('Could not copy a booking PDF to this phone yet.', e); }
-    finally { FILES.busy = false; }
+    finally { FILES.busy = false; FILES.refresh(); }
   },
 };
 
@@ -1893,7 +1931,8 @@ function fillBookingDialog(b, opts = {}) {
   ui.bkPending = {b, buf: opts.buf || null};
   $('#bk-kind').innerHTML = Object.entries(BK_KINDS).map(([k, v]) => `<option value="${k}">${v.icon} ${v.label}</option>`).join('');
   $('#bk-attach').innerHTML = attachOptions(b.attach);
-  const set = {title: b.title, kind: b.kind, provider: b.provider, ref: b.ref, names: b.names, dates: (b.dates || []).join(', '), times: (b.times || []).join(' → '), number: b.number, price: b.price, address: b.address};
+  const set = {title: b.title, kind: b.kind, provider: b.provider, ref: b.ref, names: b.names, dates: (b.dates || []).join(', '), times: (b.times || []).join(' → '), number: b.number, price: b.price, address: b.address, notes: b.notes};
+  $('#bk-local-row').hidden = !(REMOTE && opts.buf); $('#bk-local').checked = false;
   Object.entries(set).forEach(([k, v]) => $(`#bk-${k}`).value = v || '');
   $('#bk-info').textContent = opts.info || 'Edit the booking details.';
   openDlg('#bk-dlg');
@@ -1901,12 +1940,13 @@ function fillBookingDialog(b, opts = {}) {
 async function saveBooking() {
   const {b, buf} = ui.bkPending || {}; if (!b) return;
   const v = k => $(`#bk-${k}`).value.trim();
-  const rec = {...b, title: v('title') || 'Booking', kind: v('kind'), provider: v('provider'), ref: v('ref'), names: v('names'), price: v('price'), address: v('address'), number: v('number'),
+  const rec = {...b, title: v('title') || 'Booking', kind: v('kind'), provider: v('provider'), ref: v('ref'), names: v('names'), price: v('price'), address: v('address'), number: v('number'), notes: v('notes'),
     dates: v('dates').split(/[,;]\s*/).filter(Boolean), times: v('times').split(/\s*(?:→|->|,)\s*/).filter(Boolean), attach: $('#bk-attach').value};
   rec.providerUrl = PROVIDERS.find(p => p.label.toLowerCase() === rec.provider.toLowerCase())?.url || (rec.provider === b.provider ? b.providerUrl : '');
   delete rec.empty; delete rec.airports;
+  if (buf && REMOTE && $('#bk-local').checked) rec.phoneOnly = true;
   if (buf) {
-    try { await FILES.put(rec.fileId, rec.fileName, buf); }
+    try { await FILES.put(rec.fileId, rec.fileName, buf, rec.phoneOnly); }
     catch (e) { toast(`The PDF couldn’t be stored: ${e.message}`); console.warn(e); return; }
   }
   const i = trip.bookings.findIndex(x => x.id === rec.id);
@@ -1926,7 +1966,7 @@ async function openBookingFile(id) {
   const b = trip.bookings.find(x => x.id === id), w = window.open('', '_blank');   // open now, so pop-up blockers allow it
   try {
     const blob = await FILES.get(b.fileId);
-    if (!blob) { w?.close(); return toast('That PDF isn’t stored here. It may have been added in another browser before sharing was set up.'); }
+    if (!blob) { w?.close(); return toast(b.phoneOnly ? 'That PDF is kept only on the phone that added it.' : navigator.onLine ? 'That PDF isn’t stored here. It may have been added in another browser before sharing was set up.' : 'That PDF isn’t on this phone yet. Open the planner once with a connection to copy it.'); }
     const url = URL.createObjectURL(blob);
     if (w) w.location = url; else location.href = url;
     setTimeout(() => URL.revokeObjectURL(url), 60000);
@@ -3090,13 +3130,52 @@ function legsInto(i) {
   for (let k = i - 1; k > 0 && !trip.stops[k].nights; k--) out.unshift(k);
   return out;
 }
+// A rental car covers every day from pick-up to return; other bookings only their listed dates.
+const bkCovers = (b, iso) => b.kind === 'car' && b.dates[0] ? b.dates[0] <= iso && iso <= (b.dates[1] || b.dates[0]) : b.dates.includes(iso);
+const isoFmt = iso => fmt(new Date(iso + 'T00:00:00'));
+function bkDayLine(b, iso) {
+  if (b.kind !== 'car') return esc([b.times.join(' → '), b.address].filter(Boolean).join(' · '));
+  const [from, to] = [b.dates[0], b.dates[1] || b.dates[0]], [t0, t1] = b.times;
+  if (iso === from) return esc(['Pick up' + (t0 ? ` at ${t0}` : ''), b.address].filter(Boolean).join(' · '));
+  if (iso === to) return `<span class="td-warn">${esc('Return today' + (t1 ? ` by ${t1}` : ''))}</span>${b.address ? ` · ${esc(b.address)}` : ''}`;
+  return esc(`Return ${isoFmt(to)}${t1 ? ` by ${t1}` : ''}`);
+}
+const noteHTML = b => b.notes ? `<p class="td-note">${esc(b.notes)}</p>` : '';
+const FILE_OK = '<svg viewBox="0 0 24 24" aria-hidden="true"><path d="m5 12 5 5 9-10"/></svg>';
+function bkFileLine(b) {
+  if (!b.fileId) return '';
+  const here = ui.localFiles?.has(b.fileId);
+  if (here) return `<span class="td-bk-file ok">${FILE_OK}${b.phoneOnly ? 'PDF saved on this phone only' : 'PDF saved on this phone'}</span>`;
+  if (!ui.localFiles) return '';
+  return `<span class="td-bk-file">${b.phoneOnly ? 'PDF kept on the phone that added it' : 'PDF not on this phone yet'}</span>`;
+}
+// Every booking in date order, for the Today page: what's booked, its ref, and whether its PDF is on this phone.
+function bookingsListHTML(iso) {
+  const end = b => b.dates[1] && (b.kind === 'car' || b.kind === 'stay' || b.kind === 'flight') ? b.dates[1] : b.dates[0] || '';
+  const list = trip.bookings.slice().sort((a, b) => (a.dates[0] || '9999').localeCompare(b.dates[0] || '9999') || (a.times[0] || '').localeCompare(b.times[0] || ''));
+  const row = b => {
+    const k = BK_KINDS[b.kind] || BK_KINDS.other, d = b.dates[0] ? new Date(b.dates[0] + 'T00:00:00') : null;
+    const when = d ? `<b>${d.getDate()}</b>${esc(d.toLocaleDateString(undefined, {month: 'short'}))}${b.times[0] ? `<br>${esc(b.times[0])}` : ''}` : 'No date';
+    const span = b.dates[1] && b.dates[1] !== b.dates[0] ? `${b.kind === 'car' ? 'Return' : b.kind === 'stay' ? 'Out' : 'To'} ${isoFmt(b.dates[1])}${b.kind === 'car' && b.times[1] ? ` by ${b.times[1]}` : ''}` : '';
+    const sub = [b.provider && b.provider !== b.title ? b.provider : '', b.number, span, b.price].filter(Boolean).join(' · ');
+    const canSave = b.fileId && !b.phoneOnly && REMOTE && ui.localFiles && !ui.localFiles.has(b.fileId);
+    return `<div class="td-bk-row"><div class="td-bk-when">${when}</div><div class="td-bk-main">
+      <div class="td-title">${k.icon} ${esc(b.title)}</div>${sub ? `<div class="td-line">${esc(sub)}</div>` : ''}${noteHTML(b)}
+      <div class="td-bk-acts">${b.ref ? `<button class="ref" data-action="copy-text" data-v="${esc(b.ref)}" aria-label="Copy reference ${esc(b.ref)}">${esc(b.ref)}</button>` : ''}${b.fileId && !(b.phoneOnly && ui.localFiles && !ui.localFiles.has(b.fileId)) ? `<button data-action="bk-open" data-id="${b.id}">Open PDF</button>` : ''}${canSave ? `<button data-action="bk-warm">Save to this phone</button>` : ''}<button data-action="bk-edit" data-id="${b.id}">Edit</button></div>
+      ${bkFileLine(b)}</div></div>`;
+  };
+  const past = iso ? list.filter(b => b.dates[0] && end(b) < iso) : [], rest = list.filter(b => !past.includes(b));
+  const body = !list.length ? '<p class="td-bk-empty">No bookings yet. Add one by hand, or upload its PDF on the Plan tab.</p>'
+    : (past.length ? `<details class="td-bk-earlier"><summary>Earlier, ${past.length}</summary>${past.map(row).join('')}</details>` : '') + rest.map(row).join('');
+  return `<div class="td-sec" id="td-bookings"><div class="td-bk-head"><h3>All bookings${list.length ? `, ${list.length}` : ''}</h3><button data-action="bk-new">Add a booking</button></div><div class="td-bk">${body}</div></div>`;
+}
 function stayCard(s, iso) {
   const stays = trip.bookings.filter(b => b.kind === 'stay' && (b.attach === `stop:${s.id}` || (b.dates[0] && b.dates[0] <= iso && iso < (b.dates[1] || '9999'))));
   if (!stays.length) return `<p class="td-empty">No stay booked in ${esc(s.name)} yet.</p>`;
   return stays.map(b => {
     const maps = `https://www.google.com/maps/search/?api=1&query=${encodeURIComponent([b.title, b.address].filter(Boolean).join(' '))}`;
     return `<div class="td-card"><div class="td-title">🏨 ${esc(b.title)}</div>
-      <div class="td-line">${[b.dates.join(' – '), b.address].filter(Boolean).map(esc).join('<br>')}</div>${refBtn('Booking ref', b.ref)}
+      <div class="td-line">${[b.dates.join(' – '), b.address].filter(Boolean).map(esc).join('<br>')}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}
       <div class="td-links"><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a>${b.fileId ? `<button data-action="bk-open" data-id="${b.id}">Open PDF</button>` : ''}</div></div>`;
   }).join('');
 }
@@ -3107,13 +3186,13 @@ function renderToday() {
     const msg = T.state === 'nodate' ? 'Add a start date on the Plan tab and this page will show tonight’s stop, the day’s travel and the booking refs.'
       : T.state === 'before' ? `The trip starts on ${fmt(dateAt(0))}, in ${1 - T.d} day${T.d === 0 ? '' : 's'}.` : 'The trip is over. Welcome home.';
     const first = T.state === 'before' ? `<div class="td-sec"><h3>First night</h3><div class="td-card"><div class="td-title">${esc(trip.stops.find(x => x.nights)?.name || trip.stops[0].name)}</div></div></div>` : '';
-    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${first}</div>`;
-    return;
+    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${first}${bookingsListHTML(T.state === 'after' ? '9999' : '')}</div>`;
+    FILES.refresh(); return;
   }
   const info = dayInfo(T.d) || {i: trip.stops.length - 1, s: trip.stops.at(-1), night: 0, travel: false, last: true};
   const iso = ymd(T.date), s = info.s;
   const legs = info.travel ? legsInto(info.i).map(legCard).join('') : '';
-  const dated = trip.bookings.filter(b => b.dates.includes(iso) && b.kind !== 'stay' && !(info.travel && b.attach === `leg:${s.id}`));
+  const dated = trip.bookings.filter(b => bkCovers(b, iso) && b.kind !== 'stay' && !(info.travel && b.attach === `leg:${s.id}`));
   const dayLine = info.last ? 'Last day' : info.travel ? 'Travel day' : `Night ${info.night} of ${s.nights}`;
   const tom = T.d + 1 <= T.total ? dayInfo(T.d + 1) : null;
   const tomHTML = !tom ? `<p class="td-empty">${T.d > T.total ? 'Nothing after today.' : 'Tomorrow is the last day.'}</p>`
@@ -3123,9 +3202,11 @@ function renderToday() {
       <h2 class="td-stop">${esc(s.name)}</h2><p class="td-region">${esc(s.region)}</p></div>
     ${legs ? `<div class="td-sec"><h3>Getting there today</h3>${legs}</div>` : ''}
     ${info.last ? '' : `<div class="td-sec"><h3>Tonight</h3>${stayCard(s, iso)}</div>`}
-    ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${esc([b.times.join(' → '), b.address].filter(Boolean).join(' · '))}</div>${refBtn('Booking ref', b.ref)}</div>`).join('')}</div>` : ''}
+    ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${bkDayLine(b, iso)}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}${b.fileId ? `<div class="td-links"><button data-action="bk-open" data-id="${b.id}">Open PDF</button></div>` : ''}</div>`).join('')}</div>` : ''}
     <details class="td-next"><summary>Tomorrow</summary>${tomHTML}</details>
+    ${bookingsListHTML(iso)}
     ${spend}</div>`;
+  FILES.refresh();
 }
 function renderAll() { renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
 const byId = id => trip.stops.find(s => s.id === id);
@@ -3188,13 +3269,17 @@ const ACTIONS = {
   'prop-reopen': d => undoable('Back on the list to review.', () => { delete trip.proposals[d.id]; }),
   'prop-undo': d => undoProposal(d.id),
   'bk-open': d => openBookingFile(d.id),
+  'bk-new': () => { if (ui.bkBusy || $('#bk-dlg').open) return; ui.bkBusy = true; fillBookingDialog({id: uid(), kind: 'other', dates: [], times: [], attach: ui.openLeg ? `leg:${ui.openLeg}` : `stop:${ui.openStop || trip.stops[0].id}`}, {info: 'Fill in what you have. Only the title is needed.'}); },
+  'bk-warm': async () => { if (!navigator.onLine) return toast('No connection. The PDFs copy to this phone next time it is online.'); toast('Copying the PDFs to this phone…'); await FILES.warm();
+    const left = trip.bookings.filter(b => b.fileId && !b.phoneOnly && !ui.localFiles?.has(b.fileId)).length;
+    toast(left ? `${left} PDF${left > 1 ? 's' : ''} couldn’t be copied yet. They’ll try again on the next sync.` : 'PDFs saved on this phone.'); },
   'bk-copy': d => { const b = trip.bookings.find(x => x.id === d.id); navigator.clipboard.writeText(b.ref).then(() => toast(`Copied ${b.ref}.`), () => toast(`Reference: ${b.ref}`)); },
   'bk-edit': d => fillBookingDialog(structuredClone(trip.bookings.find(x => x.id === d.id))),
   'bk-delete': d => {
     const b = trip.bookings.find(x => x.id === d.id);
     undoable(`Removed ${b.title}.`, () => { trip.bookings = trip.bookings.filter(x => x !== b); });
     // the PDF itself goes once the undo window has passed, unless the booking came back
-    setTimeout(() => { if (!trip.bookings.some(x => x.fileId === b.fileId)) FILES.del(b.fileId).catch(e => console.warn(e)); }, 9000);
+    if (b.fileId) setTimeout(() => { if (!trip.bookings.some(x => x.fileId === b.fileId)) FILES.del(b.fileId, b.phoneOnly).catch(e => console.warn(e)); }, 9000);
   },
   'idea-filter': d => { view[d.g === 'where' ? 'ideaWhere' : 'ideaWhat'] = d.v; saveView(); renderIdeas(); },
   'idea-add': d => {
