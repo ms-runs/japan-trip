@@ -261,6 +261,10 @@ body[data-page=checklist] .checklist{display:block}
 .ck-meta{display:flex;gap:6px}
 .ck-who,.ck-cat{font-size:12px;padding:2px 4px;max-width:104px}
 .ck-group small{margin-left:8px;font-weight:400}
+.ck-people{grid-column:2/5;display:flex;flex-wrap:wrap;gap:6px;margin-top:2px}
+.ck-person{font:inherit;font-size:12.5px;padding:5px 12px;min-height:32px;border-radius:99px;border:1px solid rgba(0,0,0,.18);background:#fff;color:var(--ink,inherit);cursor:pointer}
+.ck-person[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.ck-tally{font-size:11px;font-weight:600;color:var(--muted);min-width:18px;text-align:center;margin-top:3px}
 /* Budget: full page, lines live in their own database table */
 .budget{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 56px}
 body[data-page=budget] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
@@ -524,6 +528,7 @@ html.homescreen-app #fs-btn,.fs-icon{display:none}
   .ck-item{grid-template-columns:auto 1fr auto}
   .ck-item .ck-meta{grid-column:2/4;grid-row:2}
   .ck-item .ck-note{grid-column:2/4}
+  .ck-people{grid-column:2/4}
   .ck-item{grid-template-columns:auto minmax(0,1fr) auto;padding:12px}
   .ck-item input[type=checkbox]{width:22px;height:22px}
   .ck-item .x{grid-column:3;grid-row:1;width:32px;height:32px}
@@ -1472,8 +1477,19 @@ function normalize(t) {
       .forEach(([id, cat, text, n, who]) => { if (!by.has(id)) t.checklist.push({id, cat, text, note: n, who, done: false}); });
     t.seeded.push('call-2026-11-08');
   }
+  if (!t.seeded.includes('per-person-ticks')) {   // things each traveller does for themselves get a tick each; done once
+    const start = {'ck-cash': ['Miguel', 'Sam'], 'ck-vjw': ['Miguel', 'Sam']};   // from the old "Miguel and Sam done" notes
+    ['ck-cash', 'ck-suica', 'ck-vjw', 'ck-passport', 'ck-data', 'ck-pdfs', 'ck-banks', 'ck-fees', 'ck-shoes', 'ck-bag', 'ck-adapter'].forEach(id => {
+      const c = t.checklist.find(x => x.id === id); if (!c || c.per) return;
+      c.per = true; c.by = {};
+      (c.done ? ['Miguel', 'Vid', 'Sam'] : (start[id] || [])).forEach(n => { c.by[n] = true; });
+      c.note = (c.note || '').replace(/\s*Miguel and Sam done,? Vid (?:to do|still to do|open)\.?/i, '').trim();
+    });
+    t.seeded.push('per-person-ticks');
+  }
   t.checklist.forEach(c => { c.id ||= uid(); c.text ??= ''; c.note ??= ''; c.cat ??= ''; c.who ??= ''; c.done = Boolean(c.done); });
   t.budget = {rate: 210, travellers: ['Miguel', 'Vid', 'Sam'], target: 0, ...(t.budget || {})};
+  t.checklist.forEach(c => { if (c.per) { c.by = (c.by && typeof c.by === 'object') ? c.by : {}; c.done = t.budget.travellers.every(n => c.by[n]); } });   // a per-person item is done when everyone has ticked
   if (!t.proposals || typeof t.proposals !== 'object' || Array.isArray(t.proposals)) t.proposals = {};   // {id: {status, at, previous}}
   const targets = new Set(t.stops.flatMap((s, i) => [`stop:${s.id}`, ...(i ? [`leg:${s.id}`] : [])]));
   t.bookings.forEach(b => { b.dates = Array.isArray(b.dates) ? b.dates : []; b.times = Array.isArray(b.times) ? b.times : []; if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
@@ -2808,13 +2824,14 @@ function renderChecklist() {
       const items = L.map((c, i) => [c, i]).filter(([c]) => (c.cat || 'Other') === g).sort((a, b) => a[0].done - b[0].done);   // finished ones sink to the bottom
       return `<h3 class="ck-group">${esc(g)}<small>${items.filter(([c]) => c.done).length}/${items.length}</small></h3>
     <ul class="ck-list">${items.map(([c, i]) => `<li class="ck-item${c.done ? ' done' : ''}">
-      <input type="checkbox" data-action="ck-toggle" data-id="${c.id}"${c.done ? ' checked' : ''} aria-label="Done: ${esc(c.text)}">
+      ${c.per ? `<span class="ck-tally" aria-hidden="true">${trip.budget.travellers.filter(n => c.by[n]).length}/${trip.budget.travellers.length}</span>` : `<input type="checkbox" data-action="ck-toggle" data-id="${c.id}"${c.done ? ' checked' : ''} aria-label="Done: ${esc(c.text)}">`}
       <input class="ck-text" data-bind="checklist.${i}.text" value="${esc(c.text)}" aria-label="Item">
       <div class="ck-meta">
-        <select class="ck-who" data-bind="checklist.${i}.who" aria-label="Who is doing ${esc(c.text)}"><option value="">Everyone</option>${trip.budget.travellers.map(n => `<option${n === c.who ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
+        ${c.per ? '' : `<select class="ck-who" data-bind="checklist.${i}.who" aria-label="Who is doing ${esc(c.text)}"><option value="">Everyone</option>${trip.budget.travellers.map(n => `<option${n === c.who ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>`}
         <select class="ck-cat" data-bind="checklist.${i}.cat" aria-label="Group for ${esc(c.text)}">${cats.map(n => `<option${n === (c.cat || 'Other') ? ' selected' : ''}>${esc(n)}</option>`).join('')}</select>
       </div>
       <button class="x" data-action="ck-delete" data-id="${c.id}" aria-label="Remove ${esc(c.text)}" title="Remove">✕</button>
+      ${c.per ? `<div class="ck-people" role="group" aria-label="Who has done ${esc(c.text)}">${trip.budget.travellers.map(n => `<button type="button" class="ck-person" data-action="ck-person" data-id="${c.id}" data-n="${esc(n)}" aria-pressed="${Boolean(c.by[n])}">${c.by[n] ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div>` : ''}
       <textarea class="ck-note" rows="2" data-bind="checklist.${i}.note" placeholder="Add a note" aria-label="Note for ${esc(c.text)}">${esc(c.note)}</textarea>
     </li>`).join('')}</ul>`; }).join('')}
     <form class="ck-add" id="ck-add"><input id="ck-new" placeholder="Add something to do before the trip" autocomplete="off"><button class="btn" type="submit">Add</button></form>
@@ -3258,6 +3275,7 @@ const ACTIONS = {
     openLine({id: uid(), item: b.title, booking: b.id, amount: pr?.amount ?? '', cur: pr?.cur || 'JPY', status: 'paid', stop: byId(at) ? at : 'general',
       cat: {flight: 'flights', train: 'transport', stay: 'stay', activity: 'activity'}[b.kind] || 'other', split: 'all', date: (b.dates || [])[0] || '', notes: b.ref ? `Ref ${b.ref}` : ''});
   },
+  'ck-person': d => { const c = trip.checklist.find(x => x.id === d.id); c.by = {...c.by, [d.n]: !c.by?.[d.n]}; c.done = trip.budget.travellers.every(n => c.by[n]); save(); renderChecklist(); },
   'ck-toggle': d => { const c = trip.checklist.find(x => x.id === d.id); c.done = !c.done; save(); renderChecklist(); },
   'ck-delete': d => { const c = trip.checklist.find(x => x.id === d.id); undoable(`Removed ${c.text || 'item'}.`, () => { trip.checklist = trip.checklist.filter(x => x !== c); }); },
   'prop-show': d => { view.propShow = d.v; saveView(); renderProposals(); renderMap(); fitShown(); },
