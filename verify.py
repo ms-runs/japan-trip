@@ -16,6 +16,12 @@ SHOTS = HERE / "screenshots"; SHOTS.mkdir(exist_ok=True)
 PORT = 8765
 results = []
 
+def open_page(pg, v):
+    """Ideas, Proposals, Checklist and Apps live under the Other tab."""
+    if v in ("ideas", "changes", "checklist", "apps"):
+        pg.click("[data-action=page][data-v=other]")
+    pg.click(f"[data-action=page][data-v={v}]")
+
 def check(name, ok, detail=""):
     results.append((bool(ok), name, detail))
     print(("  PASS " if ok else "  FAIL ") + name + (f"  — {detail}" if detail else ""))
@@ -313,7 +319,7 @@ with sync_playwright() as p:
     print("\n10. Instagram ideas page")
     ctx = ctx_new(viewport={"width": 1400, "height": 900}); pg = new_page(ctx, errors)
     pg.goto(f"{BASE}/_list_test.html"); T(pg, "localStorage.clear()"); pg.reload(); pg.wait_for_timeout(500)
-    pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
+    open_page(pg, "ideas"); pg.wait_for_timeout(200)
     check("ideas page opens and the map/plan is hidden", pg.locator("#ideas").is_visible() and not pg.locator(".app").is_visible())
     check("one general list: all 268 ideas shown, no source switcher", pg.locator(".idea").count() == 268 and pg.locator("#idea-src").count() == 0, str(pg.locator(".idea").count()))
     check("the 45 Instagram ideas carry a small camera mark, the others don't", pg.locator(".idea .src-ig").count() == 45, str(pg.locator(".idea .src-ig").count()))
@@ -358,8 +364,23 @@ with sync_playwright() as p:
     R = T(pg, "runChecks()")
     check("in-app checks clean with ideas", not [r for r in R if r["state"] == "fail"], "; ".join(f"{r['name']}: {r['detail']}" for r in R if r["state"] == "fail"))
     print("\n10b. Vid's places in the one list")
-    pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
-    check("tab is now called Ideas", pg.locator("[data-action=page][data-v=ideas]").inner_text().startswith("Ideas"))
+    open_page(pg, "ideas"); pg.wait_for_timeout(200)
+    check("Ideas page is titled Ideas", pg.locator("#subbar-title").inner_text() == "Ideas")
+    # Other menu: Ideas, Proposals, Checklist and Apps hang off it, and every page has a way back
+    tabs = [b.inner_text().split("\n")[0].strip() for b in pg.locator(".tabs button").all()]
+    check("tab bar is Today, Plan, Budget, Other", tabs == ["Today", "Plan", "Budget", "Other"], str(tabs))
+    pg.click("[data-action=page][data-v=other]"); pg.wait_for_timeout(150)
+    check("Other shows Ideas, Proposals, Checklist and Apps", pg.locator("#other .ot-row").count() == 4)
+    for v, title in [("ideas", "Ideas"), ("changes", "Proposals"), ("checklist", "Checklist"), ("apps", "Apps")]:
+        pg.click("[data-action=page][data-v=other]"); pg.click(f"#other [data-v={v}]"); pg.wait_for_timeout(150)
+        ok = pg.locator("#subbar").is_visible() and pg.locator("#subbar-title").inner_text() == title and pg.locator("[data-action=page][data-v=other]").first.get_attribute("aria-pressed") == "true"
+        pg.click("#subbar button"); pg.wait_for_timeout(100)
+        check(f"{title}: back bar returns to Other", ok and pg.locator("#other").is_visible() and not pg.locator("#subbar").is_visible())
+    pg.click("#other [data-v=apps]"); pg.wait_for_timeout(150)
+    check("Apps page has a tile for each app, with name and one-line reason", pg.locator(".ap-wrap > .ap-grid .ap-tile").count() == 8 and all(t.locator("b").count() and t.locator("span:not(.ap-ico)").count() for t in pg.locator(".ap-wrap > .ap-grid .ap-tile").all()))
+    check("tiles link to the App Store or the website", all(h.startswith(("https://apps.apple.com/app/id", "itms-apps://", "https://vjw-lp")) for h in [t.get_attribute("href") for t in pg.locator(".ap-tile").all()]))
+    check("Apps page lists other popular options at the bottom", pg.locator(".ap-alt").count() >= 5 and pg.locator("h3", has_text="Other popular options").count() == 1)
+    open_page(pg, "ideas"); pg.wait_for_timeout(150)
     VID = '.idea:has(footer span:text-is("Vid’s list"))'
     check("no source switcher: Vid's 214 places are in the same list", pg.locator("[data-action=idea-src]").count() == 0 and pg.locator(VID).count() == 214, str(pg.locator(VID).count()))
     pg.locator("[data-action=idea-filter][data-g=where][data-v=__near]").click(); pg.wait_for_timeout(200)
@@ -388,7 +409,7 @@ with sync_playwright() as p:
     pg.evaluate("""() => { trip.seeded = trip.seeded.filter(x => x !== 'checklist-tidy');
       trip.checklist.push({id: 't-h', text: 'Tokyo Hotel', cat: 'Other', note: '', who: '', done: false}, {id: 't-m', text: 'Study the menu', cat: 'Other', note: '', who: '', done: false});
       trip = normalize(trip); save(); }""")
-    pg.click("[data-action=page][data-v=checklist]"); pg.wait_for_timeout(300)
+    open_page(pg, "checklist"); pg.wait_for_timeout(300)
     check("booking items filed under Other move to Reservations (once), others stay", pg.evaluate("trip.checklist.find(c => c.id === 't-h').cat") == "Reservations" and pg.evaluate("trip.checklist.find(c => c.id === 't-m').cat") == "Other")
     groups = pg.locator(".ck-group").all_inner_texts()
     check("groups are ordered most urgent first, with a done count", groups[0].startswith("RESERVATIONS") and groups[-1].startswith("OTHER") and "0/" in groups[0], str(groups))
@@ -403,7 +424,7 @@ with sync_playwright() as p:
     check("ticking Vid completes a per-person item; ticking again reopens it", pg.evaluate("trip.checklist.find(c => c.id === 'ck-cash').done") is True)
     pg.locator(".ck-person[data-id=ck-cash][data-n=Vid]").click(); pg.wait_for_timeout(200)
     check("unticking one person reopens the item", pg.evaluate("trip.checklist.find(c => c.id === 'ck-cash').done") is False)
-    pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
+    open_page(pg, "ideas"); pg.wait_for_timeout(200)
     print("\n10d. Quick expense (Spent something?)")
     pg.click("[data-action=page][data-v=budget]"); pg.wait_for_timeout(300)
     check("'Spent something?' is the first thing on the budget page", pg.locator(".bd-wrap .card").first.inner_text().startswith("Spent something?"))
@@ -443,9 +464,9 @@ with sync_playwright() as p:
     T(pg, "budget.lines = budget.lines.filter(l => l.id !== 'st-test'); renderBudget(); 1")
     R = T(pg, "runChecks()")
     check("in-app checks clean with quick expenses", not [r for r in R if r["state"] == "fail"], "; ".join(f"{r['name']}: {r['detail']}" for r in R if r["state"] == "fail"))
-    pg.click("[data-action=page][data-v=ideas]"); pg.wait_for_timeout(200)
+    open_page(pg, "ideas"); pg.wait_for_timeout(200)
     mob = ctx_new(viewport={"width": 390, "height": 844}, is_mobile=True, has_touch=True); mp = new_page(mob, errors)
-    mp.goto(f"{BASE}/_list_test.html"); mp.wait_for_timeout(400); mp.click("[data-action=page][data-v=ideas]"); mp.wait_for_timeout(200)
+    mp.goto(f"{BASE}/_list_test.html"); mp.wait_for_timeout(400); open_page(mp, "ideas"); mp.wait_for_timeout(200)
     mp.screenshot(path=str(SHOTS / "shot-ideas-mobile.png"))
     check("no script errors on the ideas page", not errors, "; ".join(errors[:3]))
     mob.close(); ctx.close()
