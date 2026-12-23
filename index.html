@@ -493,7 +493,7 @@ body[data-page=other] .other,body[data-page=apps] .apps{display:block}
 .ap-sub{color:var(--muted);font-size:13px;margin-bottom:16px}
 .ap-grid{display:grid;grid-template-columns:repeat(auto-fill,minmax(150px,1fr));gap:10px;margin-bottom:26px}
 .ap-tile{display:flex;flex-direction:column;gap:6px;padding:12px;min-height:150px;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);color:inherit;text-decoration:none}
-.ap-tile .ap-ico{width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:600 24px var(--f-serif)}
+.ap-tile .ap-ico{position:relative;overflow:hidden;width:52px;height:52px;border-radius:12px;display:flex;align-items:center;justify-content:center;color:#fff;font:600 24px var(--f-serif)}
 .ap-tile b{font-size:15px;font-weight:600;margin-top:2px}
 .ap-tile span{font-size:12.5px;color:var(--muted);line-height:1.35}
 .ap-tile small{margin-top:auto;font-size:11px;font-weight:600;color:var(--accent)}
@@ -502,6 +502,7 @@ body[data-page=other] .other,body[data-page=apps] .apps{display:block}
 .ap-alt h4{font-size:13px;font-weight:600;margin-bottom:6px}
 .ap-alt .ap-grid{margin-bottom:0}
 .ap-alt .ap-tile{min-height:0;flex-direction:row;align-items:center;gap:10px;padding:9px 10px}
+.ap-ico img{position:absolute;inset:0;width:100%;height:100%;object-fit:cover}
 .ap-alt .ap-tile .ap-ico{width:36px;height:36px;font-size:17px;border-radius:9px;flex:none}
 .ap-alt .ap-t{display:flex;flex-direction:column;min-width:0}
 .ap-alt .ap-t b{margin:0;font-size:13.5px}
@@ -2626,42 +2627,42 @@ function undoProposal(id) {
 const shownTrip = () => (view.page === 'changes' && ui.preview) || trip;
 
 // ═══ APPS: recommended for Japan, from the saved posts ═══════════════════════
-// id = App Store id (opens the app's page, or the app if installed); q = App Store search when the id isn't confirmed.
+// id = App Store id (opens the app's page, or the app if installed); ic = icon file in icons/ (the letter shows if it is missing).
 const APPS = [
-  {name: 'Suica', why: 'Tap in on trains and pay at shops; add it to iPhone Wallet as a Transit Card.', id: '1156875272', c: '#2e8b57'},
-  {name: 'Google Maps', why: 'Train routes by station number (like JY-01), which beats reading station names.', id: '585027354', c: '#3b78e7'},
-  {name: 'GO', why: 'The main taxi app in Japan: hail a cab and pay without cash.', id: '1254341709', c: '#d4202c'},
-  {name: 'Tabelog', why: 'Japan’s restaurant ratings, with booking built in.', id: '763377066', c: '#d98a1d'},
-  {name: 'LUUP', why: 'Rent an e-scooter or bike by the minute for short hops in Tokyo.', q: 'LUUP', c: '#16a6b6'},
-  {name: 'Klook', why: 'Book activities and tickets, and buy an eSIM before you land.', id: '961850126', c: '#e8590c'},
-  {name: 'UNIQLO', why: 'Check whether your size is in stock at a store near you.', q: 'UNIQLO JP', c: '#c8102e'},
+  {name: 'Suica', ic: 'suica', id: '1156875272', why: 'Tap in on trains and pay at shops; add it to iPhone Wallet as a Transit Card.',  c: '#2e8b57'},
+  {name: 'Google Maps', ic: 'google-maps', id: '585027354', why: 'Train routes by station number (like JY-01), which beats reading station names.',  c: '#3b78e7'},
+  {name: 'GO', ic: 'go', id: '1254341709', why: 'The main taxi app in Japan: hail a cab and pay without cash.',  c: '#d4202c'},
+  {name: 'Tabelog', ic: 'tabelog', id: '763377066', why: 'Japan’s restaurant ratings, with booking built in.',  c: '#d98a1d'},
+  {name: 'LUUP', ic: 'luup', id: '1445630390', why: 'Rent an e-scooter or bike by the minute for short hops in Tokyo.',  c: '#16a6b6'},
+  {name: 'Klook', ic: 'klook', id: '961850126', why: 'Book activities and tickets, and buy an eSIM before you land.',  c: '#e8590c'},
+  {name: 'UNIQLO', ic: 'uniqlo', id: '460989014', why: 'Check whether your size is in stock at a store near you.',  c: '#c8102e'},
   {name: 'Visit Japan Web', why: 'Do immigration and customs online before landing, then screenshot the QR codes.', url: 'https://vjw-lp.digital.go.jp/en/', web: true, c: '#3a3531'},
 ];
 const APP_ALTS = [
   {for: 'Trains and maps', list: [
-    {name: 'Japan Travel by NAVITIME', why: 'Door-to-door routes with fares and platform numbers.', q: 'Japan Travel by NAVITIME', c: '#1b6ec2'},
-    {name: 'Jorudan', why: 'Long-time favourite for timetables and last trains.', q: 'Jorudan Transit', c: '#2f7d32'}]},
+    {name: 'Japan Travel by NAVITIME', ic: 'navitime', id: '686373726', why: 'Door-to-door routes with fares and platform numbers.',  c: '#1b6ec2'},
+    {name: 'Jorudan', ic: 'jorudan', id: '299490481', why: 'Long-time favourite for timetables and last trains.',  c: '#2f7d32'}]},
   {for: 'Taxis', list: [
-    {name: 'Uber', why: 'Works in Japan with your usual account, mostly Tokyo.', q: 'Uber', c: '#111'},
-    {name: 'S.RIDE', why: 'Another big taxi app with in-app payment.', q: 'S.RIDE taxi', c: '#e60012'}]},
+    {name: 'Uber', ic: 'uber', id: '368677368', why: 'Works in Japan with your usual account, mostly Tokyo.',  c: '#111'},
+    {name: 'S.RIDE', ic: 'sride', id: '1458325928', why: 'Another big taxi app with in-app payment.',  c: '#e60012'}]},
   {for: 'Restaurants', list: [
-    {name: 'Retty', why: 'Recommendations from real diners, easy to browse.', q: 'Retty', c: '#d23f31'},
-    {name: 'Gurunavi', why: 'Big listings with English menus and booking.', q: 'Gurunavi', c: '#e8590c'}]},
+    {name: 'Retty', ic: 'retty', id: '473919569', why: 'Recommendations from real diners, easy to browse.',  c: '#d23f31'},
+    {name: 'Gurunavi', ic: 'gurunavi', id: '311691979', why: 'Big listings with English menus and booking.',  c: '#e8590c'}]},
   {for: 'Bikes and scooters', list: [
-    {name: 'HELLO CYCLING', why: 'Bike share with ports across many cities.', q: 'HELLO CYCLING', c: '#e60012'},
-    {name: 'docomo bike share', why: 'Bike share, strong in Tokyo and Osaka.', q: 'docomo bike share', c: '#cc0033'}]},
+    {name: 'HELLO CYCLING', ic: 'hello-cycling', id: '1216653677', why: 'Bike share with ports across many cities.',  c: '#e60012'},
+    {name: 'docomo bike share', ic: 'docomo-bike', id: '1475196715', why: 'Bike share, strong in Tokyo and Osaka.',  c: '#cc0033'}]},
   {for: 'Activities', list: [
-    {name: 'KKday', why: 'Tours and passes, often cheaper than the big sites.', q: 'KKday', c: '#2a9d8f'},
-    {name: 'GetYourGuide', why: 'Free cancellation on most day tours.', q: 'GetYourGuide', c: '#e8590c'}]},
+    {name: 'KKday', ic: 'kkday', id: '1248267356', why: 'Tours and passes, often cheaper than the big sites.',  c: '#2a9d8f'},
+    {name: 'GetYourGuide', ic: 'getyourguide', id: '705079381', why: 'Free cancellation on most day tours.',  c: '#e8590c'}]},
   {for: 'eSIM', list: [
-    {name: 'Airalo', why: 'Cheap data plans for Japan, set up in minutes.', q: 'Airalo', c: '#e8590c'},
-    {name: 'Ubigi', why: 'Data eSIM that works across several countries.', q: 'Ubigi', c: '#1b6ec2'},
-    {name: 'Saily', why: 'Simple eSIM plans with a clear usage meter.', q: 'Saily eSIM', c: '#6a3fd1'}]},
+    {name: 'Airalo', ic: 'airalo', id: '1475911720', why: 'Cheap data plans for Japan, set up in minutes.',  c: '#e8590c'},
+    {name: 'Ubigi', ic: 'ubigi', id: '1375857674', why: 'Data eSIM that works across several countries.',  c: '#1b6ec2'},
+    {name: 'Saily', ic: 'saily', id: '6475045151', why: 'Simple eSIM plans with a clear usage meter.',  c: '#6a3fd1'}]},
   {for: 'Suica', list: [
-    {name: 'Welcome Suica Mobile', why: 'A Suica made for visitors, set up inside the app.', id: '6738336566', c: '#2e8b57'}]},
+    {name: 'Welcome Suica Mobile', ic: 'welcome-suica', id: '6738336566', why: 'A Suica made for visitors, set up inside the app.',  c: '#2e8b57'}]},
 ];
 const appHref = a => a.url || (a.id ? `https://apps.apple.com/app/id${a.id}` : `itms-apps://search.itunes.apple.com/WebObjects/MZSearch.woa/wa/search?media=software&q=${encodeURIComponent(a.q)}`);
-const appTile = (a, alt) => `<a class="ap-tile" href="${esc(appHref(a))}"${a.url ? ' target="_blank" rel="noopener"' : ''}><span class="ap-ico" style="background:${a.c}" aria-hidden="true">${esc(a.name[0])}</span>${alt ? `<span class="ap-t"><b>${esc(a.name)}</b><span>${esc(a.why)}</span></span>` : `<b>${esc(a.name)}</b><span>${esc(a.why)}</span><small>${a.web ? 'Open website ›' : a.id ? 'Open in App Store ›' : 'Find in App Store ›'}</small>`}</a>`;
+const appTile = (a, alt) => `<a class="ap-tile" href="${esc(appHref(a))}"${a.url ? ' target="_blank" rel="noopener"' : ''}><span class="ap-ico" style="background:${a.c}" aria-hidden="true">${a.ic ? `<img src="icons/${a.ic}.jpg" alt="" loading="lazy" onerror="this.remove()">` : ''}${esc(a.name[0])}</span>${alt ? `<span class="ap-t"><b>${esc(a.name)}</b><span>${esc(a.why)}</span></span>` : `<b>${esc(a.name)}</b><span>${esc(a.why)}</span><small>${a.web ? 'Open website ›' : a.id ? 'Open in App Store ›' : 'Find in App Store ›'}</small>`}</a>`;
 function renderApps() {
   if (view.page !== 'apps') return;
   $('#apps').innerHTML = `<div class="ap-wrap"><h2>Apps to install</h2>
