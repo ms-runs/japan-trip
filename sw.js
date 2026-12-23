@@ -6,8 +6,10 @@
 // saved copy is only used if that fails or takes more than a few seconds.
 //
 // Nothing about the trip is stored here: no plan, no trip code, no booking files. Those stay in the page's own storage.
-const CACHE = 'japan-trip-shell-v1';
-const SHELL = ['./', 'index.html', 'icon-192.png', 'apple-touch-icon.png'];
+const CACHE = 'japan-trip-shell-v2';
+// App icons for the Apps page (kept so the tiles look right offline)
+const APP_ICONS = ['icons/airalo.jpg', 'icons/docomo-bike.jpg', 'icons/getyourguide.jpg', 'icons/go.jpg', 'icons/google-maps.jpg', 'icons/gurunavi.jpg', 'icons/hello-cycling.jpg', 'icons/jorudan.jpg', 'icons/kkday.jpg', 'icons/klook.jpg', 'icons/luup.jpg', 'icons/navitime.jpg', 'icons/retty.jpg', 'icons/saily.jpg', 'icons/sride.jpg', 'icons/suica.jpg', 'icons/tabelog.jpg', 'icons/uber.jpg', 'icons/ubigi.jpg', 'icons/uniqlo.jpg', 'icons/welcome-suica.jpg'];
+const SHELL = ['./', 'index.html', 'icon-192.png', 'apple-touch-icon.png', ...APP_ICONS];
 const FONT_HOSTS = ['fonts.googleapis.com', 'fonts.gstatic.com'];
 const SLOW_MS = 4000;
 

@@ -379,6 +379,10 @@ with sync_playwright() as p:
     pg.click("#other [data-v=apps]"); pg.wait_for_timeout(150)
     check("Apps page has a tile for each app, with name and one-line reason", pg.locator(".ap-wrap > .ap-grid .ap-tile").count() == 8 and all(t.locator("b").count() and t.locator("span:not(.ap-ico)").count() for t in pg.locator(".ap-wrap > .ap-grid .ap-tile").all()))
     check("tiles link to the App Store or the website", all(h.startswith(("https://apps.apple.com/app/id", "itms-apps://", "https://vjw-lp")) for h in [t.get_attribute("href") for t in pg.locator(".ap-tile").all()]))
+    sw_src = (HERE / "sw.js").read_text()
+    icons = pg.evaluate("[...APPS, ...APP_ALTS.flatMap(g => g.list)].map(a => a.ic).filter(Boolean)")
+    check("every app icon file exists and is kept offline by sw.js", icons and all((HERE / "icons" / f"{i}.jpg").exists() and f"icons/{i}.jpg" in sw_src for i in icons), str(len(icons)))
+    check("every app with a store id links straight to it", all(a.get("id") or a.get("url") for a in pg.evaluate("APPS")))
     check("Apps page lists other popular options at the bottom", pg.locator(".ap-alt").count() >= 5 and pg.locator("h3", has_text="Other popular options").count() == 1)
     open_page(pg, "ideas"); pg.wait_for_timeout(150)
     VID = '.idea:has(footer span:text-is("Vid’s list"))'
