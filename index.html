@@ -2944,10 +2944,9 @@ function renderFood() {
         <div class="fd-eat" role="group" aria-label="Who has eaten ${esc(f.d)}">${trip.budget.travellers.map(n => `<button type="button" data-action="food-eat" data-k="${esc(k)}" data-n="${esc(n)}" aria-pressed="${Boolean(who[n])}">${who[n] ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div></div></div>`; }).join('')}</div></section>`).join('')}
     <p class="fd-src">More dishes: <a href="${esc(FOOD_SRC[1])}" target="_blank" rel="noopener">${esc(FOOD_SRC[0])}</a>.</p></div>`;
   const svg = $('#fd-map'), on = $$('#fd-map path.on');
-  if (on.length) {   // zoom to the coloured prefectures
-    const bs = on.map(p => p.getBBox()), x0 = Math.min(...bs.map(b => b.x)), y0 = Math.min(...bs.map(b => b.y)), x1 = Math.max(...bs.map(b => b.x + b.width)), y1 = Math.max(...bs.map(b => b.y + b.height)), pad = 40;
-    svg.setAttribute('viewBox', `${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
-  }
+  // Fixed frames for the main islands (and with Okinawa). Measuring the coloured prefectures gave a huge box, because Tokyo includes islands far out in the Pacific.
+  const [x0, y0, x1, y1] = ids.has('JP47') ? [30, 20, 730, 820] : [195, 25, 735, 655];
+  svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
   const pick = p => { $$('#fd-map path.sel').forEach(x => x.classList.remove('sel')); p.classList.add('sel'); $('#fd-' + p.dataset.p)?.scrollIntoView({behavior: 'smooth', block: 'start'}); };
   on.forEach(p => { p.onclick = () => pick(p); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p); } }; });
 }
