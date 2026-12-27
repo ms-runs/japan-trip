@@ -196,6 +196,11 @@ body[data-page=ideas] .ideas{display:block}
 body[data-page=today] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
 body[data-page=today] .today{display:block}
 .td-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.td-clocks{display:flex;gap:10px}
+.td-clk{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.td-clk span{font-size:12px;font-weight:600;color:var(--muted)}
+.td-clk b{font:600 24px/1.2 var(--f-serif);font-variant-numeric:tabular-nums}
+.td-clk small{font-size:12px;color:var(--muted)}
 .td-date{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .td-stop{font:600 30px/1.15 var(--f-serif);margin-top:2px}
 .td-region{font-size:14px;color:var(--muted)}
@@ -3586,6 +3591,13 @@ function stayCard(s, iso) {
       <div class="td-links"><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a>${b.fileId ? `<button data-action="bk-open" data-id="${b.id}">Open PDF</button>` : ''}</div></div>`;
   }).join('');
 }
+// London and Japan clocks for Today: 24-hour, with the day when it differs from the viewer's day
+const CLOCKS = [['London', 'Europe/London'], ['Japan', 'Asia/Tokyo']];
+function clocksHTML() {
+  const now = new Date(), f = (z, o) => new Intl.DateTimeFormat('en-GB', {timeZone: z, ...o}).format(now), day = z => f(z, {weekday: 'short', day: 'numeric', month: 'short'});
+  return `<div class="td-clocks" id="td-clocks" role="group" aria-label="Local times">${CLOCKS.map(([n, z]) => `<div class="td-clk"><span>${n}</span><b>${f(z, {hour: '2-digit', minute: '2-digit', hour12: false})}</b><small>${day(z)}</small></div>`).join('')}</div>`;
+}
+setInterval(() => { const el = $('#td-clocks'); if (el && view.page === 'today' && !document.hidden) el.outerHTML = clocksHTML(); }, 15000);
 function renderToday() {
   if (view.page !== 'today') return;
   const T = tripToday(), el = $('#today'), spend = '<button class="td-spend" data-action="today-spend">+ ¥ Add expense</button>';
@@ -3594,7 +3606,7 @@ function renderToday() {
       : T.state === 'before' ? `The trip starts on ${fmt(dateAt(0))}, in ${1 - T.d} day${T.d === 0 ? '' : 's'}.` : 'The trip is over. Welcome home.';
     const first = T.state === 'before' ? `<div class="td-sec"><h3>First night</h3><div class="td-card"><div class="td-title">${esc(trip.stops.find(x => x.nights)?.name || trip.stops[0].name)}</div></div></div>` : '';
     const pb = phraseOfDay(Math.floor(Date.now() / 864e5));
-    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${first}<div class="td-sec"><h3>Phrase of the day</h3>${phraseCard(pb)}</div>${bookingsListHTML(T.state === 'after' ? '9999' : '')}</div>`;
+    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${clocksHTML()}${first}<div class="td-sec"><h3>Phrase of the day</h3>${phraseCard(pb)}</div>${bookingsListHTML(T.state === 'after' ? '9999' : '')}</div>`;
     FILES.refresh(); return;
   }
   const info = dayInfo(T.d) || {i: trip.stops.length - 1, s: trip.stops.at(-1), night: 0, travel: false, last: true};
@@ -3608,6 +3620,7 @@ function renderToday() {
   el.innerHTML = `<div class="td-wrap">
     <div><p class="td-date">${esc(T.date.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'}))} · Day ${Math.min(T.d, T.total)} of ${T.total} · ${dayLine}</p>
       <h2 class="td-stop">${esc(s.name)}</h2><p class="td-region">${esc(s.region)}</p></div>
+    ${clocksHTML()}
     ${legs ? `<div class="td-sec"><h3>Getting there today</h3>${legs}</div>` : ''}
     ${info.last ? '' : `<div class="td-sec"><h3>Tonight</h3>${stayCard(s, iso)}</div>`}
     ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${bkDayLine(b, iso)}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}${b.fileId ? `<div class="td-links"><button data-action="bk-open" data-id="${b.id}">Open PDF</button></div>` : ''}</div>`).join('')}</div>` : ''}
