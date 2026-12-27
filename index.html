@@ -475,9 +475,9 @@ body[data-sub] .subbar{display:flex}
 .subbar[hidden]{display:none!important}
 .subbar button{border:0;background:none;color:var(--accent);font-size:15px;font-weight:500;min-height:40px;padding:0 10px 0 4px}
 .subbar b{font:600 15px var(--f-serif)}
-.other,.apps,.phrases{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
-body[data-page=other] .app,body[data-page=apps] .app,body[data-page=phrases] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
-body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] .phrases{display:block}
+.other,.apps,.phrases,.food{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
+body[data-page=other] .app,body[data-page=apps] .app,body[data-page=phrases] .app,body[data-page=food] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] .phrases,body[data-page=food] .food{display:block}
 .ot-wrap{max-width:560px;margin:0 auto}
 .ot-wrap h2,.ap-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
 .ot-list{display:flex;flex-direction:column;gap:8px}
@@ -519,6 +519,38 @@ body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] 
 .ph-note{font-size:12.5px;color:var(--muted);line-height:1.35}
 .ph-src{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.5}
 .ph-src a{color:var(--accent)}
+.fd-wrap{max-width:720px;margin:0 auto}
+.fd-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
+.fd-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.fd-map{display:block;width:100%;height:auto;max-height:46vh;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-lg)}
+.fd-map path{fill:#ddd5c0;stroke:#f6f1e3;stroke-width:.6}
+.fd-map path.on{cursor:pointer;stroke-width:1}
+.fd-map path.sel{stroke:var(--ink);stroke-width:2.4}
+.fd-map text{font:600 15px var(--f-sans);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;pointer-events:none;text-anchor:middle}
+.fd-sec{margin-top:22px;scroll-margin-top:12px}
+.fd-sec h3{display:flex;align-items:baseline;gap:8px;font:600 18px var(--f-serif);margin-bottom:2px}
+.fd-sec h3 small{font:400 12px var(--f-sans);color:var(--muted)}
+.fd-stops{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.fd-list{display:flex;flex-direction:column;gap:8px}
+.fd-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 14px;display:flex;flex-direction:column;gap:1px;border-left-width:5px}
+.fd-card b{font-size:15px}
+.fd-card .fd-jp{font:600 13px var(--f-serif);color:var(--accent);margin-left:6px}
+.fd-card small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.fd-tally{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.fd-tally span{font-size:12.5px;padding:5px 12px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fd-tally b{font-weight:600}
+.fd-card{flex-direction:row;gap:12px;align-items:stretch;padding:10px 12px;border-left-width:1px}
+.fd-sprite{flex:none;width:76px;height:76px;border-radius:var(--r-md);border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#f4efe2 0 6px,#ece5d3 6px 12px);display:flex;align-items:center;justify-content:center}
+.fd-sprite svg{width:64px;height:64px;shape-rendering:crispEdges}
+.fd-card:not(.got) .fd-sprite svg{filter:brightness(0) opacity(.55)}
+.fd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fd-no{font:600 11px var(--f-sans);letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+.fd-card.got .fd-no{color:var(--ok)}
+.fd-eat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fd-eat button{font:inherit;font-size:12.5px;padding:4px 11px;min-height:32px;border-radius:99px;border:1px solid rgba(0,0,0,.18);background:#fff;color:var(--ink);cursor:pointer}
+.fd-eat button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.fd-src{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.5}
+.fd-src a{color:var(--accent)}
 /* ── Phones and narrow windows ─────────────────────────────────────────────── */
 @media (max-width:860px){
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
@@ -800,11 +832,13 @@ body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] 
       <button type="button" class="ot-row" data-action="page" data-v="checklist"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4M4 16l2 2 4-4M13 7h7M13 16h7"/></svg></span><span class="ot-t"><b>Checklist</b><small>Things to sort before and during the trip</small></span><small class="ot-n" id="ck-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="apps"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="ot-t"><b>Apps</b><small>Worth installing before we fly</small></span><small class="ot-n" id="apps-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="phrases"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8"/></svg></span><span class="ot-t"><b>Phrases</b><small>Japanese to say or show, works offline</small></span><small class="ot-n" id="phrases-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
+      <button type="button" class="ot-row" data-action="page" data-v="food"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></span><span class="ot-t"><b>Food map</b><small>What to eat in each place we stop</small></span><small class="ot-n" id="food-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
     </div>
   </div>
 </section>
 <section class="apps" id="apps" aria-label="Recommended apps"></section>
 <section class="phrases" id="phrases" aria-label="Japanese phrases"></section>
+<section class="food" id="food" aria-label="Food map"></section>
 <section class="today" id="today" aria-label="Today"></section>
 <section class="checklist" id="checklist" aria-label="Pre-trip checklist"></section>
 <section class="budget" id="budget" aria-label="Trip budget"></section>
@@ -1555,6 +1589,7 @@ function normalize(t) {
   t.checklist.forEach(c => { c.id ||= uid(); c.text ??= ''; c.note ??= ''; c.cat ??= ''; c.who ??= ''; c.done = Boolean(c.done); });
   t.budget = {rate: 210, travellers: ['Miguel', 'Vid', 'Sam'], target: 0, ...(t.budget || {})};
   t.checklist.forEach(c => { if (c.per) { c.by = (c.by && typeof c.by === 'object') ? c.by : {}; c.done = t.budget.travellers.every(n => c.by[n]); } });   // a per-person item is done when everyone has ticked
+  if (!t.food || typeof t.food !== 'object' || Array.isArray(t.food)) t.food = {};   // food map: {"JP01:Soup curry": {Miguel: true}}
   if (!t.proposals || typeof t.proposals !== 'object' || Array.isArray(t.proposals)) t.proposals = {};   // {id: {status, at, previous}}
   const targets = new Set(t.stops.flatMap((s, i) => [`stop:${s.id}`, ...(i ? [`leg:${s.id}`] : [])]));
   t.bookings.forEach(b => { b.dates = Array.isArray(b.dates) ? b.dates : []; b.times = Array.isArray(b.times) ? b.times : []; if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
@@ -2787,8 +2822,139 @@ function renderPhrases() {
 }
 $('#phrases-count').textContent = ` ${PHRASE_POOL.length}`;
 
-// Ideas, Proposals, Checklist, Apps and Phrases sit under the Other tab; each has a back bar to the menu.
-const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps', phrases: 'Phrases'};
+// ═══ FOOD MAP: regional dishes for each prefecture the plan passes through, in trip order ═══════════════════
+// Keyed by prefecture id. d = dish, jp = Japanese name to show or search, t = town, n = what it is.
+// Dishes are well-known regional specialities; the agriculture ministry's "Our Regional Cuisines" lists many more.
+const FOOD = {
+  JP01: {en: 'Hokkaidō', list: [
+    {d: 'Soup curry', jp: 'スープカレー', t: 'Sapporo', n: 'Thin spiced broth with a whole chicken leg and vegetables.'},
+    {d: 'Miso ramen', jp: '味噌ラーメン', t: 'Sapporo', n: 'Born here: thick noodles, rich miso broth, butter and corn on top.'},
+    {d: 'Genghis Khan', jp: 'ジンギスカン', t: 'Sapporo', n: 'Grilled lamb on a domed pan with vegetables.'},
+    {d: 'Seafood rice bowl', jp: '海鮮丼', t: 'Sapporo', n: 'Crab, sea urchin and salmon roe over rice. Try Nijo Market for breakfast.'},
+    {d: 'Sōya scallops', jp: 'ホタテ', t: 'Wakkanai', n: 'Sweet scallops from the cold northern sea.'},
+    {d: 'Octopus shabu-shabu', jp: 'たこしゃぶ', t: 'Wakkanai', n: 'Thin octopus slices swished in hot broth.'},
+    {d: 'Salmon roe bowl', jp: 'いくら丼', t: 'Abashiri', n: 'Fresh ikura from the Okhotsk coast.'}]},
+  JP29: {en: 'Nara', list: [
+    {d: 'Kakinoha-zushi', jp: '柿の葉寿司', t: 'Nara', n: 'Pressed mackerel sushi wrapped in persimmon leaves.'},
+    {d: 'Miwa somen', jp: '三輪そうめん', t: 'Nara', n: 'Fine hand-pulled wheat noodles, often cold.'},
+    {d: 'Narazuke', jp: '奈良漬', t: 'Nara', n: 'Vegetables pickled in sake lees.'},
+    {d: 'Kuzu mochi', jp: '葛餅', t: 'Nara', n: 'Chewy arrowroot sweet with kinako and syrup.'}]},
+  JP26: {en: 'Kyōto', list: [
+    {d: 'Yudōfu', jp: '湯豆腐', t: 'Kyoto', n: 'Tofu simmered in kombu broth, the classic temple meal.'},
+    {d: 'Kaiseki', jp: '懐石料理', t: 'Kyoto', n: 'Multi-course seasonal dinner. Book ahead.'},
+    {d: 'Obanzai', jp: 'おばんざい', t: 'Kyoto', n: 'Small home-style side dishes, often at a counter.'},
+    {d: 'Matcha sweets', jp: '抹茶スイーツ', t: 'Uji / Kyoto', n: 'Matcha parfait, soft serve and wagashi.'},
+    {d: 'Tsukemono', jp: '京漬物', t: 'Nishiki Market', n: 'Kyoto pickles, many to taste at the market.'}]},
+  JP27: {en: 'Ōsaka', list: [
+    {d: 'Takoyaki', jp: 'たこ焼き', t: 'Dōtonbori', n: 'Octopus balls with sauce, mayo and bonito flakes.'},
+    {d: 'Okonomiyaki', jp: 'お好み焼き', t: 'Osaka', n: 'Savoury cabbage pancake cooked on the table.'},
+    {d: 'Kushikatsu', jp: '串カツ', t: 'Shinsekai', n: 'Deep-fried skewers. One dip in the sauce only.'},
+    {d: 'Kitsune udon', jp: 'きつねうどん', t: 'Osaka', n: 'Udon with sweet fried tofu in light dashi.'}]},
+  JP28: {en: 'Hyōgo', list: [
+    {d: 'Kobe beef', jp: '神戸牛', t: 'Kobe', n: 'The famous marbled wagyu. Teppanyaki or steak.'},
+    {d: 'Akashiyaki', jp: '明石焼き', t: 'Akashi', n: 'Soft egg-and-octopus balls dipped in dashi.'},
+    {d: 'Soba-meshi', jp: 'そばめし', t: 'Kobe', n: 'Fried rice mixed with yakisoba noodles.'}]},
+  JP17: {en: 'Ishikawa', list: [
+    {d: 'Seafood bowl', jp: '海鮮丼', t: 'Kanazawa', n: 'Winter crab and fish at Ōmichō Market.'},
+    {d: 'Jibuni', jp: '治部煮', t: 'Kanazawa', n: 'Duck or chicken stew with wheat gluten, a Kaga classic.'},
+    {d: 'Kanazawa curry', jp: '金沢カレー', t: 'Kanazawa', n: 'Thick dark curry with a pork cutlet and shredded cabbage.'},
+    {d: 'Gold-leaf soft serve', jp: '金箔ソフト', t: 'Kanazawa', n: 'Ice cream covered in real edible gold.'}]},
+  JP20: {en: 'Nagano', list: [
+    {d: 'Shinshū soba', jp: '信州そば', t: 'Shiga Kōgen', n: 'Buckwheat noodles from the mountain region.'},
+    {d: 'Oyaki', jp: 'おやき', t: 'Nagano', n: 'Stuffed dumpling, often with nozawana greens.'},
+    {d: 'Apple sweets', jp: 'りんごスイーツ', t: 'Nagano', n: 'Nagano grows apples; look for pies and cider.'}]},
+  JP22: {en: 'Shizuoka', list: [
+    {d: 'Shirasu-don', jp: 'しらす丼', t: 'Atami', n: 'Tiny whitebait over rice, raw or lightly boiled.'},
+    {d: 'Himono', jp: '干物', t: 'Atami', n: 'Sun-dried fish grilled at the table.'},
+    {d: 'Fresh wasabi', jp: '生わさび', t: 'Shizuoka', n: 'Grated on the spot, much sweeter than tube wasabi.'}]},
+  JP13: {en: 'Tokyo', list: [
+    {d: 'Sushi', jp: '寿司', t: 'Tokyo', n: 'Edomae style, from counter to conveyor belt.'},
+    {d: 'Monjayaki', jp: 'もんじゃ焼き', t: 'Tsukishima', n: 'Runny griddle batter eaten with a tiny spatula.'},
+    {d: 'Tonkatsu', jp: 'とんかつ', t: 'Tokyo', n: 'Breaded pork cutlet with cabbage and miso soup.'},
+    {d: 'Yakitori', jp: '焼き鳥', t: 'Tokyo', n: 'Charcoal chicken skewers under the train tracks.'},
+    {d: 'Tamagoyaki', jp: '玉子焼き', t: 'Tsukiji', n: 'Sweet rolled omelette from the market stalls.'}]},
+  JP21: {en: 'Gifu', list: [
+    {d: 'Hida beef', jp: '飛騨牛', t: 'Takayama', n: 'Local wagyu, as skewers, sushi or hoba-miso.'},
+    {d: 'Takayama ramen', jp: '高山ラーメン', t: 'Takayama', n: 'Thin curly noodles in a soy broth.'}]},
+  JP40: {en: 'Fukuoka', list: [
+    {d: 'Hakata tonkotsu ramen', jp: '博多ラーメン', t: 'Fukuoka', n: 'Milky pork-bone broth, thin noodles, ask for kaedama.'},
+    {d: 'Mentaiko', jp: '明太子', t: 'Fukuoka', n: 'Spicy cod roe, on rice or in anything.'},
+    {d: 'Motsunabe', jp: 'もつ鍋', t: 'Fukuoka', n: 'Beef offal hotpot with garlic chives.'}]},
+  JP42: {en: 'Nagasaki', list: [
+    {d: 'Champon', jp: 'ちゃんぽん', t: 'Nagasaki', n: 'Noodles in a pork and seafood soup.'},
+    {d: 'Castella', jp: 'カステラ', t: 'Nagasaki', n: 'Dense honey sponge cake from Portuguese traders.'}]},
+  JP34: {en: 'Hiroshima', list: [
+    {d: 'Hiroshima okonomiyaki', jp: '広島焼き', t: 'Hiroshima', n: 'Layered, not mixed, with noodles inside.'},
+    {d: 'Oysters', jp: '牡蠣', t: 'Hiroshima', n: 'Grilled or fried, in season in winter.'},
+    {d: 'Momiji manjū', jp: 'もみじ饅頭', t: 'Miyajima', n: 'Maple-leaf cakes with bean paste.'}]},
+  JP47: {en: 'Okinawa', list: [
+    {d: 'Okinawa soba', jp: '沖縄そば', t: 'Naha', n: 'Wheat noodles in pork broth with soft rafute.'},
+    {d: 'Gōya chanpurū', jp: 'ゴーヤチャンプルー', t: 'Naha', n: 'Bitter melon stir-fry with tofu and egg.'},
+    {d: 'Taco rice', jp: 'タコライス', t: 'Kin', n: 'Spiced mince, cheese and lettuce on rice.'},
+    {d: 'Umi-budō', jp: '海ぶどう', t: 'Okinawa', n: 'Sea grapes, little salty beads that pop.'}]},
+};
+// Pixel sprites: every dish is a little original mascot. Grids are 16 wide; o outline, a/b/c dish colours, w white, e eye, p blush.
+const SPRITES = {
+  bowl: ['......w..w......','.....w..w.......','..oooooooooooo..','.oaaaaaaaaaaaao.','.oacaaaaaaacaao.','oooooooooooooooo','obbbbbbbbbbbbbbo','obbbebbbbbbebbbo','obbpbbbbbbbbpbbo','.obbbbbeebbbbbo.','..oobbbbbbbboo..','....oooooooo....'],
+  round: ['................','.....oooooo.....','...ooaaaaaaoo...','..oaaaaaaaaaao..','.oaacaaaaaacaao.','.oaaaaaaaaaaaao.','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','..oaaaaaaaaaao..','...ooaaaaaaoo...','.....oooooo.....'],
+  cake: ['................','..oooooooooooo..','.occcccccccccco.','.oaaaaaaaaaaaao.','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','.obbbbbbbbbbbbo.','..oooooooooooo..','................'],
+  fish: ['................','.....oooo.......','...ooaaaaoo...o.','..oaaaaaaaaoo.oo','.oaaaebaaaaaooo.','.oaaapaaaaaaaoo.','.oaaaaeaaaaoo.oo','..oaaaaaaaoo...o','...ooaaaaoo.....','.....oooo.......'],
+  cone: ['......oooo......','.....occcco.....','....occcccco....','...occcccccco...','...oooooooooo...','...oaaaaaaaao...','....oaebbeao....','....oapaaapao...','.....oaaeaao....','......oaaao.....','.......oao......','........o.......'],
+  stick: ['.......bb.......','.......bb.......','.....oooooo.....','...ooaaaaaaoo...','..oaaaaaaaaaao..','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','..oaaaaaaaaaao..','...ooaaaaaaoo...','.....oooooo.....','.......bb.......','.......bb.......'],
+};
+const PX = {o: '#3a2a22', w: '#fff', e: '#2b1d1a', p: '#f4a3a3'};
+const sprite = (t, a, b, c) => { const pal = {...PX, a, b, c}, rows = SPRITES[t].map(r => r.padEnd(16, '.')); let out = '';
+  rows.forEach((r, y) => { for (let x = 0; x < 16;) { const ch = r[x]; let n = 1; while (x + n < 16 && r[x + n] === ch) n++; if (ch !== '.') out += `<rect x="${x}" y="${y + ((16 - rows.length) >> 1)}" width="${n}" height="1" fill="${pal[ch] || '#000'}"/>`; x += n; } });
+  return `<svg viewBox="0 0 16 16" aria-hidden="true">${out}</svg>`; };
+// dish name: [shape, main, second, accent]
+const FOOD_ART = {'Soup curry': ['bowl', '#d98a2b', '#c0392b', '#4f9a3c'], 'Miso ramen': ['bowl', '#e8c26b', '#2f6f8f', '#f6e7a1'], 'Genghis Khan': ['round', '#a34a2e', '#6b3a2a', '#e8dcc0'], 'Seafood rice bowl': ['bowl', '#f2a38d', '#2f6f8f', '#e8571f'], 'Sōya scallops': ['round', '#f6eadb', '#d9b99a', '#f2c76b'], 'Octopus shabu-shabu': ['bowl', '#d96a6a', '#8a5a44', '#f6eadb'], 'Salmon roe bowl': ['bowl', '#e8571f', '#2f6f8f', '#f6eadb'],
+  'Kakinoha-zushi': ['cake', '#f6eadb', '#6b9a4a', '#e8944a'], 'Miwa somen': ['bowl', '#f6eadb', '#8fb8d9', '#6b9a4a'], 'Narazuke': ['cake', '#8a6a3a', '#4f9a3c', '#c8a96a'], 'Kuzu mochi': ['round', '#e9eef2', '#c8a96a', '#8a5a2e'],
+  'Yudōfu': ['bowl', '#f6f1e3', '#8a5a44', '#6b9a4a'], 'Kaiseki': ['cake', '#c0392b', '#3a2a22', '#f2c76b'], 'Obanzai': ['bowl', '#b0703a', '#6b9a4a', '#e8944a'], 'Matcha sweets': ['cone', '#7aa84a', '#d6ecc0', '#7aa84a'], 'Tsukemono': ['fish', '#7aa84a', '#4f7a2e', '#7aa84a'],
+  'Takoyaki': ['round', '#d99a4a', '#8a5a2e', '#6b3a2a'], 'Okonomiyaki': ['cake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Kushikatsu': ['stick', '#d9a24a', '#8a5a2e', '#d9a24a'], 'Kitsune udon': ['bowl', '#e8d9a8', '#c0392b', '#d98a2b'],
+  'Kobe beef': ['cake', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Akashiyaki': ['round', '#f2d38a', '#d99a4a', '#f2d38a'], 'Soba-meshi': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
+  'Seafood bowl': ['bowl', '#f2a38d', '#2f6f8f', '#f2c76b'], 'Jibuni': ['bowl', '#8a5a44', '#b0302a', '#6b9a4a'], 'Kanazawa curry': ['cake', '#6b4a2a', '#e9eef2', '#d9a24a'], 'Gold-leaf soft serve': ['cone', '#f2d34a', '#e8dcc0', '#fff3b0'],
+  'Shinshū soba': ['bowl', '#8a7a64', '#3a3a52', '#6b9a4a'], 'Oyaki': ['round', '#c8a56a', '#8a6a3a', '#6b9a4a'], 'Apple sweets': ['round', '#d9363a', '#8a2a2a', '#6b9a4a'],
+  'Shirasu-don': ['bowl', '#f6f1e3', '#2f6f8f', '#e8e0cc'], 'Himono': ['fish', '#c8a56a', '#8a6a3a', '#c8a56a'], 'Fresh wasabi': ['round', '#7aa84a', '#4f7a2e', '#a8cc7a'],
+  'Sushi': ['cake', '#f6f1e3', '#e8571f', '#e8571f'], 'Monjayaki': ['cake', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Tonkatsu': ['cake', '#d99a3a', '#8a5a2e', '#f6eadb'], 'Yakitori': ['stick', '#c8742e', '#8a5a2e', '#c8742e'], 'Tamagoyaki': ['cake', '#f2d34a', '#d9a24a', '#f2d34a'],
+  'Hida beef': ['cake', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Takayama ramen': ['bowl', '#e8c26b', '#4a6a5a', '#f6e7a1'],
+  'Hakata tonkotsu ramen': ['bowl', '#f2e8c8', '#b0302a', '#f2c76b'], 'Mentaiko': ['fish', '#e8571f', '#b0302a', '#e8571f'], 'Motsunabe': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
+  'Champon': ['bowl', '#f2e8c8', '#8a2a2a', '#e8944a'], 'Castella': ['cake', '#e8b84a', '#c8924a', '#8a5a2e'],
+  'Hiroshima okonomiyaki': ['cake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Oysters': ['round', '#d9d4c4', '#8a8a7a', '#f6f1e3'], 'Momiji manjū': ['round', '#d9743a', '#8a3a1a', '#f2c76b'],
+  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['cake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['bowl', '#c8742e', '#d9363a', '#6b9a4a'], 'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
+const dishKey = (id, f) => `${id}:${f.d}`;
+const dishArt = f => { const a = FOOD_ART[f.d] || ['round', '#c8a56a', '#8a6a3a', '#e8dcc0']; return sprite(...a); };
+// The whole dex in a fixed order, so each dish keeps its number.
+const dexAll = () => Object.entries(FOOD).flatMap(([id, p]) => p.list.map(f => ({id, f, k: dishKey(id, f)}))).map((x, i) => ({...x, no: i + 1}));
+const dexUpdateCount = () => { const all = dexAll(); $('#food-count').textContent = ` ${all.filter(x => Object.values(trip.food[x.k] || {}).some(Boolean)).length}/${all.length}`; };
+const FOOD_SRC = ['Our Regional Cuisines (Ministry of Agriculture)', 'https://www.maff.go.jp/e/policies/market/k_ryouri/index.html'];
+// The prefectures the plan passes through, in trip order, each with the stops that are in it.
+const foodPlaces = () => { const m = new Map(); trip.stops.forEach(s => s.prefIds.forEach(id => { if (FOOD[id]) m.set(id, [...(m.get(id) || []), s]); })); return [...m]; };
+function renderFood() {
+  dexUpdateCount();
+  if (view.page !== 'food') return;
+  const dex = dexAll(), places = foodPlaces(), ids = new Set(places.map(([id]) => id));
+  const paths = $$('#land path').map(p => `<path data-p="${p.id}" d="${p.getAttribute('d')}"${ids.has(p.id) ? ` class="on" tabindex="0" role="button" aria-label="${esc(FOOD[p.id].en)} food" style="fill:color-mix(in srgb, ${places.find(([id]) => id === p.id)[1][0].color} 75%, #ddd5c0)"` : ''}/>`).join('');
+  $('#food').innerHTML = `<div class="fd-wrap"><h2>Food map</h2>
+    <p class="fd-sub">Every dish on the route, like a Pokédex. Tick your name when you have eaten it and the picture fills in. Everyone on the plan sees the ticks.</p>
+    <div class="fd-tally">${trip.budget.travellers.map(n => `<span><b>${esc(n)}</b> ${dex.filter(x => trip.food[x.k]?.[n]).length}/${dex.length}</span>`).join('')}</div>
+    <svg class="fd-map" id="fd-map" viewBox="0 0 1000 846" role="img" aria-label="Map of Japan with the prefectures on the trip coloured in">${paths}</svg>
+    ${places.map(([id, stops]) => `<section class="fd-sec" id="fd-${id}"><h3>${esc(FOOD[id].en)} <small>${esc([...new Set(stops.map(s => s.name))].join(', '))}</small></h3>
+      <div class="fd-list">${dex.filter(x => x.id === id).map(({f, k, no}) => { const who = trip.food[k] || {}, got = trip.budget.travellers.filter(n => who[n]);
+        return `<div class="fd-card${got.length ? ' got' : ''}"><div class="fd-sprite">${dishArt(f)}</div><div class="fd-body"><span class="fd-no">No. ${String(no).padStart(3, '0')} · ${esc(f.t)}</span><span><b>${esc(f.d)}</b><span class="fd-jp" lang="ja">${esc(f.jp)}</span></span><small>${esc(f.n)}</small>
+        <div class="fd-eat" role="group" aria-label="Who has eaten ${esc(f.d)}">${trip.budget.travellers.map(n => `<button type="button" data-action="food-eat" data-k="${esc(k)}" data-n="${esc(n)}" aria-pressed="${Boolean(who[n])}">${who[n] ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div></div></div>`; }).join('')}</div></section>`).join('')}
+    <p class="fd-src">More dishes: <a href="${esc(FOOD_SRC[1])}" target="_blank" rel="noopener">${esc(FOOD_SRC[0])}</a>.</p></div>`;
+  const svg = $('#fd-map'), on = $$('#fd-map path.on');
+  if (on.length) {   // zoom to the coloured prefectures
+    const bs = on.map(p => p.getBBox()), x0 = Math.min(...bs.map(b => b.x)), y0 = Math.min(...bs.map(b => b.y)), x1 = Math.max(...bs.map(b => b.x + b.width)), y1 = Math.max(...bs.map(b => b.y + b.height)), pad = 40;
+    svg.setAttribute('viewBox', `${x0 - pad} ${y0 - pad} ${x1 - x0 + 2 * pad} ${y1 - y0 + 2 * pad}`);
+  }
+  const pick = p => { $$('#fd-map path.sel').forEach(x => x.classList.remove('sel')); p.classList.add('sel'); $('#fd-' + p.dataset.p)?.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  on.forEach(p => { p.onclick = () => pick(p); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p); } }; });
+}
+dexUpdateCount();
+
+// Ideas, Proposals, Checklist, Apps, Phrases and Food map sit under the Other tab; each has a back bar to the menu.
+const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps', phrases: 'Phrases', food: 'Food map'};
 const PAGES = ['today', 'plan', 'budget', 'other', ...Object.keys(SUBPAGES)];
 function setPage(page) {
   if (!PAGES.includes(page)) page = 'plan';
@@ -2802,6 +2968,7 @@ function setPage(page) {
   if (page === 'other') return;
   if (page === 'apps') return renderApps();
   if (page === 'phrases') return renderPhrases();
+  if (page === 'food') return renderFood();
   if (page === 'today') return renderToday();
   if (page === 'ideas') return renderIdeas();
   if (page === 'checklist') return renderChecklist();
@@ -3450,7 +3617,7 @@ function renderToday() {
     ${spend}</div>`;
   FILES.refresh();
 }
-function renderAll() { renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
+function renderAll() { renderFood(); renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
 const byId = id => trip.stops.find(s => s.id === id);
 
 const ACTIONS = {
@@ -3500,6 +3667,7 @@ const ACTIONS = {
     openLine({id: uid(), item: b.title, booking: b.id, amount: pr?.amount ?? '', cur: pr?.cur || 'JPY', status: 'paid', stop: byId(at) ? at : 'general',
       cat: {flight: 'flights', train: 'transport', stay: 'stay', activity: 'activity'}[b.kind] || 'other', split: 'all', date: (b.dates || [])[0] || '', notes: b.ref ? `Ref ${b.ref}` : ''});
   },
+  'food-eat': d => { const w = {...trip.food[d.k]}; w[d.n] = !w[d.n]; if (!w[d.n]) delete w[d.n]; if (Object.keys(w).length) trip.food[d.k] = w; else delete trip.food[d.k]; const top = $('#food').scrollTop; save(); renderFood(); $('#food').scrollTop = top; },
   'ck-person': d => { const c = trip.checklist.find(x => x.id === d.id); c.by = {...c.by, [d.n]: !c.by?.[d.n]}; c.done = trip.budget.travellers.every(n => c.by[n]); save(); renderChecklist(); },
   'ck-toggle': d => { const c = trip.checklist.find(x => x.id === d.id); c.done = !c.done; save(); renderChecklist(); },
   'ck-delete': d => { const c = trip.checklist.find(x => x.id === d.id); undoable(`Removed ${c.text || 'item'}.`, () => { trip.checklist = trip.checklist.filter(x => x !== c); }); },
