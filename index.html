@@ -2738,8 +2738,45 @@ const PHRASES = [
 ];
 const PHRASE_SRC = [['Tokyo Weekender', 'https://www.tokyoweekender.com/japan-life/japanese-language/10-essential-japanese-phrases-to-know-before-your-trip/'], ['byFood', 'https://byfood.com/blog/culture/basic-japanese-phrases-for-dining-out'], ['Magical Trip', 'https://www.magical-trip.com/media/32-essential-japanese-phrases-to-enjoy-restaurants-like-a-local/'], ['The Smart Local', 'https://thesmartlocal.com/japan/japanese-phrases-food']];
 const PHRASE_POOL = PHRASES.flatMap(g => g.list).filter(p => p.jp);
+// Phrase of the day only. Same card as the real phrases, but kept out of the Phrases page and its count.
+const PHRASE_OTD = [
+  {jp: '俺の酒が飲めないのか？', ro: 'Ore no sake ga nomenai no ka?', en: 'You won’t drink my sake?', note: 'What a drunk boss says. Very rude.'},
+  {jp: 'お前はもう死んでいる', ro: 'Omae wa mou shindeiru', en: 'You are already dead.', note: 'From an old anime. Say it to Vid before he orders.'},
+  {jp: '腹が減った', ro: 'Hara ga hetta', en: 'I’m starving.', note: 'Rough, casual and male-sounding.'},
+  {jp: 'トイレが我慢できません', ro: 'Toire ga gaman dekimasen', en: 'I can’t hold it any longer.', note: 'Said with urgency.'},
+  {jp: '私のパンツはどこですか？', ro: 'Watashi no pantsu wa doko desu ka?', en: 'Where are my pants?'},
+  {jp: 'この電車は地獄行きですか？', ro: 'Kono densha wa jigoku-iki desu ka?', en: 'Is this train going to hell?', note: 'Rush hour, mostly.'},
+  {jp: '私の友達が払います', ro: 'Watashi no tomodachi ga haraimasu', en: 'My friend will pay.', note: 'Point at whoever is nearest.'},
+  {jp: '彼はバカです', ro: 'Kare wa baka desu', en: 'He is an idiot.', note: 'Rude. Point at Sam.'},
+  {jp: 'おならをしたのは私ではありません', ro: 'Onara o shita no wa watashi de wa arimasen', en: 'It wasn’t me who farted.'},
+  {jp: '財布を忘れました', ro: 'Saifu o wasuremashita', en: 'I forgot my wallet.', note: 'Always said by the same person.'},
+  {jp: 'もう歩けません', ro: 'Mou arukemasen', en: 'I can’t walk any more.', note: 'Say it on the way up any shrine stairs.'},
+  {jp: '道に迷いました。全部この人のせいです', ro: 'Michi ni mayoimashita. Zenbu kono hito no sei desu', en: 'I’m lost. It’s all this person’s fault.', note: 'Point at the navigator.'},
+  {jp: '私は日本語が上手です。嘘です', ro: 'Watashi wa nihongo ga jouzu desu. Uso desu', en: 'My Japanese is great. That’s a lie.'},
+  {jp: '誰も私を止められない', ro: 'Dare mo watashi o tomerarenai', en: 'Nobody can stop me.', note: 'Best said at the all-you-can-drink counter.'},
+  {jp: 'このラーメンは私のものだ', ro: 'Kono raamen wa watashi no mono da', en: 'This ramen is mine.', note: 'Do not share.'},
+  {jp: '黙れ', ro: 'Damare', en: 'Shut up.', note: 'Very rude. Never to a real person.'},
+  {jp: 'もう一杯！これで十杯目です', ro: 'Mou ippai! Kore de juppai-me desu', en: 'One more! That’s my tenth.'},
+  {jp: '私は猫です', ro: 'Watashi wa neko desu', en: 'I am a cat.', note: 'A famous novel is called this.'},
+  {jp: '鹿が私を襲っています', ro: 'Shika ga watashi o osotte imasu', en: 'A deer is attacking me.', note: 'For Nara, where it is true.'},
+  {jp: '酔っ払いました', ro: 'Yopparaimashita', en: 'I’m drunk.'},
+  {jp: '二日酔いで死にそうです', ro: 'Futsukayoi de shinisou desu', en: 'I’m dying of a hangover.'},
+  {jp: '私のいびきは伝説です', ro: 'Watashi no ibiki wa densetsu desu', en: 'My snoring is legendary.', note: 'Use it to apologise to the room.'},
+  {jp: 'ナビが間違っています', ro: 'Nabi ga machigatte imasu', en: 'The GPS is wrong.', note: 'For the rental car.'},
+  {jp: '全部サムのせいです', ro: 'Zenbu Samu no sei desu', en: 'It’s all Sam’s fault.'},
+  {jp: '全部ヴィッドのせいです', ro: 'Zenbu Viddo no sei desu', en: 'It’s all Vid’s fault.'},
+  {jp: '私は悪くない', ro: 'Watashi wa warukunai', en: 'It’s not my fault.'},
+  {jp: '私はお金持ちではありません', ro: 'Watashi wa okanemochi dewa arimasen', en: 'I am not rich.', note: 'Said at every shop with a tax-free sign.'},
+  {jp: '助けて、迷子です', ro: 'Tasukete, maigo desu', en: 'Help, I’m lost.', note: 'A maigo is a lost child.'},
+  {jp: '今のは聞かなかったことにして', ro: 'Ima no wa kikanakatta koto ni shite', en: 'Pretend you didn’t hear that.'},
+  {jp: 'ぼったくりだ', ro: 'Bottakuri da', en: 'That’s a rip-off.'},
+  {jp: 'うるさい', ro: 'Urusai', en: 'Shut up, or: that’s noisy.', note: 'Rude when aimed at a person.'},
+  {jp: '馬鹿野郎', ro: 'Baka yarou', en: 'You stupid bastard.', note: 'Very rude. Only in films.'},
+  {jp: 'おいしくない', ro: 'Oishikunai', en: 'It’s not tasty.', note: 'Never to the chef.'},
+  {jp: '私は酔っていません', ro: 'Watashi wa yotte imasen', en: 'I’m not drunk.', note: 'Said by the drunk one.'},
+];
 // One phrase a day: by trip day on the trip, by calendar day before it.
-const phraseOfDay = n => PHRASE_POOL[((n % PHRASE_POOL.length) + PHRASE_POOL.length) % PHRASE_POOL.length];
+const phraseOfDay = n => PHRASE_OTD[((n % PHRASE_OTD.length) + PHRASE_OTD.length) % PHRASE_OTD.length];
 const phraseCard = (p, link) => { const a = link && p.url, t = a ? 'a' : 'div'; return `<${t} class="ph-card"${a ? ` href="${esc(p.url)}" target="_blank" rel="noopener"` : ''}>${p.jp ? `<span class="ph-jp" lang="ja">${esc(p.jp)}</span><span class="ph-ro">${esc(p.ro)}</span><span class="ph-en">${esc(p.en)}</span>` : `<b class="ph-en">${esc(p.en)}</b>`}${p.note ? `<span class="ph-note">${esc(p.note)}</span>` : ''}${a ? '<span class="ph-note">Open the post ›</span>' : ''}</${t}>`; };
 function renderPhrases() {
   if (view.page !== 'phrases') return;
