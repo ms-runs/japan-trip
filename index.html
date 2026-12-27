@@ -2903,24 +2903,49 @@ const SPRITES = {
   stick: ['.......bb.......','.......bb.......','.....oooooo.....','...ooaaaaaaoo...','..oaaaaaaaaaao..','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','..oaaaaaaaaaao..','...ooaaaaaaoo...','.....oooooo.....','.......bb.......','.......bb.......'],
 };
 const PX = {o: '#3a2a22', w: '#fff', e: '#2b1d1a', p: '#f4a3a3'};
-const sprite = (t, a, b, c) => { const pal = {...PX, a, b, c}, rows = SPRITES[t].map(r => r.padEnd(16, '.')); let out = '';
-  rows.forEach((r, y) => { for (let x = 0; x < 16;) { const ch = r[x]; let n = 1; while (x + n < 16 && r[x + n] === ch) n++; if (ch !== '.') out += `<rect x="${x}" y="${y + ((16 - rows.length) >> 1)}" width="${n}" height="1" fill="${pal[ch] || '#000'}"/>`; x += n; } });
+// Shapes drawn from primitives on a 16x16 grid, then outlined. a/b/c = the dish's colours, w white.
+const DRAW = (() => {
+  const px = (g, x, y, ch) => { if (g[y]?.[x] !== undefined) g[y][x] = ch; };
+  const rect = (g, x, y, w, h, ch) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) px(g, i, j, ch); };
+  const ell = (g, cx, cy, rx, ry, ch) => { for (let j = Math.floor(cy - ry); j <= Math.ceil(cy + ry); j++) for (let i = Math.floor(cx - rx); i <= Math.ceil(cx + rx); i++) if (((i - cx) / (rx + .4)) ** 2 + ((j - cy) / (ry + .4)) ** 2 <= 1) px(g, i, j, ch); };
+  const face = (g, cx, cy) => { px(g, cx - 3, cy, 'e'); px(g, cx - 3, cy + 1, 'e'); px(g, cx + 2, cy, 'e'); px(g, cx + 2, cy + 1, 'e'); px(g, cx - 4, cy + 2, 'p'); px(g, cx + 3, cy + 2, 'p'); px(g, cx - 1, cy + 2, 'e'); px(g, cx, cy + 2, 'e'); };
+  return {
+    sushi: (g, a, b, c) => { ell(g, 8, 11, 6, 3, 'w'); ell(g, 8, 7, 6, 3, 'a'); rect(g, 7, 4, 3, 10, 'b'); face(g, 8, 10); [4, 12].forEach(x => px(g, x, 6, 'w')); },
+    cutlet: (g, a, b, c) => { ell(g, 12, 12, 2, 2, 'c'); px(g, 11, 11, 'w'); rect(g, 2, 4, 10, 9, 'a'); rect(g, 3, 3, 8, 1, 'a'); [[3, 5], [6, 4], [9, 5], [4, 10], [10, 8], [8, 11], [3, 8]].forEach(([x, y]) => px(g, x, y, 'b')); rect(g, 2, 12, 10, 1, 'b'); face(g, 7, 7); },
+    pancake: (g, a, b, c) => { ell(g, 8, 9, 6, 4, 'a'); for (let x = 3; x <= 12; x++) px(g, x, x % 2 ? 6 : 7, 'b'); [[5, 8], [9, 7], [11, 9], [4, 10]].forEach(([x, y]) => px(g, x, y, 'c')); face(g, 8, 9); },
+    steak: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); [[4, 6, 3], [9, 5, 3], [5, 12, 4], [10, 11, 3]].forEach(([x, y, n]) => { for (let k = 0; k < n; k++) px(g, x + k, y - (k >> 1), 'c'); }); px(g, 12, 6, 'b'); px(g, 12, 7, 'b'); face(g, 8, 8); },
+    tofu: (g, a, b, c) => { rect(g, 3, 5, 10, 8, 'a'); rect(g, 3, 5, 10, 2, 'w'); rect(g, 6, 3, 2, 2, 'c'); px(g, 9, 4, 'c'); px(g, 10, 3, 'c'); rect(g, 3, 12, 10, 1, 'b'); face(g, 8, 8); },
+    plate: (g, a, b, c) => { ell(g, 8, 11, 6, 3, 'b'); ell(g, 6, 8, 4, 3, 'w'); ell(g, 10, 9, 3, 2, 'a'); px(g, 10, 7, 'c'); px(g, 12, 8, 'c'); px(g, 5, 5, 'c'); face(g, 6, 7); },
+    shell: (g, a, b, c) => { ell(g, 8, 8, 6, 6, 'a'); rect(g, 1, 11, 14, 4, '.'); for (const x of [4, 6, 8, 10, 12]) for (let y = 4; y <= 8; y++) if (g[y][x] === 'a') px(g, x, y, 'b'); ell(g, 8, 11, 5, 2, 'c'); rect(g, 6, 13, 4, 1, 'o'); face(g, 8, 8); },
+    leaf: (g, a, b, c) => { for (let k = 0; k < 7; k++) { rect(g, 8 - 1 - k, 3 + k, 2 * k + 2, 1, 'a'); rect(g, 8 - 1 - k, 12 - k, 2 * k + 2, 1, 'a'); } rect(g, 3, 8, 10, 1, 'a'); rect(g, 8, 3, 1, 10, 'b'); face(g, 8, 8); },
+    manju: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); [6, 8, 10].forEach(x => { px(g, x, 4, 'b'); px(g, x, 5, 'b'); }); ell(g, 8, 4, 3, 1, 'b'); face(g, 8, 9); },
+    roll: (g, a, b, c) => { rect(g, 2, 5, 12, 8, 'a'); rect(g, 2, 5, 12, 1, 'b'); rect(g, 2, 12, 12, 1, 'b'); [5, 8, 11].forEach(x => rect(g, x, 6, 1, 6, 'b')); face(g, 8, 8); },
+    ball: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); for (let x = 4; x <= 11; x++) px(g, x, 5 + (x % 2), 'b'); [[5, 4], [8, 3], [10, 4], [7, 4]].forEach(([x, y]) => px(g, x, y, 'c')); face(g, 8, 9); },
+  };
+})();
+const sprite = (t, a, b, c) => {
+  let grid;
+  if (DRAW[t]) { grid = Array.from({length: 16}, () => Array(16).fill('.')); DRAW[t](grid, a, b, c);
+    const f = grid.map(r => r.slice()); grid.forEach((r, y) => r.forEach((ch, x) => { if (ch === '.' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (f[y + dy]?.[x + dx] ?? '.') !== '.' && f[y + dy][x + dx] !== 'o')) grid[y][x] = 'o'; })); }
+  else grid = SPRITES[t].map(r => [...r.padEnd(16, '.')]);
+  const pal = {...PX, a, b, c}, top = (16 - grid.length) >> 1; let out = '';
+  grid.forEach((r, y) => { for (let x = 0; x < 16;) { const ch = r[x]; let n = 1; while (x + n < 16 && r[x + n] === ch) n++; if (ch !== '.') out += `<rect x="${x}" y="${y + (DRAW[t] ? 0 : top)}" width="${n}" height="1" fill="${pal[ch] || '#000'}"/>`; x += n; } });
   return `<svg viewBox="0 0 16 16" aria-hidden="true">${out}</svg>`; };
 // dish name: [shape, main, second, accent]
-const FOOD_ART = {'Soup curry': ['bowl', '#d98a2b', '#c0392b', '#4f9a3c'], 'Miso ramen': ['bowl', '#e8c26b', '#2f6f8f', '#f6e7a1'], 'Genghis Khan': ['round', '#a34a2e', '#6b3a2a', '#e8dcc0'], 'Seafood rice bowl': ['bowl', '#f2a38d', '#2f6f8f', '#e8571f'], 'Sōya scallops': ['round', '#f6eadb', '#d9b99a', '#f2c76b'], 'Octopus shabu-shabu': ['bowl', '#d96a6a', '#8a5a44', '#f6eadb'], 'Salmon roe bowl': ['bowl', '#e8571f', '#2f6f8f', '#f6eadb'],
-  'Kakinoha-zushi': ['cake', '#f6eadb', '#6b9a4a', '#e8944a'], 'Miwa somen': ['bowl', '#f6eadb', '#8fb8d9', '#6b9a4a'], 'Narazuke': ['cake', '#8a6a3a', '#4f9a3c', '#c8a96a'], 'Kuzu mochi': ['round', '#e9eef2', '#c8a96a', '#8a5a2e'],
-  'Yudōfu': ['bowl', '#f6f1e3', '#8a5a44', '#6b9a4a'], 'Kaiseki': ['cake', '#c0392b', '#3a2a22', '#f2c76b'], 'Obanzai': ['bowl', '#b0703a', '#6b9a4a', '#e8944a'], 'Matcha sweets': ['cone', '#7aa84a', '#d6ecc0', '#7aa84a'], 'Tsukemono': ['fish', '#7aa84a', '#4f7a2e', '#7aa84a'],
-  'Takoyaki': ['round', '#d99a4a', '#8a5a2e', '#6b3a2a'], 'Okonomiyaki': ['cake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Kushikatsu': ['stick', '#d9a24a', '#8a5a2e', '#d9a24a'], 'Kitsune udon': ['bowl', '#e8d9a8', '#c0392b', '#d98a2b'],
-  'Kobe beef': ['cake', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Akashiyaki': ['round', '#f2d38a', '#d99a4a', '#f2d38a'], 'Soba-meshi': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
-  'Seafood bowl': ['bowl', '#f2a38d', '#2f6f8f', '#f2c76b'], 'Jibuni': ['bowl', '#8a5a44', '#b0302a', '#6b9a4a'], 'Kanazawa curry': ['cake', '#6b4a2a', '#e9eef2', '#d9a24a'], 'Gold-leaf soft serve': ['cone', '#f2d34a', '#e8dcc0', '#fff3b0'],
-  'Shinshū soba': ['bowl', '#8a7a64', '#3a3a52', '#6b9a4a'], 'Oyaki': ['round', '#c8a56a', '#8a6a3a', '#6b9a4a'], 'Apple sweets': ['round', '#d9363a', '#8a2a2a', '#6b9a4a'],
-  'Shirasu-don': ['bowl', '#f6f1e3', '#2f6f8f', '#e8e0cc'], 'Himono': ['fish', '#c8a56a', '#8a6a3a', '#c8a56a'], 'Fresh wasabi': ['round', '#7aa84a', '#4f7a2e', '#a8cc7a'],
-  'Sushi': ['cake', '#f6f1e3', '#e8571f', '#e8571f'], 'Monjayaki': ['cake', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Tonkatsu': ['cake', '#d99a3a', '#8a5a2e', '#f6eadb'], 'Yakitori': ['stick', '#c8742e', '#8a5a2e', '#c8742e'], 'Tamagoyaki': ['cake', '#f2d34a', '#d9a24a', '#f2d34a'],
-  'Hida beef': ['cake', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Takayama ramen': ['bowl', '#e8c26b', '#4a6a5a', '#f6e7a1'],
+const FOOD_ART = {'Soup curry': ['bowl', '#d98a2b', '#c0392b', '#4f9a3c'], 'Miso ramen': ['bowl', '#e8c26b', '#2f6f8f', '#f6e7a1'], 'Genghis Khan': ['steak', '#a34a2e', '#6b3a2a', '#e8dcc0'], 'Seafood rice bowl': ['bowl', '#f2a38d', '#2f6f8f', '#e8571f'], 'Sōya scallops': ['shell', '#f6eadb', '#d9b99a', '#f2c76b'], 'Octopus shabu-shabu': ['bowl', '#d96a6a', '#8a5a44', '#f6eadb'], 'Salmon roe bowl': ['bowl', '#e8571f', '#2f6f8f', '#f6eadb'],
+  'Kakinoha-zushi': ['leaf', '#f6eadb', '#6b9a4a', '#e8944a'], 'Miwa somen': ['bowl', '#f6eadb', '#8fb8d9', '#6b9a4a'], 'Narazuke': ['tofu', '#8a6a3a', '#4f9a3c', '#c8a96a'], 'Kuzu mochi': ['manju', '#e9eef2', '#c8a96a', '#8a5a2e'],
+  'Yudōfu': ['tofu', '#f6f1e3', '#8a5a44', '#6b9a4a'], 'Kaiseki': ['plate', '#c0392b', '#3a2a22', '#f2c76b'], 'Obanzai': ['plate', '#b0703a', '#6b9a4a', '#e8944a'], 'Matcha sweets': ['cone', '#7aa84a', '#d6ecc0', '#7aa84a'], 'Tsukemono': ['leaf', '#7aa84a', '#4f7a2e', '#7aa84a'],
+  'Takoyaki': ['ball', '#d99a4a', '#8a5a2e', '#6b3a2a'], 'Okonomiyaki': ['pancake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Kushikatsu': ['stick', '#d9a24a', '#8a5a2e', '#d9a24a'], 'Kitsune udon': ['bowl', '#e8d9a8', '#c0392b', '#d98a2b'],
+  'Kobe beef': ['steak', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Akashiyaki': ['ball', '#f2d38a', '#d99a4a', '#f2d38a'], 'Soba-meshi': ['plate', '#c8924a', '#4a4a6a', '#6b9a4a'],
+  'Seafood bowl': ['bowl', '#f2a38d', '#2f6f8f', '#f2c76b'], 'Jibuni': ['bowl', '#8a5a44', '#b0302a', '#6b9a4a'], 'Kanazawa curry': ['plate', '#6b4a2a', '#e9eef2', '#d9a24a'], 'Gold-leaf soft serve': ['cone', '#f2d34a', '#e8dcc0', '#fff3b0'],
+  'Shinshū soba': ['bowl', '#8a7a64', '#3a3a52', '#6b9a4a'], 'Oyaki': ['manju', '#c8a56a', '#8a6a3a', '#6b9a4a'], 'Apple sweets': ['round', '#d9363a', '#8a2a2a', '#6b9a4a'],
+  'Shirasu-don': ['bowl', '#f6f1e3', '#2f6f8f', '#e8e0cc'], 'Himono': ['fish', '#c8a56a', '#8a6a3a', '#c8a56a'], 'Fresh wasabi': ['leaf', '#7aa84a', '#4f7a2e', '#a8cc7a'],
+  'Sushi': ['sushi', '#f6f1e3', '#e8571f', '#e8571f'], 'Monjayaki': ['pancake', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Tonkatsu': ['cutlet', '#d99a3a', '#8a5a2e', '#f6eadb'], 'Yakitori': ['stick', '#c8742e', '#8a5a2e', '#c8742e'], 'Tamagoyaki': ['roll', '#f2d34a', '#d9a24a', '#f2d34a'],
+  'Hida beef': ['steak', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Takayama ramen': ['bowl', '#e8c26b', '#4a6a5a', '#f6e7a1'],
   'Hakata tonkotsu ramen': ['bowl', '#f2e8c8', '#b0302a', '#f2c76b'], 'Mentaiko': ['fish', '#e8571f', '#b0302a', '#e8571f'], 'Motsunabe': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
   'Champon': ['bowl', '#f2e8c8', '#8a2a2a', '#e8944a'], 'Castella': ['cake', '#e8b84a', '#c8924a', '#8a5a2e'],
-  'Hiroshima okonomiyaki': ['cake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Oysters': ['round', '#d9d4c4', '#8a8a7a', '#f6f1e3'], 'Momiji manjū': ['round', '#d9743a', '#8a3a1a', '#f2c76b'],
-  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['cake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['bowl', '#c8742e', '#d9363a', '#6b9a4a'], 'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
+  'Hiroshima okonomiyaki': ['pancake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Oysters': ['shell', '#d9d4c4', '#8a8a7a', '#f6f1e3'], 'Momiji manjū': ['manju', '#d9743a', '#8a3a1a', '#f2c76b'],
+  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['pancake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['plate', '#c8742e', '#d9363a', '#6b9a4a'], 'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
 const dishKey = (id, f) => `${id}:${f.d}`;
 const dishArt = f => { const a = FOOD_ART[f.d] || ['round', '#c8a56a', '#8a6a3a', '#e8dcc0']; return sprite(...a); };
 // The whole dex in a fixed order, so each dish keeps its number.
