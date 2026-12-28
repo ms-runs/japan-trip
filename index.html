@@ -196,6 +196,11 @@ body[data-page=ideas] .ideas{display:block}
 body[data-page=today] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
 body[data-page=today] .today{display:block}
 .td-wrap{max-width:560px;margin:0 auto;display:flex;flex-direction:column;gap:20px}
+.td-clocks{display:flex;gap:10px}
+.td-clk{flex:1;background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:10px 14px;display:flex;flex-direction:column;gap:2px}
+.td-clk span{font-size:12px;font-weight:600;color:var(--muted)}
+.td-clk b{font:600 24px/1.2 var(--f-serif);font-variant-numeric:tabular-nums}
+.td-clk small{font-size:12px;color:var(--muted)}
 .td-date{font-size:13px;color:var(--muted);font-variant-numeric:tabular-nums}
 .td-stop{font:600 30px/1.15 var(--f-serif);margin-top:2px}
 .td-region{font-size:14px;color:var(--muted)}
@@ -477,9 +482,9 @@ body[data-sub] .subbar{display:flex}
 .subbar[hidden]{display:none!important}
 .subbar button{border:0;background:none;color:var(--accent);font-size:15px;font-weight:500;min-height:40px;padding:0 10px 0 4px}
 .subbar b{font:600 15px var(--f-serif)}
-.other,.apps{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
-body[data-page=other] .app,body[data-page=apps] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
-body[data-page=other] .other,body[data-page=apps] .apps{display:block}
+.other,.apps,.phrases,.food{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
+body[data-page=other] .app,body[data-page=apps] .app,body[data-page=phrases] .app,body[data-page=food] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] .phrases,body[data-page=food] .food{display:block}
 .ot-wrap{max-width:560px;margin:0 auto}
 .ot-wrap h2,.ap-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
 .ot-list{display:flex;flex-direction:column;gap:8px}
@@ -509,6 +514,50 @@ body[data-page=other] .other,body[data-page=apps] .apps{display:block}
 .ap-alt .ap-t{display:flex;flex-direction:column;min-width:0}
 .ap-alt .ap-t b{margin:0;font-size:13.5px}
 .ap-alt .ap-t span{font-size:11.5px}
+.ph-wrap{max-width:720px;margin:0 auto}
+.ph-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
+.ph-sub{color:var(--muted);font-size:13px;margin-bottom:16px}
+.ph-wrap h3{font:600 12px var(--f-sans);color:var(--muted);margin:22px 0 8px}
+.ph-list{display:flex;flex-direction:column;gap:8px}
+.ph-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:12px 14px;display:flex;flex-direction:column;gap:2px;color:inherit;text-decoration:none}
+.ph-jp{font:600 22px/1.3 var(--f-serif)}
+.ph-ro{font-size:14px;font-weight:600;color:var(--accent)}
+.ph-en{font-size:14px}
+.ph-note{font-size:12.5px;color:var(--muted);line-height:1.35}
+.ph-src{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.5}
+.ph-src a{color:var(--accent)}
+.fd-wrap{max-width:720px;margin:0 auto}
+.fd-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
+.fd-sub{color:var(--muted);font-size:13px;margin-bottom:14px}
+.fd-map{display:block;width:100%;height:auto;max-height:46vh;background:var(--paper2);border:1px solid var(--line);border-radius:var(--r-lg)}
+.fd-map path{fill:#ddd5c0;stroke:#f6f1e3;stroke-width:.6}
+.fd-map path.on{cursor:pointer;stroke-width:1}
+.fd-map path.sel{stroke:var(--ink);stroke-width:2.4}
+.fd-map text{font:600 15px var(--f-sans);fill:var(--ink);paint-order:stroke;stroke:var(--paper);stroke-width:4px;pointer-events:none;text-anchor:middle}
+.fd-sec{margin-top:22px;scroll-margin-top:12px}
+.fd-sec h3{display:flex;align-items:baseline;gap:8px;font:600 18px var(--f-serif);margin-bottom:2px}
+.fd-sec h3 small{font:400 12px var(--f-sans);color:var(--muted)}
+.fd-stops{font-size:12.5px;color:var(--muted);margin-bottom:8px}
+.fd-list{display:flex;flex-direction:column;gap:8px}
+.fd-card{background:#fff;border:1px solid var(--line);border-radius:var(--r-lg);padding:11px 14px;display:flex;flex-direction:column;gap:1px;border-left-width:5px}
+.fd-card b{font-size:15px}
+.fd-card .fd-jp{font:600 13px var(--f-serif);color:var(--accent);margin-left:6px}
+.fd-card small{font-size:12.5px;color:var(--muted);line-height:1.35}
+.fd-tally{display:flex;gap:8px;flex-wrap:wrap;margin:0 0 14px}
+.fd-tally span{font-size:12.5px;padding:5px 12px;border-radius:99px;background:var(--paper2);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.fd-tally b{font-weight:600}
+.fd-card{flex-direction:row;gap:12px;align-items:stretch;padding:10px 12px;border-left-width:1px}
+.fd-sprite{flex:none;width:76px;height:76px;border-radius:var(--r-md);border:2px solid var(--ink);background:repeating-linear-gradient(45deg,#f4efe2 0 6px,#ece5d3 6px 12px);display:flex;align-items:center;justify-content:center}
+.fd-sprite svg{width:64px;height:64px;shape-rendering:crispEdges}
+.fd-card:not(.got) .fd-sprite svg{filter:brightness(0) opacity(.55)}
+.fd-body{flex:1;min-width:0;display:flex;flex-direction:column;gap:2px}
+.fd-no{font:600 11px var(--f-sans);letter-spacing:.06em;color:var(--muted);font-variant-numeric:tabular-nums}
+.fd-card.got .fd-no{color:var(--ok)}
+.fd-eat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
+.fd-eat button{font:inherit;font-size:12.5px;padding:4px 11px;min-height:32px;border-radius:99px;border:1px solid rgba(0,0,0,.18);background:#fff;color:var(--ink);cursor:pointer}
+.fd-eat button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.fd-src{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.5}
+.fd-src a{color:var(--accent)}
 /* ── Phones and narrow windows ─────────────────────────────────────────────── */
 @media (max-width:860px){
   body{padding-bottom:calc(58px + env(safe-area-inset-bottom))}
@@ -789,10 +838,14 @@ body[data-page=other] .other,body[data-page=apps] .apps{display:block}
       <button type="button" class="ot-row" data-action="page" data-v="changes"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M7 4v10a4 4 0 0 0 4 4h6"/><path d="m14 15 3 3-3 3"/><circle cx="7" cy="4" r="1.5"/></svg></span><span class="ot-t"><b>Proposals</b><small>Route changes to look at and accept</small></span><small class="ot-n" id="prop-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="checklist"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="m4 7 2 2 4-4M4 16l2 2 4-4M13 7h7M13 16h7"/></svg></span><span class="ot-t"><b>Checklist</b><small>Things to sort before and during the trip</small></span><small class="ot-n" id="ck-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="apps"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="ot-t"><b>Apps</b><small>Worth installing before we fly</small></span><small class="ot-n" id="apps-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
+      <button type="button" class="ot-row" data-action="page" data-v="phrases"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8"/></svg></span><span class="ot-t"><b>Phrases</b><small>Japanese to say or show, works offline</small></span><small class="ot-n" id="phrases-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
+      <button type="button" class="ot-row" data-action="page" data-v="food"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></span><span class="ot-t"><b>Food map</b><small>What to eat in each place we stop</small></span><small class="ot-n" id="food-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
     </div>
   </div>
 </section>
 <section class="apps" id="apps" aria-label="Recommended apps"></section>
+<section class="phrases" id="phrases" aria-label="Japanese phrases"></section>
+<section class="food" id="food" aria-label="Food map"></section>
 <section class="today" id="today" aria-label="Today"></section>
 <section class="checklist" id="checklist" aria-label="Pre-trip checklist"></section>
 <section class="budget" id="budget" aria-label="Trip budget"></section>
@@ -1544,6 +1597,7 @@ function normalize(t) {
   t.checklist.forEach(c => { c.id ||= uid(); c.text ??= ''; c.note ??= ''; c.cat ??= ''; c.who ??= ''; c.done = Boolean(c.done); });
   t.budget = {rate: 210, travellers: ['Miguel', 'Vid', 'Sam'], target: 0, ...(t.budget || {})};
   t.checklist.forEach(c => { if (c.per) { c.by = (c.by && typeof c.by === 'object') ? c.by : {}; c.done = t.budget.travellers.every(n => c.by[n]); } });   // a per-person item is done when everyone has ticked
+  if (!t.food || typeof t.food !== 'object' || Array.isArray(t.food)) t.food = {};   // food map: {"JP01:Soup curry": {Miguel: true}}
   if (!t.proposals || typeof t.proposals !== 'object' || Array.isArray(t.proposals)) t.proposals = {};   // {id: {status, at, previous}}
   const targets = new Set(t.stops.flatMap((s, i) => [`stop:${s.id}`, ...(i ? [`leg:${s.id}`] : [])]));
   t.bookings.forEach(b => { b.dates = Array.isArray(b.dates) ? b.dates : []; b.times = Array.isArray(b.times) ? b.times : []; if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
@@ -2676,8 +2730,273 @@ function renderApps() {
 }
 $('#apps-count').textContent = ` ${APPS.length}`;
 
-// Ideas, Proposals, Checklist and Apps sit under the Other tab; each has a back bar to the menu.
-const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps'};
+// ═══ PHRASES: from the saved posts first, then common travel phrases found online ══════════════════════════
+// jp = text to show people, ro = how to say it. A card with url and no jp is a saved post whose exact words were not kept.
+const PHRASES = [
+  {g: 'From your saves', list: [
+    {jp: 'ごちそうさまでした', ro: 'Gochisousama deshita', en: 'Thank you for the meal.', note: 'Say it to the staff when you leave. From kannas.slowjapanese.', url: 'https://www.instagram.com/reel/DcnTiN8JgL7/'},
+    {en: 'Izakaya phrases', note: 'Ordering, asking for recommendations and the bill. Only a summary was saved, so open the reel (japanese_okaka_) for the exact words. The phrases below cover the same ground.', url: 'https://www.instagram.com/reel/Db8H6Z7B9yJ/'},
+  ]},
+  {g: 'Eating and drinking', list: [
+    {jp: 'すみません', ro: 'Sumimasen', en: 'Excuse me, sorry, or to call a waiter.'},
+    {jp: 'これをください', ro: 'Kore o kudasai', en: 'This one, please.', note: 'Point at the menu or the display.'},
+    {jp: 'おすすめは何ですか？', ro: 'Osusume wa nan desu ka?', en: 'What do you recommend?'},
+    {jp: 'とりあえず生で', ro: 'Toriaezu nama de', en: 'A draft beer to start.', note: 'What everyone says first at an izakaya.'},
+    {jp: 'いただきます', ro: 'Itadakimasu', en: 'Said before eating.', note: 'A thank-you for the food, like “bon appétit”.'},
+    {jp: '乾杯', ro: 'Kanpai', en: 'Cheers.'},
+    {jp: 'おいしいです', ro: 'Oishii desu', en: 'It’s delicious.'},
+    {jp: 'おかわりをください', ro: 'Okawari o kudasai', en: 'Another one, please.'},
+    {jp: 'お水をください', ro: 'Omizu o kudasai', en: 'Water, please.'},
+    {jp: '英語のメニューはありますか？', ro: 'Eigo no menyuu wa arimasu ka?', en: 'Do you have an English menu?'},
+    {jp: '予約しています。三人です', ro: 'Yoyaku shite imasu. San-nin desu', en: 'I have a booking. Three people.'},
+    {jp: 'お会計をお願いします', ro: 'Okaikei o onegaishimasu', en: 'The bill, please.'},
+    {jp: 'カードで大丈夫ですか？', ro: 'Kaado de daijoubu desu ka?', en: 'Can I pay by card?'},
+    {jp: '私は…アレルギーがあります', ro: 'Watashi wa … arerugii ga arimasu', en: 'I’m allergic to …'},
+  ]},
+  {g: 'Shops and konbini', list: [
+    {jp: '大丈夫です', ro: 'Daijoubu desu', en: 'I’m fine, no thanks.', note: 'Handy for bags, receipts, point cards.'},
+    {jp: '袋は大丈夫です', ro: 'Fukuro wa daijoubu desu', en: 'No bag needed.'},
+    {jp: 'いくらですか？', ro: 'Ikura desu ka?', en: 'How much is it?'},
+    {jp: '免税できますか？', ro: 'Menzei dekimasu ka?', en: 'Can I get tax-free?', note: 'Bring your passport.'},
+    {jp: '温めてください', ro: 'Atatamete kudasai', en: 'Please heat it up.', note: 'At a konbini, for a bento.'},
+    {jp: '試着してもいいですか？', ro: 'Shichaku shite mo ii desu ka?', en: 'Can I try this on?'},
+  ]},
+  {g: 'Getting around', list: [
+    {jp: '…はどこですか？', ro: '… wa doko desu ka?', en: 'Where is …?'},
+    {jp: 'トイレはどこですか？', ro: 'Toire wa doko desu ka?', en: 'Where is the toilet?'},
+    {jp: 'この電車は…に行きますか？', ro: 'Kono densha wa … ni ikimasu ka?', en: 'Does this train go to …?'},
+    {jp: '…までお願いします', ro: '… made onegaishimasu', en: 'To …, please.', note: 'Show the address to a taxi driver.'},
+    {jp: 'ここで止めてください', ro: 'Koko de tomete kudasai', en: 'Please stop here.'},
+  ]},
+  {g: 'Everyday', list: [
+    {jp: 'ありがとうございます', ro: 'Arigatou gozaimasu', en: 'Thank you.'},
+    {jp: 'ごめんなさい', ro: 'Gomen nasai', en: 'I’m sorry.'},
+    {jp: 'お願いします', ro: 'Onegaishimasu', en: 'Please / I’d like that.', note: 'Works on its own to ask for something.'},
+    {jp: '日本語は話せません', ro: 'Nihongo wa hanasemasen', en: 'I can’t speak Japanese.'},
+    {jp: 'もう一度お願いします', ro: 'Mou ichido onegaishimasu', en: 'Once more, please.'},
+    {jp: 'ゆっくり話してください', ro: 'Yukkuri hanashite kudasai', en: 'Please speak slowly.'},
+    {jp: 'わかりません', ro: 'Wakarimasen', en: 'I don’t understand.'},
+    {jp: '写真を撮ってもいいですか？', ro: 'Shashin o totte mo ii desu ka?', en: 'May I take a photo?'},
+  ]},
+];
+const PHRASE_SRC = [['Tokyo Weekender', 'https://www.tokyoweekender.com/japan-life/japanese-language/10-essential-japanese-phrases-to-know-before-your-trip/'], ['byFood', 'https://byfood.com/blog/culture/basic-japanese-phrases-for-dining-out'], ['Magical Trip', 'https://www.magical-trip.com/media/32-essential-japanese-phrases-to-enjoy-restaurants-like-a-local/'], ['The Smart Local', 'https://thesmartlocal.com/japan/japanese-phrases-food']];
+const PHRASE_POOL = PHRASES.flatMap(g => g.list).filter(p => p.jp);
+// Phrase of the day only. Same card as the real phrases, but kept out of the Phrases page and its count.
+const PHRASE_OTD = [
+  {jp: '俺の酒が飲めないのか？', ro: 'Ore no sake ga nomenai no ka?', en: 'You won’t drink my sake?', note: 'What a drunk boss says. Very rude.'},
+  {jp: 'お前はもう死んでいる', ro: 'Omae wa mou shindeiru', en: 'You are already dead.', note: 'From an old anime. Say it to Vid before he orders.'},
+  {jp: '腹が減った', ro: 'Hara ga hetta', en: 'I’m starving.', note: 'Rough, casual and male-sounding.'},
+  {jp: 'トイレが我慢できません', ro: 'Toire ga gaman dekimasen', en: 'I can’t hold it any longer.', note: 'Said with urgency.'},
+  {jp: '私のパンツはどこですか？', ro: 'Watashi no pantsu wa doko desu ka?', en: 'Where are my pants?'},
+  {jp: 'この電車は地獄行きですか？', ro: 'Kono densha wa jigoku-iki desu ka?', en: 'Is this train going to hell?', note: 'Rush hour, mostly.'},
+  {jp: '私の友達が払います', ro: 'Watashi no tomodachi ga haraimasu', en: 'My friend will pay.', note: 'Point at whoever is nearest.'},
+  {jp: '彼はバカです', ro: 'Kare wa baka desu', en: 'He is an idiot.', note: 'Rude. Point at Sam.'},
+  {jp: 'おならをしたのは私ではありません', ro: 'Onara o shita no wa watashi de wa arimasen', en: 'It wasn’t me who farted.'},
+  {jp: '財布を忘れました', ro: 'Saifu o wasuremashita', en: 'I forgot my wallet.', note: 'Always said by the same person.'},
+  {jp: 'もう歩けません', ro: 'Mou arukemasen', en: 'I can’t walk any more.', note: 'Say it on the way up any shrine stairs.'},
+  {jp: '道に迷いました。全部この人のせいです', ro: 'Michi ni mayoimashita. Zenbu kono hito no sei desu', en: 'I’m lost. It’s all this person’s fault.', note: 'Point at the navigator.'},
+  {jp: '私は日本語が上手です。嘘です', ro: 'Watashi wa nihongo ga jouzu desu. Uso desu', en: 'My Japanese is great. That’s a lie.'},
+  {jp: '誰も私を止められない', ro: 'Dare mo watashi o tomerarenai', en: 'Nobody can stop me.', note: 'Best said at the all-you-can-drink counter.'},
+  {jp: 'このラーメンは私のものだ', ro: 'Kono raamen wa watashi no mono da', en: 'This ramen is mine.', note: 'Do not share.'},
+  {jp: '黙れ', ro: 'Damare', en: 'Shut up.', note: 'Very rude. Never to a real person.'},
+  {jp: 'もう一杯！これで十杯目です', ro: 'Mou ippai! Kore de juppai-me desu', en: 'One more! That’s my tenth.'},
+  {jp: '私は猫です', ro: 'Watashi wa neko desu', en: 'I am a cat.', note: 'A famous novel is called this.'},
+  {jp: '鹿が私を襲っています', ro: 'Shika ga watashi o osotte imasu', en: 'A deer is attacking me.', note: 'For Nara, where it is true.'},
+  {jp: '酔っ払いました', ro: 'Yopparaimashita', en: 'I’m drunk.'},
+  {jp: '二日酔いで死にそうです', ro: 'Futsukayoi de shinisou desu', en: 'I’m dying of a hangover.'},
+  {jp: '私のいびきは伝説です', ro: 'Watashi no ibiki wa densetsu desu', en: 'My snoring is legendary.', note: 'Use it to apologise to the room.'},
+  {jp: 'ナビが間違っています', ro: 'Nabi ga machigatte imasu', en: 'The GPS is wrong.', note: 'For the rental car.'},
+  {jp: '全部サムのせいです', ro: 'Zenbu Samu no sei desu', en: 'It’s all Sam’s fault.'},
+  {jp: '全部ヴィッドのせいです', ro: 'Zenbu Viddo no sei desu', en: 'It’s all Vid’s fault.'},
+  {jp: '私は悪くない', ro: 'Watashi wa warukunai', en: 'It’s not my fault.'},
+  {jp: '私はお金持ちではありません', ro: 'Watashi wa okanemochi dewa arimasen', en: 'I am not rich.', note: 'Said at every shop with a tax-free sign.'},
+  {jp: '助けて、迷子です', ro: 'Tasukete, maigo desu', en: 'Help, I’m lost.', note: 'A maigo is a lost child.'},
+  {jp: '今のは聞かなかったことにして', ro: 'Ima no wa kikanakatta koto ni shite', en: 'Pretend you didn’t hear that.'},
+  {jp: 'ぼったくりだ', ro: 'Bottakuri da', en: 'That’s a rip-off.'},
+  {jp: 'うるさい', ro: 'Urusai', en: 'Shut up, or: that’s noisy.', note: 'Rude when aimed at a person.'},
+  {jp: '馬鹿野郎', ro: 'Baka yarou', en: 'You stupid bastard.', note: 'Very rude. Only in films.'},
+  {jp: 'おいしくない', ro: 'Oishikunai', en: 'It’s not tasty.', note: 'Never to the chef.'},
+  {jp: '私は酔っていません', ro: 'Watashi wa yotte imasen', en: 'I’m not drunk.', note: 'Said by the drunk one.'},
+];
+// One phrase a day: by trip day on the trip, by calendar day before it.
+const phraseOfDay = n => PHRASE_OTD[((n % PHRASE_OTD.length) + PHRASE_OTD.length) % PHRASE_OTD.length];
+const phraseCard = (p, link) => { const a = link && p.url, t = a ? 'a' : 'div'; return `<${t} class="ph-card"${a ? ` href="${esc(p.url)}" target="_blank" rel="noopener"` : ''}>${p.jp ? `<span class="ph-jp" lang="ja">${esc(p.jp)}</span><span class="ph-ro">${esc(p.ro)}</span><span class="ph-en">${esc(p.en)}</span>` : `<b class="ph-en">${esc(p.en)}</b>`}${p.note ? `<span class="ph-note">${esc(p.note)}</span>` : ''}${a ? '<span class="ph-note">Open the post ›</span>' : ''}</${t}>`; };
+function renderPhrases() {
+  if (view.page !== 'phrases') return;
+  $('#phrases').innerHTML = `<div class="ph-wrap"><h2>Phrases</h2>
+    <p class="ph-sub">Show the Japanese to someone, or say it out loud. Your saved posts come first, then common phrases from travel guides.</p>
+    ${PHRASES.map(g => `<h3>${esc(g.g)}</h3><div class="ph-list">${g.list.map(p => phraseCard(p, true)).join('')}</div>`).join('')}
+    <p class="ph-src">Found online: ${PHRASE_SRC.map(([n, u]) => `<a href="${esc(u)}" target="_blank" rel="noopener">${esc(n)}</a>`).join(', ')}.</p></div>`;
+}
+$('#phrases-count').textContent = ` ${PHRASE_POOL.length}`;
+
+// ═══ FOOD MAP: regional dishes for each prefecture the plan passes through, in trip order ═══════════════════
+// Keyed by prefecture id. d = dish, jp = Japanese name to show or search, t = town, n = what it is.
+// Dishes are well-known regional specialities; the agriculture ministry's "Our Regional Cuisines" lists many more.
+const FOOD = {
+  JP01: {en: 'Hokkaidō', list: [
+    {d: 'Soup curry', jp: 'スープカレー', t: 'Sapporo', n: 'Thin spiced broth with a whole chicken leg and vegetables.'},
+    {d: 'Miso ramen', jp: '味噌ラーメン', t: 'Sapporo', n: 'Born here: thick noodles, rich miso broth, butter and corn on top.'},
+    {d: 'Genghis Khan', jp: 'ジンギスカン', t: 'Sapporo', n: 'Grilled lamb on a domed pan with vegetables.'},
+    {d: 'Seafood rice bowl', jp: '海鮮丼', t: 'Sapporo', n: 'Crab, sea urchin and salmon roe over rice. Try Nijo Market for breakfast.'},
+    {d: 'Sōya scallops', jp: 'ホタテ', t: 'Wakkanai', n: 'Sweet scallops from the cold northern sea.'},
+    {d: 'Octopus shabu-shabu', jp: 'たこしゃぶ', t: 'Wakkanai', n: 'Thin octopus slices swished in hot broth.'},
+    {d: 'Salmon roe bowl', jp: 'いくら丼', t: 'Abashiri', n: 'Fresh ikura from the Okhotsk coast.'}]},
+  JP29: {en: 'Nara', list: [
+    {d: 'Kakinoha-zushi', jp: '柿の葉寿司', t: 'Nara', n: 'Pressed mackerel sushi wrapped in persimmon leaves.'},
+    {d: 'Miwa somen', jp: '三輪そうめん', t: 'Nara', n: 'Fine hand-pulled wheat noodles, often cold.'},
+    {d: 'Narazuke', jp: '奈良漬', t: 'Nara', n: 'Vegetables pickled in sake lees.'},
+    {d: 'Kuzu mochi', jp: '葛餅', t: 'Nara', n: 'Chewy arrowroot sweet with kinako and syrup.'}]},
+  JP26: {en: 'Kyōto', list: [
+    {d: 'Yudōfu', jp: '湯豆腐', t: 'Kyoto', n: 'Tofu simmered in kombu broth, the classic temple meal.'},
+    {d: 'Kaiseki', jp: '懐石料理', t: 'Kyoto', n: 'Multi-course seasonal dinner. Book ahead.'},
+    {d: 'Obanzai', jp: 'おばんざい', t: 'Kyoto', n: 'Small home-style side dishes, often at a counter.'},
+    {d: 'Matcha sweets', jp: '抹茶スイーツ', t: 'Uji / Kyoto', n: 'Matcha parfait, soft serve and wagashi.'},
+    {d: 'Tsukemono', jp: '京漬物', t: 'Nishiki Market', n: 'Kyoto pickles, many to taste at the market.'}]},
+  JP27: {en: 'Ōsaka', list: [
+    {d: 'Takoyaki', jp: 'たこ焼き', t: 'Dōtonbori', n: 'Octopus balls with sauce, mayo and bonito flakes.'},
+    {d: 'Okonomiyaki', jp: 'お好み焼き', t: 'Osaka', n: 'Savoury cabbage pancake cooked on the table.'},
+    {d: 'Kushikatsu', jp: '串カツ', t: 'Shinsekai', n: 'Deep-fried skewers. One dip in the sauce only.'},
+    {d: 'Kitsune udon', jp: 'きつねうどん', t: 'Osaka', n: 'Udon with sweet fried tofu in light dashi.'}]},
+  JP28: {en: 'Hyōgo', list: [
+    {d: 'Kobe beef', jp: '神戸牛', t: 'Kobe', n: 'The famous marbled wagyu. Teppanyaki or steak.'},
+    {d: 'Akashiyaki', jp: '明石焼き', t: 'Akashi', n: 'Soft egg-and-octopus balls dipped in dashi.'},
+    {d: 'Soba-meshi', jp: 'そばめし', t: 'Kobe', n: 'Fried rice mixed with yakisoba noodles.'}]},
+  JP17: {en: 'Ishikawa', list: [
+    {d: 'Seafood bowl', jp: '海鮮丼', t: 'Kanazawa', n: 'Winter crab and fish at Ōmichō Market.'},
+    {d: 'Jibuni', jp: '治部煮', t: 'Kanazawa', n: 'Duck or chicken stew with wheat gluten, a Kaga classic.'},
+    {d: 'Kanazawa curry', jp: '金沢カレー', t: 'Kanazawa', n: 'Thick dark curry with a pork cutlet and shredded cabbage.'},
+    {d: 'Gold-leaf soft serve', jp: '金箔ソフト', t: 'Kanazawa', n: 'Ice cream covered in real edible gold.'}]},
+  JP20: {en: 'Nagano', list: [
+    {d: 'Shinshū soba', jp: '信州そば', t: 'Shiga Kōgen', n: 'Buckwheat noodles from the mountain region.'},
+    {d: 'Oyaki', jp: 'おやき', t: 'Nagano', n: 'Stuffed dumpling, often with nozawana greens.'},
+    {d: 'Apple sweets', jp: 'りんごスイーツ', t: 'Nagano', n: 'Nagano grows apples; look for pies and cider.'}]},
+  JP22: {en: 'Shizuoka', list: [
+    {d: 'Shirasu-don', jp: 'しらす丼', t: 'Atami', n: 'Tiny whitebait over rice, raw or lightly boiled.'},
+    {d: 'Himono', jp: '干物', t: 'Atami', n: 'Sun-dried fish grilled at the table.'},
+    {d: 'Fresh wasabi', jp: '生わさび', t: 'Shizuoka', n: 'Grated on the spot, much sweeter than tube wasabi.'}]},
+  JP13: {en: 'Tokyo', list: [
+    {d: 'Sushi', jp: '寿司', t: 'Tokyo', n: 'Edomae style, from counter to conveyor belt.'},
+    {d: 'Monjayaki', jp: 'もんじゃ焼き', t: 'Tsukishima', n: 'Runny griddle batter eaten with a tiny spatula.'},
+    {d: 'Tonkatsu', jp: 'とんかつ', t: 'Tokyo', n: 'Breaded pork cutlet with cabbage and miso soup.'},
+    {d: 'Yakitori', jp: '焼き鳥', t: 'Tokyo', n: 'Charcoal chicken skewers under the train tracks.'},
+    {d: 'Tamagoyaki', jp: '玉子焼き', t: 'Tsukiji', n: 'Sweet rolled omelette from the market stalls.'}]},
+  JP21: {en: 'Gifu', list: [
+    {d: 'Hida beef', jp: '飛騨牛', t: 'Takayama', n: 'Local wagyu, as skewers, sushi or hoba-miso.'},
+    {d: 'Takayama ramen', jp: '高山ラーメン', t: 'Takayama', n: 'Thin curly noodles in a soy broth.'}]},
+  JP40: {en: 'Fukuoka', list: [
+    {d: 'Hakata tonkotsu ramen', jp: '博多ラーメン', t: 'Fukuoka', n: 'Milky pork-bone broth, thin noodles, ask for kaedama.'},
+    {d: 'Mentaiko', jp: '明太子', t: 'Fukuoka', n: 'Spicy cod roe, on rice or in anything.'},
+    {d: 'Motsunabe', jp: 'もつ鍋', t: 'Fukuoka', n: 'Beef offal hotpot with garlic chives.'}]},
+  JP42: {en: 'Nagasaki', list: [
+    {d: 'Champon', jp: 'ちゃんぽん', t: 'Nagasaki', n: 'Noodles in a pork and seafood soup.'},
+    {d: 'Castella', jp: 'カステラ', t: 'Nagasaki', n: 'Dense honey sponge cake from Portuguese traders.'}]},
+  JP34: {en: 'Hiroshima', list: [
+    {d: 'Hiroshima okonomiyaki', jp: '広島焼き', t: 'Hiroshima', n: 'Layered, not mixed, with noodles inside.'},
+    {d: 'Oysters', jp: '牡蠣', t: 'Hiroshima', n: 'Grilled or fried, in season in winter.'},
+    {d: 'Momiji manjū', jp: 'もみじ饅頭', t: 'Miyajima', n: 'Maple-leaf cakes with bean paste.'}]},
+  JP47: {en: 'Okinawa', list: [
+    {d: 'Okinawa soba', jp: '沖縄そば', t: 'Naha', n: 'Wheat noodles in pork broth with soft rafute.'},
+    {d: 'Gōya chanpurū', jp: 'ゴーヤチャンプルー', t: 'Naha', n: 'Bitter melon stir-fry with tofu and egg.'},
+    {d: 'Taco rice', jp: 'タコライス', t: 'Kin', n: 'Spiced mince, cheese and lettuce on rice.'},
+    {d: 'Umi-budō', jp: '海ぶどう', t: 'Okinawa', n: 'Sea grapes, little salty beads that pop.'}]},
+  JP14: {en: 'Kanagawa', list: [
+    {d: 'Shumai', jp: 'シウマイ', t: 'Yokohama', n: 'Pork dumplings, a Yokohama icon since the 1920s. Kiyoken is the famous name.'},
+    {d: 'Sanma-men', jp: 'サンマー麺', t: 'Chinatown', n: 'Noodles in a light soy broth topped with a glossy stir-fry of bean sprouts and pork.'},
+    {d: 'Iekei ramen', jp: '家系ラーメン', t: 'Yokohama', n: 'Born in Yokohama: pork-bone soy broth, thick noodles, a sheet of nori. Choose the firmness and richness.'},
+    {d: 'Gyūnabe', jp: '牛鍋', t: 'Yokohama', n: 'Beef hotpot in sweet miso broth, a Meiji-era dish from when Yokohama opened to the world. Ohtanawanoren has served it since 1868.'},
+    {d: 'Napolitan', jp: 'ナポリタン', t: 'Yokohama', n: 'Ketchup spaghetti with sausage and peppers, said to have started at Hotel New Grand.'},
+    {d: 'Nikuman', jp: '肉まん', t: 'Chinatown', n: 'Big steamed pork buns from the street stalls.'},
+    {d: 'Goma dango', jp: 'ごま団子', t: 'Chinatown', n: 'Fried sesame balls filled with sweet bean paste.'}]},
+};
+// Pixel sprites: every dish is a little original mascot. Grids are 16 wide; o outline, a/b/c dish colours, w white, e eye, p blush.
+const SPRITES = {
+  bowl: ['......w..w......','.....w..w.......','..oooooooooooo..','.oaaaaaaaaaaaao.','.oacaaaaaaacaao.','oooooooooooooooo','obbbbbbbbbbbbbbo','obbbebbbbbbebbbo','obbpbbbbbbbbpbbo','.obbbbbeebbbbbo.','..oobbbbbbbboo..','....oooooooo....'],
+  round: ['................','.....oooooo.....','...ooaaaaaaoo...','..oaaaaaaaaaao..','.oaacaaaaaacaao.','.oaaaaaaaaaaaao.','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','..oaaaaaaaaaao..','...ooaaaaaaoo...','.....oooooo.....'],
+  cake: ['................','..oooooooooooo..','.occcccccccccco.','.oaaaaaaaaaaaao.','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','.obbbbbbbbbbbbo.','..oooooooooooo..','................'],
+  fish: ['................','.....oooo.......','...ooaaaaoo...o.','..oaaaaaaaaoo.oo','.oaaaebaaaaaooo.','.oaaapaaaaaaaoo.','.oaaaaeaaaaoo.oo','..oaaaaaaaoo...o','...ooaaaaoo.....','.....oooo.......'],
+  cone: ['......oooo......','.....occcco.....','....occcccco....','...occcccccco...','...oooooooooo...','...oaaaaaaaao...','....oaebbeao....','....oapaaapao...','.....oaaeaao....','......oaaao.....','.......oao......','........o.......'],
+  stick: ['.......bb.......','.......bb.......','.....oooooo.....','...ooaaaaaaoo...','..oaaaaaaaaaao..','.oaaebaaaabeaao.','.oapaaaaaaaapao.','.oaaaaaeeaaaaao.','..oaaaaaaaaaao..','...ooaaaaaaoo...','.....oooooo.....','.......bb.......','.......bb.......'],
+};
+const PX = {o: '#3a2a22', w: '#fff', e: '#2b1d1a', p: '#f4a3a3'};
+// Shapes drawn from primitives on a 16x16 grid, then outlined. a/b/c = the dish's colours, w white.
+const DRAW = (() => {
+  const px = (g, x, y, ch) => { if (g[y]?.[x] !== undefined) g[y][x] = ch; };
+  const rect = (g, x, y, w, h, ch) => { for (let j = y; j < y + h; j++) for (let i = x; i < x + w; i++) px(g, i, j, ch); };
+  const ell = (g, cx, cy, rx, ry, ch) => { for (let j = Math.floor(cy - ry); j <= Math.ceil(cy + ry); j++) for (let i = Math.floor(cx - rx); i <= Math.ceil(cx + rx); i++) if (((i - cx) / (rx + .4)) ** 2 + ((j - cy) / (ry + .4)) ** 2 <= 1) px(g, i, j, ch); };
+  const face = (g, cx, cy) => { px(g, cx - 3, cy, 'e'); px(g, cx - 3, cy + 1, 'e'); px(g, cx + 2, cy, 'e'); px(g, cx + 2, cy + 1, 'e'); px(g, cx - 4, cy + 2, 'p'); px(g, cx + 3, cy + 2, 'p'); px(g, cx - 1, cy + 2, 'e'); px(g, cx, cy + 2, 'e'); };
+  return {
+    sushi: (g, a, b, c) => { ell(g, 8, 11, 6, 3, 'w'); ell(g, 8, 7, 6, 3, 'a'); rect(g, 7, 4, 3, 10, 'b'); face(g, 8, 10); [4, 12].forEach(x => px(g, x, 6, 'w')); },
+    cutlet: (g, a, b, c) => { ell(g, 12, 12, 2, 2, 'c'); px(g, 11, 11, 'w'); rect(g, 2, 4, 10, 9, 'a'); rect(g, 3, 3, 8, 1, 'a'); [[3, 5], [6, 4], [9, 5], [4, 10], [10, 8], [8, 11], [3, 8]].forEach(([x, y]) => px(g, x, y, 'b')); rect(g, 2, 12, 10, 1, 'b'); face(g, 7, 7); },
+    pancake: (g, a, b, c) => { ell(g, 8, 9, 6, 4, 'a'); for (let x = 3; x <= 12; x++) px(g, x, x % 2 ? 6 : 7, 'b'); [[5, 8], [9, 7], [11, 9], [4, 10]].forEach(([x, y]) => px(g, x, y, 'c')); face(g, 8, 9); },
+    steak: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); [[4, 6, 3], [9, 5, 3], [5, 12, 4], [10, 11, 3]].forEach(([x, y, n]) => { for (let k = 0; k < n; k++) px(g, x + k, y - (k >> 1), 'c'); }); px(g, 12, 6, 'b'); px(g, 12, 7, 'b'); face(g, 8, 8); },
+    tofu: (g, a, b, c) => { rect(g, 3, 5, 10, 8, 'a'); rect(g, 3, 5, 10, 2, 'w'); rect(g, 6, 3, 2, 2, 'c'); px(g, 9, 4, 'c'); px(g, 10, 3, 'c'); rect(g, 3, 12, 10, 1, 'b'); face(g, 8, 8); },
+    plate: (g, a, b, c) => { ell(g, 8, 11, 6, 3, 'b'); ell(g, 6, 8, 4, 3, 'w'); ell(g, 10, 9, 3, 2, 'a'); px(g, 10, 7, 'c'); px(g, 12, 8, 'c'); px(g, 5, 5, 'c'); face(g, 6, 7); },
+    shell: (g, a, b, c) => { ell(g, 8, 8, 6, 6, 'a'); rect(g, 1, 11, 14, 4, '.'); for (const x of [4, 6, 8, 10, 12]) for (let y = 4; y <= 8; y++) if (g[y][x] === 'a') px(g, x, y, 'b'); ell(g, 8, 11, 5, 2, 'c'); rect(g, 6, 13, 4, 1, 'o'); face(g, 8, 8); },
+    leaf: (g, a, b, c) => { for (let k = 0; k < 7; k++) { rect(g, 8 - 1 - k, 3 + k, 2 * k + 2, 1, 'a'); rect(g, 8 - 1 - k, 12 - k, 2 * k + 2, 1, 'a'); } rect(g, 3, 8, 10, 1, 'a'); rect(g, 8, 3, 1, 10, 'b'); face(g, 8, 8); },
+    manju: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); [6, 8, 10].forEach(x => { px(g, x, 4, 'b'); px(g, x, 5, 'b'); }); ell(g, 8, 4, 3, 1, 'b'); face(g, 8, 9); },
+    roll: (g, a, b, c) => { rect(g, 2, 5, 12, 8, 'a'); rect(g, 2, 5, 12, 1, 'b'); rect(g, 2, 12, 12, 1, 'b'); [5, 8, 11].forEach(x => rect(g, x, 6, 1, 6, 'b')); face(g, 8, 8); },
+    ball: (g, a, b, c) => { ell(g, 8, 9, 6, 5, 'a'); for (let x = 4; x <= 11; x++) px(g, x, 5 + (x % 2), 'b'); [[5, 4], [8, 3], [10, 4], [7, 4]].forEach(([x, y]) => px(g, x, y, 'c')); face(g, 8, 9); },
+  };
+})();
+const sprite = (t, a, b, c) => {
+  let grid;
+  if (DRAW[t]) { grid = Array.from({length: 16}, () => Array(16).fill('.')); DRAW[t](grid, a, b, c);
+    const f = grid.map(r => r.slice()); grid.forEach((r, y) => r.forEach((ch, x) => { if (ch === '.' && [[1, 0], [-1, 0], [0, 1], [0, -1]].some(([dx, dy]) => (f[y + dy]?.[x + dx] ?? '.') !== '.' && f[y + dy][x + dx] !== 'o')) grid[y][x] = 'o'; })); }
+  else grid = SPRITES[t].map(r => [...r.padEnd(16, '.')]);
+  const pal = {...PX, a, b, c}, top = (16 - grid.length) >> 1; let out = '';
+  grid.forEach((r, y) => { for (let x = 0; x < 16;) { const ch = r[x]; let n = 1; while (x + n < 16 && r[x + n] === ch) n++; if (ch !== '.') out += `<rect x="${x}" y="${y + (DRAW[t] ? 0 : top)}" width="${n}" height="1" fill="${pal[ch] || '#000'}"/>`; x += n; } });
+  return `<svg viewBox="0 0 16 16" aria-hidden="true">${out}</svg>`; };
+// dish name: [shape, main, second, accent]
+const FOOD_ART = {'Soup curry': ['bowl', '#d98a2b', '#c0392b', '#4f9a3c'], 'Miso ramen': ['bowl', '#e8c26b', '#2f6f8f', '#f6e7a1'], 'Genghis Khan': ['steak', '#a34a2e', '#6b3a2a', '#e8dcc0'], 'Seafood rice bowl': ['bowl', '#f2a38d', '#2f6f8f', '#e8571f'], 'Sōya scallops': ['shell', '#f6eadb', '#d9b99a', '#f2c76b'], 'Octopus shabu-shabu': ['bowl', '#d96a6a', '#8a5a44', '#f6eadb'], 'Salmon roe bowl': ['bowl', '#e8571f', '#2f6f8f', '#f6eadb'],
+  'Kakinoha-zushi': ['leaf', '#f6eadb', '#6b9a4a', '#e8944a'], 'Miwa somen': ['bowl', '#f6eadb', '#8fb8d9', '#6b9a4a'], 'Narazuke': ['tofu', '#8a6a3a', '#4f9a3c', '#c8a96a'], 'Kuzu mochi': ['manju', '#e9eef2', '#c8a96a', '#8a5a2e'],
+  'Yudōfu': ['tofu', '#f6f1e3', '#8a5a44', '#6b9a4a'], 'Kaiseki': ['plate', '#c0392b', '#3a2a22', '#f2c76b'], 'Obanzai': ['plate', '#b0703a', '#6b9a4a', '#e8944a'], 'Matcha sweets': ['cone', '#7aa84a', '#d6ecc0', '#7aa84a'], 'Tsukemono': ['leaf', '#7aa84a', '#4f7a2e', '#7aa84a'],
+  'Takoyaki': ['ball', '#d99a4a', '#8a5a2e', '#6b3a2a'], 'Okonomiyaki': ['pancake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Kushikatsu': ['stick', '#d9a24a', '#8a5a2e', '#d9a24a'], 'Kitsune udon': ['bowl', '#e8d9a8', '#c0392b', '#d98a2b'],
+  'Kobe beef': ['steak', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Akashiyaki': ['ball', '#f2d38a', '#d99a4a', '#f2d38a'], 'Soba-meshi': ['plate', '#c8924a', '#4a4a6a', '#6b9a4a'],
+  'Seafood bowl': ['bowl', '#f2a38d', '#2f6f8f', '#f2c76b'], 'Jibuni': ['bowl', '#8a5a44', '#b0302a', '#6b9a4a'], 'Kanazawa curry': ['plate', '#6b4a2a', '#e9eef2', '#d9a24a'], 'Gold-leaf soft serve': ['cone', '#f2d34a', '#e8dcc0', '#fff3b0'],
+  'Shinshū soba': ['bowl', '#8a7a64', '#3a3a52', '#6b9a4a'], 'Oyaki': ['manju', '#c8a56a', '#8a6a3a', '#6b9a4a'], 'Apple sweets': ['round', '#d9363a', '#8a2a2a', '#6b9a4a'],
+  'Shirasu-don': ['bowl', '#f6f1e3', '#2f6f8f', '#e8e0cc'], 'Himono': ['fish', '#c8a56a', '#8a6a3a', '#c8a56a'], 'Fresh wasabi': ['leaf', '#7aa84a', '#4f7a2e', '#a8cc7a'],
+  'Sushi': ['sushi', '#f6f1e3', '#e8571f', '#e8571f'], 'Monjayaki': ['pancake', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Tonkatsu': ['cutlet', '#d99a3a', '#8a5a2e', '#f6eadb'], 'Yakitori': ['stick', '#c8742e', '#8a5a2e', '#c8742e'], 'Tamagoyaki': ['roll', '#f2d34a', '#d9a24a', '#f2d34a'],
+  'Hida beef': ['steak', '#b24a4a', '#6b3a2a', '#f2d7d0'], 'Takayama ramen': ['bowl', '#e8c26b', '#4a6a5a', '#f6e7a1'],
+  'Hakata tonkotsu ramen': ['bowl', '#f2e8c8', '#b0302a', '#f2c76b'], 'Mentaiko': ['fish', '#e8571f', '#b0302a', '#e8571f'], 'Motsunabe': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
+  'Champon': ['bowl', '#f2e8c8', '#8a2a2a', '#e8944a'], 'Castella': ['cake', '#e8b84a', '#c8924a', '#8a5a2e'],
+  'Hiroshima okonomiyaki': ['pancake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Oysters': ['shell', '#d9d4c4', '#8a8a7a', '#f6f1e3'], 'Momiji manjū': ['manju', '#d9743a', '#8a3a1a', '#f2c76b'],
+  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['pancake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['plate', '#c8742e', '#d9363a', '#6b9a4a'], 'Shumai': ['manju', '#e8c26b', '#c8924a', '#6b9a4a'], 'Sanma-men': ['bowl', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Iekei ramen': ['bowl', '#c8a56a', '#3a2a22', '#f6f1e3'], 'Gyūnabe': ['bowl', '#8a4a2e', '#3a3a3a', '#6b9a4a'], 'Napolitan': ['plate', '#d9363a', '#e9eef2', '#6b9a4a'], 'Nikuman': ['manju', '#f6f1e3', '#d9c9a8', '#f6f1e3'], 'Goma dango': ['ball', '#c8a56a', '#3a2a22', '#f6f1e3'],
+  'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
+const dishKey = (id, f) => `${id}:${f.d}`;
+const dishArt = f => { const a = FOOD_ART[f.d] || ['round', '#c8a56a', '#8a6a3a', '#e8dcc0']; return sprite(...a); };
+// The whole dex in a fixed order, so each dish keeps its number.
+const dexAll = () => Object.entries(FOOD).flatMap(([id, p]) => p.list.map(f => ({id, f, k: dishKey(id, f)}))).map((x, i) => ({...x, no: i + 1}));
+const dexUpdateCount = () => { const all = dexAll(); $('#food-count').textContent = ` ${all.filter(x => Object.values(trip.food[x.k] || {}).some(Boolean)).length}/${all.length}`; };
+const FOOD_SRC = ['Our Regional Cuisines (Ministry of Agriculture)', 'https://www.maff.go.jp/e/policies/market/k_ryouri/index.html'];
+// The prefectures the plan passes through, in trip order, each with the stops that are in it.
+const FOOD_EXTRA = {JP14: {name: 'Yokohama', color: '#6a5a9a'}};   // always shown, even when the plan has no stop there (day trips)
+const foodPlaces = () => { const m = new Map(); trip.stops.forEach(s => s.prefIds.forEach(id => { if (FOOD[id]) m.set(id, [...(m.get(id) || []), s]); })); Object.entries(FOOD_EXTRA).forEach(([id, x]) => { if (!m.has(id)) m.set(id, [{name: x.name, color: x.color}]); }); return [...m]; };
+function renderFood() {
+  dexUpdateCount();
+  if (view.page !== 'food') return;
+  const dex = dexAll(), places = foodPlaces(), ids = new Set(places.map(([id]) => id));
+  const paths = $$('#land path').map(p => `<path data-p="${p.id}" d="${p.getAttribute('d')}"${ids.has(p.id) ? ` class="on" tabindex="0" role="button" aria-label="${esc(FOOD[p.id].en)} food" style="fill:color-mix(in srgb, ${places.find(([id]) => id === p.id)[1][0].color} 75%, #ddd5c0)"` : ''}/>`).join('');
+  $('#food').innerHTML = `<div class="fd-wrap"><h2>Food map</h2>
+    <p class="fd-sub">Every dish on the route, like a Pokédex. Tick your name when you have eaten it and the picture fills in. Everyone on the plan sees the ticks.</p>
+    <div class="fd-tally">${trip.budget.travellers.map(n => `<span><b>${esc(n)}</b> ${dex.filter(x => trip.food[x.k]?.[n]).length}/${dex.length}</span>`).join('')}</div>
+    <svg class="fd-map" id="fd-map" viewBox="0 0 1000 846" role="img" aria-label="Map of Japan with the prefectures on the trip coloured in">${paths}</svg>
+    ${places.map(([id, stops]) => `<section class="fd-sec" id="fd-${id}"><h3>${esc(FOOD[id].en)} <small>${esc([...new Set(stops.map(s => s.name))].join(', '))}</small></h3>
+      <div class="fd-list">${dex.filter(x => x.id === id).map(({f, k, no}) => { const who = trip.food[k] || {}, got = trip.budget.travellers.filter(n => who[n]);
+        return `<div class="fd-card${got.length ? ' got' : ''}"><div class="fd-sprite">${dishArt(f)}</div><div class="fd-body"><span class="fd-no">No. ${String(no).padStart(3, '0')} · ${esc(f.t)}</span><span><b>${esc(f.d)}</b><span class="fd-jp" lang="ja">${esc(f.jp)}</span></span><small>${esc(f.n)}</small>
+        <div class="fd-eat" role="group" aria-label="Who has eaten ${esc(f.d)}">${trip.budget.travellers.map(n => `<button type="button" data-action="food-eat" data-k="${esc(k)}" data-n="${esc(n)}" aria-pressed="${Boolean(who[n])}">${who[n] ? '✓ ' : ''}${esc(n)}</button>`).join('')}</div></div></div>`; }).join('')}</div></section>`).join('')}
+    <p class="fd-src">More dishes: <a href="${esc(FOOD_SRC[1])}" target="_blank" rel="noopener">${esc(FOOD_SRC[0])}</a>.</p></div>`;
+  const svg = $('#fd-map'), on = $$('#fd-map path.on');
+  // Fixed frames for the main islands (and with Okinawa). Measuring the coloured prefectures gave a huge box, because Tokyo includes islands far out in the Pacific.
+  const [x0, y0, x1, y1] = ids.has('JP47') ? [30, 20, 730, 820] : [195, 25, 735, 655];
+  svg.setAttribute('viewBox', `${x0} ${y0} ${x1 - x0} ${y1 - y0}`);
+  const pick = p => { $$('#fd-map path.sel').forEach(x => x.classList.remove('sel')); p.classList.add('sel'); $('#fd-' + p.dataset.p)?.scrollIntoView({behavior: 'smooth', block: 'start'}); };
+  on.forEach(p => { p.onclick = () => pick(p); p.onkeydown = e => { if (e.key === 'Enter' || e.key === ' ') { e.preventDefault(); pick(p); } }; });
+}
+dexUpdateCount();
+
+// Ideas, Proposals, Checklist, Apps, Phrases and Food map sit under the Other tab; each has a back bar to the menu.
+const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps', phrases: 'Phrases', food: 'Food map'};
 const PAGES = ['today', 'plan', 'budget', 'other', ...Object.keys(SUBPAGES)];
 function setPage(page) {
   if (!PAGES.includes(page)) page = 'plan';
@@ -2690,6 +3009,8 @@ function setPage(page) {
   $('#other')?.scrollTo?.(0, 0);
   if (page === 'other') return;
   if (page === 'apps') return renderApps();
+  if (page === 'phrases') return renderPhrases();
+  if (page === 'food') return renderFood();
   if (page === 'today') return renderToday();
   if (page === 'ideas') return renderIdeas();
   if (page === 'checklist') return renderChecklist();
@@ -3319,6 +3640,13 @@ function stayCard(s, iso) {
       <div class="td-links"><a href="${esc(maps)}" target="_blank" rel="noopener">Directions</a>${b.fileId ? `<button data-action="bk-open" data-id="${b.id}">Open PDF</button>` : ''}</div></div>`;
   }).join('');
 }
+// London and Japan clocks for Today: 24-hour, with the day when it differs from the viewer's day
+const CLOCKS = [['London', 'Europe/London'], ['Japan', 'Asia/Tokyo']];
+function clocksHTML() {
+  const now = new Date(), f = (z, o) => new Intl.DateTimeFormat('en-GB', {timeZone: z, ...o}).format(now), day = z => f(z, {weekday: 'short', day: 'numeric', month: 'short'});
+  return `<div class="td-clocks" id="td-clocks" role="group" aria-label="Local times">${CLOCKS.map(([n, z]) => `<div class="td-clk"><span>${n}</span><b>${f(z, {hour: '2-digit', minute: '2-digit', hour12: false})}</b><small>${day(z)}</small></div>`).join('')}</div>`;
+}
+setInterval(() => { const el = $('#td-clocks'); if (el && view.page === 'today' && !document.hidden) el.outerHTML = clocksHTML(); }, 15000);
 function renderToday() {
   if (view.page !== 'today') return;
   const T = tripToday(), el = $('#today'), spend = '<button class="td-spend" data-action="today-spend">+ ¥ Add expense</button>';
@@ -3326,7 +3654,8 @@ function renderToday() {
     const msg = T.state === 'nodate' ? 'Add a start date on the Plan tab and this page will show tonight’s stop, the day’s travel and the booking refs.'
       : T.state === 'before' ? `The trip starts on ${fmt(dateAt(0))}, in ${1 - T.d} day${T.d === 0 ? '' : 's'}.` : 'The trip is over. Welcome home.';
     const first = T.state === 'before' ? `<div class="td-sec"><h3>First night</h3><div class="td-card"><div class="td-title">${esc(trip.stops.find(x => x.nights)?.name || trip.stops[0].name)}</div></div></div>` : '';
-    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${first}${bookingsListHTML(T.state === 'after' ? '9999' : '')}</div>`;
+    const pb = phraseOfDay(Math.floor(Date.now() / 864e5));
+    el.innerHTML = `<div class="td-wrap"><div><h2 class="td-stop">Today</h2><p class="td-region">${esc(msg)}</p></div>${clocksHTML()}${first}<div class="td-sec"><h3>Phrase of the day</h3>${phraseCard(pb)}</div>${bookingsListHTML(T.state === 'after' ? '9999' : '')}</div>`;
     FILES.refresh(); return;
   }
   const info = dayInfo(T.d) || {i: trip.stops.length - 1, s: trip.stops.at(-1), night: 0, travel: false, last: true};
@@ -3340,15 +3669,17 @@ function renderToday() {
   el.innerHTML = `<div class="td-wrap">
     <div><p class="td-date">${esc(T.date.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'}))} · Day ${Math.min(T.d, T.total)} of ${T.total} · ${dayLine}</p>
       <h2 class="td-stop">${esc(s.name)}</h2><p class="td-region">${esc(s.region)}</p></div>
+    ${clocksHTML()}
     ${legs ? `<div class="td-sec"><h3>Getting there today</h3>${legs}</div>` : ''}
     ${info.last ? '' : `<div class="td-sec"><h3>Tonight</h3>${stayCard(s, iso)}</div>`}
     ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${bkDayLine(b, iso)}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}${b.fileId ? `<div class="td-links"><button data-action="bk-open" data-id="${b.id}">Open PDF</button></div>` : ''}</div>`).join('')}</div>` : ''}
+    <div class="td-sec"><h3>Phrase of the day</h3>${phraseCard(phraseOfDay(T.d - 1))}</div>
     <details class="td-next"><summary>Tomorrow</summary>${tomHTML}</details>
     ${bookingsListHTML(iso)}
     ${spend}</div>`;
   FILES.refresh();
 }
-function renderAll() { renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
+function renderAll() { renderFood(); renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
 const byId = id => trip.stops.find(s => s.id === id);
 
 const ACTIONS = {
@@ -3398,6 +3729,7 @@ const ACTIONS = {
     openLine({id: uid(), item: b.title, booking: b.id, amount: pr?.amount ?? '', cur: pr?.cur || 'JPY', status: 'paid', stop: byId(at) ? at : 'general',
       cat: {flight: 'flights', train: 'transport', stay: 'stay', activity: 'activity'}[b.kind] || 'other', split: 'all', date: (b.dates || [])[0] || '', notes: b.ref ? `Ref ${b.ref}` : ''});
   },
+  'food-eat': d => { const w = {...trip.food[d.k]}; w[d.n] = !w[d.n]; if (!w[d.n]) delete w[d.n]; if (Object.keys(w).length) trip.food[d.k] = w; else delete trip.food[d.k]; const top = $('#food').scrollTop; save(); renderFood(); $('#food').scrollTop = top; },
   'ck-person': d => { const c = trip.checklist.find(x => x.id === d.id); c.by = {...c.by, [d.n]: !c.by?.[d.n]}; c.done = trip.budget.travellers.every(n => c.by[n]); save(); renderChecklist(); },
   'ck-toggle': d => { const c = trip.checklist.find(x => x.id === d.id); c.done = !c.done; save(); renderChecklist(); },
   'ck-delete': d => { const c = trip.checklist.find(x => x.id === d.id); undoable(`Removed ${c.text || 'item'}.`, () => { trip.checklist = trip.checklist.filter(x => x !== c); }); },

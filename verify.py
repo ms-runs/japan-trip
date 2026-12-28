@@ -18,7 +18,7 @@ results = []
 
 def open_page(pg, v):
     """Ideas, Proposals, Checklist and Apps live under the Other tab."""
-    if v in ("ideas", "changes", "checklist", "apps"):
+    if v in ("ideas", "changes", "checklist", "apps", "phrases", "food"):
         pg.click("[data-action=page][data-v=other]")
     pg.click(f"[data-action=page][data-v={v}]")
 
@@ -370,8 +370,8 @@ with sync_playwright() as p:
     tabs = [b.inner_text().split("\n")[0].strip() for b in pg.locator(".tabs button").all()]
     check("tab bar is Today, Plan, Budget, Other", tabs == ["Today", "Plan", "Budget", "Other"], str(tabs))
     pg.click("[data-action=page][data-v=other]"); pg.wait_for_timeout(150)
-    check("Other shows Ideas, Proposals, Checklist and Apps", pg.locator("#other .ot-row").count() == 4)
-    for v, title in [("ideas", "Ideas"), ("changes", "Proposals"), ("checklist", "Checklist"), ("apps", "Apps")]:
+    check("Other shows Ideas, Proposals, Checklist, Apps, Phrases and Food map", pg.locator("#other .ot-row").count() == 6)
+    for v, title in [("ideas", "Ideas"), ("changes", "Proposals"), ("checklist", "Checklist"), ("apps", "Apps"), ("phrases", "Phrases"), ("food", "Food map")]:
         pg.click("[data-action=page][data-v=other]"); pg.click(f"#other [data-v={v}]"); pg.wait_for_timeout(150)
         ok = pg.locator("#subbar").is_visible() and pg.locator("#subbar-title").inner_text() == title and pg.locator("[data-action=page][data-v=other]").first.get_attribute("aria-pressed") == "true"
         pg.click("#subbar button"); pg.wait_for_timeout(100)
@@ -379,6 +379,18 @@ with sync_playwright() as p:
     pg.click("#other [data-v=apps]"); pg.wait_for_timeout(150)
     check("Apps page has a tile for each app, with name and one-line reason", pg.locator(".ap-wrap > .ap-grid .ap-tile").count() == 8 and all(t.locator("b").count() and t.locator("span:not(.ap-ico)").count() for t in pg.locator(".ap-wrap > .ap-grid .ap-tile").all()))
     check("tiles link to the App Store or the website", all(h.startswith(("https://apps.apple.com/app/id", "itms-apps://", "https://vjw-lp")) for h in [t.get_attribute("href") for t in pg.locator(".ap-tile").all()]))
+    pg.click("#subbar button"); pg.click("#other [data-v=phrases]"); pg.wait_for_timeout(150)
+    check("Phrases page shows saved posts first, then Japanese cards", pg.locator(".ph-wrap h3").first.inner_text() == "From your saves" and pg.locator(".ph-card .ph-jp").count() >= 20)
+    pg.click("#subbar button"); pg.click("#other [data-v=food]"); pg.wait_for_timeout(200)
+    check("Food map colours the trip's prefectures and lists dishes for each", pg.locator("#fd-map path.on").count() >= 5 and pg.locator(".fd-sec").count() == pg.locator("#fd-map path.on").count() and pg.locator(".fd-card").count() >= 15, f"{pg.locator('#fd-map path.on').count()} prefs")
+    pg.locator("#fd-map path.on").first.click(force=True); pg.wait_for_timeout(100)
+    check("tapping a prefecture on the food map selects it", pg.locator("#fd-map path.sel").count() == 1)
+    pg.locator(".fd-eat button", has_text="Vid").first.click(); pg.wait_for_timeout(100)
+    pg.locator(".fd-eat button", has_text="Sam").first.click(); pg.wait_for_timeout(100)
+    check("ticking a dish fills it in for that person and is kept in the shared plan", pg.locator(".fd-card.got").count() == 1 and pg.evaluate("Object.values(trip.food)[0].Vid && Object.values(trip.food)[0].Sam && !Object.values(trip.food)[0].Miguel") and "2/" not in "" and pg.locator("#food-count").inner_text().strip().startswith("1/"))
+    pg.locator(".fd-eat button", has_text="Vid").first.click(); pg.locator(".fd-eat button", has_text="Sam").first.click(); pg.wait_for_timeout(100)
+    check("unticking everyone empties the dish again", pg.locator(".fd-card.got").count() == 0 and pg.evaluate("Object.keys(trip.food).length") == 0)
+    pg.click("#subbar button"); pg.click("#other [data-v=apps]"); pg.wait_for_timeout(150)
     sw_src = (HERE / "sw.js").read_text()
     icons = pg.evaluate("[...APPS, ...APP_ALTS.flatMap(g => g.list)].map(a => a.ic).filter(Boolean)")
     check("every app icon file exists and is kept offline by sw.js", icons and all((HERE / "icons" / f"{i}.jpg").exists() and f"icons/{i}.jpg" in sw_src for i in icons), str(len(icons)))
