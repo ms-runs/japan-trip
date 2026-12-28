@@ -2897,6 +2897,14 @@ const FOOD = {
     {d: 'Gōya chanpurū', jp: 'ゴーヤチャンプルー', t: 'Naha', n: 'Bitter melon stir-fry with tofu and egg.'},
     {d: 'Taco rice', jp: 'タコライス', t: 'Kin', n: 'Spiced mince, cheese and lettuce on rice.'},
     {d: 'Umi-budō', jp: '海ぶどう', t: 'Okinawa', n: 'Sea grapes, little salty beads that pop.'}]},
+  JP14: {en: 'Kanagawa', list: [
+    {d: 'Shumai', jp: 'シウマイ', t: 'Yokohama', n: 'Pork dumplings, a Yokohama icon since the 1920s. Kiyoken is the famous name.'},
+    {d: 'Sanma-men', jp: 'サンマー麺', t: 'Chinatown', n: 'Noodles in a light soy broth topped with a glossy stir-fry of bean sprouts and pork.'},
+    {d: 'Iekei ramen', jp: '家系ラーメン', t: 'Yokohama', n: 'Born in Yokohama: pork-bone soy broth, thick noodles, a sheet of nori. Choose the firmness and richness.'},
+    {d: 'Gyūnabe', jp: '牛鍋', t: 'Yokohama', n: 'Beef hotpot in sweet miso broth, a Meiji-era dish from when Yokohama opened to the world. Ohtanawanoren has served it since 1868.'},
+    {d: 'Napolitan', jp: 'ナポリタン', t: 'Yokohama', n: 'Ketchup spaghetti with sausage and peppers, said to have started at Hotel New Grand.'},
+    {d: 'Nikuman', jp: '肉まん', t: 'Chinatown', n: 'Big steamed pork buns from the street stalls.'},
+    {d: 'Goma dango', jp: 'ごま団子', t: 'Chinatown', n: 'Fried sesame balls filled with sweet bean paste.'}]},
 };
 // Pixel sprites: every dish is a little original mascot. Grids are 16 wide; o outline, a/b/c dish colours, w white, e eye, p blush.
 const SPRITES = {
@@ -2950,7 +2958,8 @@ const FOOD_ART = {'Soup curry': ['bowl', '#d98a2b', '#c0392b', '#4f9a3c'], 'Miso
   'Hakata tonkotsu ramen': ['bowl', '#f2e8c8', '#b0302a', '#f2c76b'], 'Mentaiko': ['fish', '#e8571f', '#b0302a', '#e8571f'], 'Motsunabe': ['bowl', '#c8924a', '#4a4a6a', '#6b9a4a'],
   'Champon': ['bowl', '#f2e8c8', '#8a2a2a', '#e8944a'], 'Castella': ['cake', '#e8b84a', '#c8924a', '#8a5a2e'],
   'Hiroshima okonomiyaki': ['pancake', '#e8c26b', '#8a5a2e', '#6b3a2a'], 'Oysters': ['shell', '#d9d4c4', '#8a8a7a', '#f6f1e3'], 'Momiji manjū': ['manju', '#d9743a', '#8a3a1a', '#f2c76b'],
-  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['pancake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['plate', '#c8742e', '#d9363a', '#6b9a4a'], 'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
+  'Okinawa soba': ['bowl', '#e8d9a8', '#2f6f8f', '#e8944a'], 'Gōya chanpurū': ['pancake', '#6b9a4a', '#3a6a2a', '#f2d34a'], 'Taco rice': ['plate', '#c8742e', '#d9363a', '#6b9a4a'], 'Shumai': ['manju', '#e8c26b', '#c8924a', '#6b9a4a'], 'Sanma-men': ['bowl', '#d9b86a', '#8a5a2e', '#6b9a4a'], 'Iekei ramen': ['bowl', '#c8a56a', '#3a2a22', '#f6f1e3'], 'Gyūnabe': ['bowl', '#8a4a2e', '#3a3a3a', '#6b9a4a'], 'Napolitan': ['plate', '#d9363a', '#e9eef2', '#6b9a4a'], 'Nikuman': ['manju', '#f6f1e3', '#d9c9a8', '#f6f1e3'], 'Goma dango': ['ball', '#c8a56a', '#3a2a22', '#f6f1e3'],
+  'Umi-budō': ['round', '#6bb56a', '#3a7a3a', '#a8dca0']};
 const dishKey = (id, f) => `${id}:${f.d}`;
 const dishArt = f => { const a = FOOD_ART[f.d] || ['round', '#c8a56a', '#8a6a3a', '#e8dcc0']; return sprite(...a); };
 // The whole dex in a fixed order, so each dish keeps its number.
@@ -2958,7 +2967,8 @@ const dexAll = () => Object.entries(FOOD).flatMap(([id, p]) => p.list.map(f => (
 const dexUpdateCount = () => { const all = dexAll(); $('#food-count').textContent = ` ${all.filter(x => Object.values(trip.food[x.k] || {}).some(Boolean)).length}/${all.length}`; };
 const FOOD_SRC = ['Our Regional Cuisines (Ministry of Agriculture)', 'https://www.maff.go.jp/e/policies/market/k_ryouri/index.html'];
 // The prefectures the plan passes through, in trip order, each with the stops that are in it.
-const foodPlaces = () => { const m = new Map(); trip.stops.forEach(s => s.prefIds.forEach(id => { if (FOOD[id]) m.set(id, [...(m.get(id) || []), s]); })); return [...m]; };
+const FOOD_EXTRA = {JP14: {name: 'Yokohama', color: '#6a5a9a'}};   // always shown, even when the plan has no stop there (day trips)
+const foodPlaces = () => { const m = new Map(); trip.stops.forEach(s => s.prefIds.forEach(id => { if (FOOD[id]) m.set(id, [...(m.get(id) || []), s]); })); Object.entries(FOOD_EXTRA).forEach(([id, x]) => { if (!m.has(id)) m.set(id, [{name: x.name, color: x.color}]); }); return [...m]; };
 function renderFood() {
   dexUpdateCount();
   if (view.page !== 'food') return;
