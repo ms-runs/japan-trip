@@ -482,9 +482,9 @@ body[data-sub] .subbar{display:flex}
 .subbar[hidden]{display:none!important}
 .subbar button{border:0;background:none;color:var(--accent);font-size:15px;font-weight:500;min-height:40px;padding:0 10px 0 4px}
 .subbar b{font:600 15px var(--f-serif)}
-.other,.apps,.phrases,.food{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
-body[data-page=other] .app,body[data-page=apps] .app,body[data-page=phrases] .app,body[data-page=food] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
-body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] .phrases,body[data-page=food] .food{display:block}
+.other,.apps,.phrases,.food,.beer{display:none;flex:1;min-height:0;overflow-y:auto;padding:22px clamp(16px,3vw,32px) 28px}
+body[data-page=other] .app,body[data-page=apps] .app,body[data-page=phrases] .app,body[data-page=food] .app,body[data-page=beer] .app{visibility:hidden;position:fixed;inset:0;z-index:-1;pointer-events:none}
+body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] .phrases,body[data-page=food] .food,body[data-page=beer] .beer{display:block}
 .ot-wrap{max-width:560px;margin:0 auto}
 .ot-wrap h2,.ap-wrap h2{font:600 24px var(--f-serif);margin-bottom:12px}
 .ot-list{display:flex;flex-direction:column;gap:8px}
@@ -556,6 +556,38 @@ body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] 
 .fd-eat{display:flex;gap:6px;flex-wrap:wrap;margin-top:6px}
 .fd-eat button{font:inherit;font-size:12.5px;padding:4px 11px;min-height:32px;border-radius:99px;border:1px solid rgba(0,0,0,.18);background:#fff;color:var(--ink);cursor:pointer}
 .fd-eat button[aria-pressed=true]{background:var(--ok);border-color:var(--ok);color:#fff}
+.beer{background:#d9c29c;background-image:radial-gradient(ellipse at 25% 10%,rgba(255,255,255,.3),transparent 55%),radial-gradient(ellipse at 85% 95%,rgba(90,60,20,.2),transparent 55%);position:relative}
+.beer:before{content:"";position:fixed;inset:0;pointer-events:none;opacity:.45;mix-blend-mode:multiply;background-image:url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='300' height='300'%3E%3Cfilter id='f'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.8' numOctaves='3'/%3E%3CfeColorMatrix values='0 0 0 0 .35  0 0 0 0 .25  0 0 0 0 .1  0 0 0 .55 0'/%3E%3C/filter%3E%3Crect width='300' height='300' filter='url(%23f)'/%3E%3C/svg%3E")}
+.bk-wrap{max-width:560px;margin:0 auto;position:relative;color:#3a2f22}
+.bk-head{position:relative;margin-bottom:6px;padding-right:76px}
+.bk-head h2{font:800 24px var(--f-serif);letter-spacing:.14em;margin-bottom:4px}
+.bk-head p{font-size:13px;line-height:1.4;color:#5a4a36}
+.bk-tally{position:absolute;right:0;top:0;width:62px;height:62px;border:2px solid #b3402a;color:#b3402a;border-radius:50%;display:flex;align-items:center;justify-content:center;transform:rotate(-8deg);font:600 12px var(--f-sans);mix-blend-mode:multiply;opacity:.85}
+.bk-tally b{font:800 22px var(--f-serif)}
+.bk-place{margin:26px 0 4px;font:700 17px var(--f-serif);letter-spacing:.04em;display:flex;align-items:baseline;gap:8px;flex-wrap:wrap}
+.bk-place span{letter-spacing:.14em}.bk-place small{font:400 12px var(--f-sans);color:#6a5a44}
+.bk-field{display:flex;flex-wrap:wrap;justify-content:center;align-items:flex-start;gap:6px 4px}
+.bk-st{background:none;border:0;padding:6px;display:flex;flex-direction:column;align-items:center;width:calc(var(--w) + 12px);max-width:48%;transform:translateX(var(--dx)) rotate(var(--r));-webkit-tap-highlight-color:transparent}
+.bk-art{display:block;width:100%;height:auto;overflow:visible;mix-blend-mode:multiply}
+.bk-cap{font:600 9.5px var(--f-sans);letter-spacing:.06em;text-transform:uppercase;color:#4a3d2c;margin-top:4px;text-align:center;line-height:1.2}
+.bk-st:not(.got) .bk-cap{opacity:.55}
+.bk-st:focus-visible{outline:2px solid #3a2f22;outline-offset:2px;border-radius:12px}
+.bk-new .bk-art{animation:bkthump .45s cubic-bezier(.3,1.6,.5,1)}
+@keyframes bkthump{0%{transform:scale(1.35);opacity:0}60%{transform:scale(.96);opacity:1}100%{transform:scale(1)}}
+@media (prefers-reduced-motion:reduce){.bk-new .bk-art{animation:none}}
+.bk-back{position:fixed;inset:0;background:rgba(28,25,23,.35);z-index:40}
+.bk-sheet{position:fixed;left:0;right:0;bottom:0;z-index:41;background:#fbf7ec;border-radius:18px 18px 0 0;padding:16px 18px calc(18px + env(safe-area-inset-bottom));max-width:560px;margin:0 auto;box-shadow:0 -8px 30px rgba(0,0,0,.25);color:#2a241d}
+.bk-sh-top{display:flex;justify-content:space-between;gap:12px;align-items:flex-start}
+.bk-sh-top b{display:block;font:700 19px var(--f-serif)}
+.bk-sh-top small{display:block;color:var(--muted);margin-top:2px}
+.bk-sheet .fd-jp{font:600 13px var(--f-serif);color:var(--accent)}
+.bk-x{border:0;background:none;font-size:28px;line-height:1;width:40px;height:40px;color:var(--muted)}
+.bk-n,.bk-w{font-size:14px;line-height:1.45;margin-top:10px}
+.bk-map{display:inline-block;margin-top:8px;color:var(--accent);font-weight:600}
+.bk-btns{display:flex;gap:10px;margin-top:14px}
+.bk-btns button{flex:1;min-height:46px;border-radius:99px;border:1px solid rgba(0,0,0,.25);background:#fff;font-weight:600}
+.bk-btns button.pri{background:#b3402a;border-color:#b3402a;color:#fff}
+.beer .fd-src{color:#5a4a36}.beer .fd-src a{color:#3a2f22}
 .fd-src{margin-top:22px;font-size:12px;color:var(--muted);line-height:1.5}
 .fd-src a{color:var(--accent)}
 /* ── Phones and narrow windows ─────────────────────────────────────────────── */
@@ -840,12 +872,14 @@ body[data-page=other] .other,body[data-page=apps] .apps,body[data-page=phrases] 
       <button type="button" class="ot-row" data-action="page" data-v="apps"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><rect x="4" y="4" width="7" height="7" rx="2"/><rect x="13" y="4" width="7" height="7" rx="2"/><rect x="4" y="13" width="7" height="7" rx="2"/><rect x="13" y="13" width="7" height="7" rx="2"/></svg></span><span class="ot-t"><b>Apps</b><small>Worth installing before we fly</small></span><small class="ot-n" id="apps-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="phrases"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M5 5h14a2 2 0 0 1 2 2v7a2 2 0 0 1-2 2h-7l-5 4v-4H5a2 2 0 0 1-2-2V7a2 2 0 0 1 2-2z"/><path d="M8 10h8"/></svg></span><span class="ot-t"><b>Phrases</b><small>Japanese to say or show, works offline</small></span><small class="ot-n" id="phrases-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
       <button type="button" class="ot-row" data-action="page" data-v="food"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M4 12h16a8 8 0 0 1-16 0z"/><path d="M8 8c0-2 2-2 2-4M13 8c0-2 2-2 2-4"/></svg></span><span class="ot-t"><b>Food map</b><small>What to eat in each place we stop</small></span><small class="ot-n" id="food-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
+      <button type="button" class="ot-row" data-action="page" data-v="beer"><span class="ot-ico"><svg viewBox="0 0 24 24" aria-hidden="true"><path d="M6 8h10v11a1 1 0 0 1-1 1H7a1 1 0 0 1-1-1z"/><path d="M16 10h2a2 2 0 0 1 2 2v2a2 2 0 0 1-2 2h-2"/><path d="M6 8a2.5 2.5 0 0 1 3-3 2.5 2.5 0 0 1 4 0 2.5 2.5 0 0 1 3 3"/></svg></span><span class="ot-t"><b>Beer stamps</b><small>A stamp book of beers to try along the way</small></span><small class="ot-n" id="beer-count"></small><span class="ot-go" aria-hidden="true">›</span></button>
     </div>
   </div>
 </section>
 <section class="apps" id="apps" aria-label="Recommended apps"></section>
 <section class="phrases" id="phrases" aria-label="Japanese phrases"></section>
 <section class="food" id="food" aria-label="Food map"></section>
+<section class="beer" id="beer" aria-label="Beer stamp book"></section>
 <section class="today" id="today" aria-label="Today"></section>
 <section class="checklist" id="checklist" aria-label="Pre-trip checklist"></section>
 <section class="budget" id="budget" aria-label="Trip budget"></section>
@@ -1598,6 +1632,7 @@ function normalize(t) {
   t.budget = {rate: 210, travellers: ['Miguel', 'Vid', 'Sam'], target: 0, ...(t.budget || {})};
   t.checklist.forEach(c => { if (c.per) { c.by = (c.by && typeof c.by === 'object') ? c.by : {}; c.done = t.budget.travellers.every(n => c.by[n]); } });   // a per-person item is done when everyone has ticked
   if (!t.food || typeof t.food !== 'object' || Array.isArray(t.food)) t.food = {};   // food map: {"JP01:Soup curry": {Miguel: true}}
+  if (!t.beer || typeof t.beer !== 'object' || Array.isArray(t.beer)) t.beer = {};   // beer stamp book: {"Sapporo Classic": true}
   if (!t.proposals || typeof t.proposals !== 'object' || Array.isArray(t.proposals)) t.proposals = {};   // {id: {status, at, previous}}
   const targets = new Set(t.stops.flatMap((s, i) => [`stop:${s.id}`, ...(i ? [`leg:${s.id}`] : [])]));
   t.bookings.forEach(b => { b.dates = Array.isArray(b.dates) ? b.dates : []; b.times = Array.isArray(b.times) ? b.times : []; if (!targets.has(b.attach)) b.attach = `stop:${t.stops[0].id}`; });   // its stop was removed
@@ -2995,8 +3030,119 @@ function renderFood() {
 }
 dexUpdateCount();
 
+// ═══ BEER STAMP BOOK ═══ Other > Beer stamps. One shared page of hand-stamped beers on kraft paper: tap a stamp for more info or to stamp it. Stamped beers live in the shared plan as trip.beer {"Sapporo Classic": true}. All the art is original SVG.
+const star = (cx, cy, R, r) => Array.from({length: 10}, (_, i) => { const a = -Math.PI / 2 + i * Math.PI / 5, q = i % 2 ? r : R; return `${(cx + q * Math.cos(a)).toFixed(1)},${(cy + q * Math.sin(a)).toFixed(1)}`; }).join(' ');
+const scallop = (x0, y0, x1, y1, n) => { const w = (x1 - x0) / n, h = (y1 - y0) / n, r = w / 2 + .5; let d = `M${x0},${y0}`; for (let i = 1; i <= n; i++) d += `A${r},${r} 0 0 1 ${x0 + w * i},${y0}`; for (let i = 1; i <= n; i++) d += `A${r},${r} 0 0 1 ${x1},${y0 + h * i}`; for (let i = 1; i <= n; i++) d += `A${r},${r} 0 0 1 ${x1 - w * i},${y1}`; for (let i = 1; i <= n; i++) d += `A${r},${r} 0 0 1 ${x0},${y1 - h * i}`; return d + 'Z'; };
+const ringText = (id, top, bot, fs) => `<defs><path id="${id}t" d="M16,50 A34,34 0 0 1 84,50"/><path id="${id}b" d="M9.5,50 A40.5,40.5 0 0 0 90.5,50"/></defs>
+  <text font-size="${fs}" font-weight="700" fill="currentColor" stroke="none" letter-spacing=".6"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+  <text font-size="${fs - .5}" font-weight="700" fill="currentColor" stroke="none" letter-spacing=".8"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${bot}</textPath></text>
+  <circle cx="10" cy="50" r="1.8" fill="currentColor" stroke="none"/><circle cx="90" cy="50" r="1.8" fill="currentColor" stroke="none"/>`;
+const circleFrame = '<circle cx="50" cy="50" r="47" stroke-width="2.8"/><circle cx="50" cy="50" r="30.5" stroke-width="1.2"/>';
+const circ = (id, top, bot, fs, art) => circleFrame + ringText(id, top, bot, fs) + art;
+const rsq = art => `<rect x="4" y="4" width="92" height="92" rx="16" stroke-width="2.8"/><rect x="10" y="10" width="80" height="80" rx="11" stroke-width="1.1"/>${art}`;
+const scal = art => `<path d="${scallop(7, 7, 93, 93, 8)}" stroke-width="2.6"/><rect x="15" y="15" width="70" height="70" rx="5" stroke-width="1.2"/>${art}`;
+const oval = (id, top, bot, art) => `<ellipse cx="60" cy="45" rx="56" ry="41" stroke-width="2.8"/><ellipse cx="60" cy="45" rx="42" ry="29" stroke-width="1.2"/>
+  <defs><path id="${id}t" d="M11,45 A49,36.5 0 0 1 109,45"/><path id="${id}b" d="M7,45 A53,40.5 0 0 0 113,45"/></defs>
+  <text font-size="8" font-weight="700" fill="currentColor" stroke="none" letter-spacing=".7"><textPath href="#${id}t" startOffset="50%" text-anchor="middle">${top}</textPath></text>
+  <text font-size="8" font-weight="700" fill="currentColor" stroke="none" letter-spacing=".9"><textPath href="#${id}b" startOffset="50%" text-anchor="middle">${bot}</textPath></text>${art}`;
+const banner = art => `<rect x="2.5" y="2.5" width="55" height="125" rx="6" stroke-width="2.6"/><rect x="8" y="8" width="44" height="114" rx="3" stroke-width="1.1"/>${art}`;
+const vText = (x, y0, step, chars, fs) => [...chars].map((c, i) => `<text x="${x}" y="${y0 + i * step}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none">${c}</text>`).join('');
+const txt = (x, y, s, fs, extra = '') => `<text x="${x}" y="${y}" font-size="${fs}" font-weight="800" text-anchor="middle" fill="currentColor" stroke="none" letter-spacing=".5" ${extra}>${s}</text>`;
+const BEER_ART = {
+  'Sapporo Classic': {vb: '0 0 100 100', c: '#c8321e', f: id => circ(id, 'SAPPORO CLASSIC', 'サッポロクラシック', 8.4, `<path d="M31,69 H69 M30,56 L50,45 L70,56"/><rect x="32" y="56" width="36" height="13"/><rect x="45" y="29" width="10" height="17"/><path d="M44,29 L50,21 L56,29Z" fill="currentColor"/><circle cx="50" cy="35" r="3.6" stroke-width="1.4"/><path d="M50,35 V32.8 M50,35 L52,36" stroke-width="1"/><path d="M36,60 v5 M42,60 v5 M58,60 v5 M64,60 v5 M48,69 v-6 h4 v6" stroke-width="1.5"/><path d="M26,73 h6 M68,73 h6" stroke-width="1.4"/>`)},
+  'Sorachi 1984': {vb: '0 0 100 100', c: '#2f7d5b', f: () => scal(`<path d="M50,26 C32,38 34,60 50,70 C66,60 68,38 50,26Z" stroke-width="1.6"/>${[[50,34],[43,42],[57,42],[37,50],[50,50],[63,50],[43,58],[57,58],[50,66]].map(([x, y]) => `<path d="M${x - 6},${y - 2} A6,6 0 0 0 ${x + 6},${y - 2}" stroke-width="1.5"/>`).join('')}<path d="M50,26 V20 M50,22 C58,11 74,14 71,26 C63,28 55,27 50,22Z M54,22 L66,20" stroke-width="1.6"/>${txt(26, 30, '1984', 9, 'transform="rotate(-8 26 30)"')}${txt(50, 80, 'SORACHI ACE', 8.2)}`)},
+  'Kaitakushi Beer': {vb: '0 0 60 130', c: '#2d3f87', f: () => banner(`<polygon points="${star(30, 32, 15, 6.3)}" fill="currentColor" stroke-width="1"/>${vText(30, 64, 12.6, '開拓使麦酒', 12)}<path d="M14,52 h32" stroke-width="1.2"/>${txt(30, 118, '1876', 6.5)}`)},
+  'Ryūhyō Draft': {vb: '0 0 120 90', c: '#1f7f8c', f: id => oval(id, 'ABASHIRI · DRIFT ICE', '網走 流氷ドラフト', `<defs><clipPath id="${id}c"><rect x="0" y="0" width="120" height="42"/></clipPath></defs><circle cx="60" cy="42" r="10" fill="currentColor" clip-path="url(#${id}c)" stroke="none"/><path d="M44,34 l-5,-3 M60,26 v-5 M76,34 l5,-3 M48,28 l-3,-4 M72,28 l3,-4" stroke-width="1.5"/><path d="M34,42 H86" stroke-width="1.2"/><path d="M36,53 L52,49 L62,53 L56,59 L40,59Z M70,51 L90,48 L98,53 L92,59 L74,59Z M56,64 L72,64 L68,68 L58,68Z" stroke-width="1.6"/><path d="M30,72 q5,-3.5 10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0" stroke-width="1.5"/>`)},
+  'Kyoto Brewing Company': {vb: '0 0 100 100', c: '#2f6f8f', f: id => circ(id, 'KYOTO BREWING', '京都醸造', 8.4, `<path d="M23,38 Q50,31 77,38" stroke-width="3.6"/><path d="M29,46 H71 M50,38 V46" stroke-width="2.2"/><path d="M36,40 V72 M64,40 V72" stroke-width="3"/><path d="M32,72 h8 M60,72 h8" stroke-width="2"/><path d="M42,78 h16" stroke-width="1.4"/>`)},
+  'Kyoto Beer Lab': {vb: '0 0 90 130', c: '#6a3f8c', f: () => `<path d="M24,6 h42 v8 h-42z"/><path d="M24,116 h42 v8 h-42z"/><path d="M22,14 C-2,42 -2,90 22,116 H68 C92,90 92,42 68,14Z" stroke-width="2.6"/><path d="M12,34 C30,40 60,40 78,34 M7,64 C30,70 60,70 83,64 M12,96 C30,102 60,102 78,96" stroke-width="1" stroke-dasharray="3 2.6"/><path d="M40,50 c-5,-6 5,-9 0,-15 M52,50 c-5,-6 5,-9 0,-15" stroke-width="1.6"/><path d="M29,57 h32 c0,18 -6,25 -16,25 c-10,0 -16,-7 -16,-25z" stroke-width="2"/><path d="M61,61 c11,0 11,13 0,13" stroke-width="1.8"/><path d="M24,85 h42" stroke-width="1.6"/><path d="M40,64 q5,-6 10,0 q-5,6 -10,0" fill="currentColor" stroke-width="1"/>${txt(45, 103, '京都', 10)}`},
+  'Ichijōji Destroy Angel': {vb: '0 0 100 100', c: '#8a2f5e', f: () => rsq(`<path d="M42,60 C30,54 20,58 17,44 M58,60 C70,54 80,58 83,44" stroke-width="1.8"/><path d="M26,54 C26,32 74,32 74,54Z" stroke-width="2"/><circle cx="40" cy="44" r="3" fill="currentColor"/><circle cx="54" cy="40" r="2.2" fill="currentColor"/><circle cx="62" cy="48" r="2.6" fill="currentColor"/><path d="M44,54 V72 M56,54 V72 M41,60 q9,6 18,0" stroke-width="1.8"/><path d="M38,72 q12,6 24,0" stroke-width="1.8"/>${txt(50, 86, 'DESTROY ANGEL', 7.4)}`)},
+  'Minoh Beer': {vb: '0 0 100 100', c: '#22222a', f: id => circ(id, 'MINOH BEER · OSAKA', '箕面ビール', 7.8, `<path d="M50,26 L55,38 L66,33 L62,46 L73,48 L61,57 L64,63 L53,62 L53,73 L47,73 L47,62 L36,63 L39,57 L27,48 L38,46 L34,33 L45,38Z" stroke-width="1.9"/><path d="M50,62 V40 M50,58 L36,48 M50,58 L64,48 M50,52 L40,38 M50,52 L60,38" stroke-width="1"/><path d="M34,77 h32" stroke-width="1.4"/>`)},
+  'Kobe Beer': {vb: '0 0 60 130', c: '#0d6a4b', f: () => banner(`<path d="M18,98 C25,80 27,66 26,58 C26,50 28,44 30,36 C32,44 34,50 34,58 C33,66 35,80 42,98" stroke-width="1.9"/><path d="M23,92 L38,80 M38,92 L22,80 M26,74 L34,66 M34,74 L26,66 M27,60 L33,52 M33,60 L27,52" stroke-width="1.2"/><path d="M24,56 h12 M24,76 h12 M30,36 V24 M14,98 h32" stroke-width="2"/>${vText(30, 109, 11, '神戸', 10)}`)},
+  'Yuwaku Yuzu Ale': {vb: '0 0 100 100', c: '#cf7a12', f: id => circ(id, 'YUWAKU YUZU ALE', '湯涌ゆずエール', 8, `<circle cx="50" cy="53" r="15" stroke-width="2"/><path d="M50,38 V33 M50,38 C58,29 68,31 66,39 C60,41 54,41 50,38Z" stroke-width="1.7"/><path d="M42,48 q2,-2 4,0 M54,56 q2,-2 4,0 M45,60 q2,-2 4,0 M55,47 q1,-2 3,-1" stroke-width="1.1"/><path d="M33,75 q4,-4 8,0 t8,0 t8,0 t8,0" stroke-width="1.5"/>`)},
+  'Mont Blanc Ale': {vb: '0 0 120 90', c: '#7a4a2a', f: id => oval(id, 'KANAZAWA CRAFT · NOTO CHESTNUT', 'モンブランエール', `<path d="M42,58 C42,38 78,38 78,58 C78,68 70,70 60,70 C50,70 42,68 42,58Z" stroke-width="2"/><path d="M52,40 l3,-6 l3,5 l3,-6 l3,6 l3,-5 l3,6" stroke-width="1.5"/><path d="M60,46 V68 M50,50 C50,58 52,64 56,68 M70,50 C70,58 68,64 64,68" stroke-width="1.1"/><path d="M28,70 h64" stroke-width="1.3"/>`)},
+  'Doris’ Jaguar': {vb: '0 0 100 100', c: '#2a7a6a', f: () => rsq(`<path d="M30,42 L34,24 L45,34 H55 L66,24 L70,42 C74,58 64,72 50,72 C36,72 26,58 30,42Z" stroke-width="2"/><path d="M39,46 l6,2 M61,46 l-6,2" stroke-width="2"/><circle cx="41" cy="49" r="1.8" fill="currentColor"/><circle cx="59" cy="49" r="1.8" fill="currentColor"/><path d="M45,56 h10 l-5,6z" fill="currentColor"/><path d="M50,62 v3 M44,67 q6,4 6,-2 q0,6 6,2" stroke-width="1.5"/><circle cx="40" cy="38" r="1.5" fill="currentColor"/><circle cx="50" cy="36" r="1.5" fill="currentColor"/><circle cx="60" cy="38" r="1.5" fill="currentColor"/><path d="M26,58 h-8 M26,64 l-7,3 M74,58 h8 M74,64 l7,3" stroke-width="1.1"/>${txt(50, 86, 'WORLD BEER CUP GOLD', 5.6)}`)},
+  'Yona Yona Ale': {vb: '0 0 100 100', c: '#2d3f87', f: id => circ(id, 'YONA YONA ALE', 'よなよなエール', 8.2, `<path d="M36,28 a8,8 0 1 0 9,11 a6.5,6.5 0 1 1 -9,-11Z" fill="currentColor"/><path d="M62,30 l1.5,3.4 3.5,.3 -2.7,2.3 .9,3.5 -3.2,-1.9 -3.2,1.9 .9,-3.5 -2.7,-2.3 3.5,-.3z" stroke-width="1" fill="currentColor"/><rect x="39" y="49" width="20" height="24" rx="2" stroke-width="2"/><path d="M59,53 h6 v14 h-6" stroke-width="2"/><path d="M39,49 q5,-9 10,-2 q5,-7 10,2" stroke-width="1.8"/><path d="M44,56 v12 M50,56 v12" stroke-width="1"/>`)},
+  'Shiga Kōgen House IPA': {vb: '0 0 100 100', c: '#4a5d6e', f: id => circ(id, 'SHIGA KŌGEN', '志賀高原ビール', 8.2, `<circle cx="36" cy="47" r="4.5" stroke-width="1.6"/><circle cx="64" cy="47" r="4.5" stroke-width="1.6"/><path d="M37,40 C40,30 60,30 63,40 C66,52 60,62 50,62 C40,62 34,52 37,40Z" stroke-width="2"/><path d="M42,47 q8,-9 16,0 q0,11 -8,13 q-8,-2 -8,-13Z" stroke-width="1.2"/><circle cx="46" cy="48" r="1.4" fill="currentColor"/><circle cx="54" cy="48" r="1.4" fill="currentColor"/><path d="M48,53 h4 M46,57 q4,2 8,0" stroke-width="1.2"/><path d="M32,66 q4,-4 9,0 t9,0 t9,0 t9,0" stroke-width="1.6"/><path d="M42,26 q-3,-4 0,-7 M58,26 q-3,-4 0,-7" stroke-width="1.2"/>`)},
+  'Baird Beer': {vb: '0 0 120 90', c: '#2b6a9a', f: id => oval(id, 'NUMAZU · SURUGA BAY', 'ベアードビール', `<path d="M30,64 L52,31 H68 L90,64" stroke-width="2"/><path d="M50,36 l4,4 l5,-3 l5,3 l5,-4 M44,46 l5,-2 M76,46 l-5,-2" stroke-width="1.4"/><circle cx="92" cy="28" r="5" fill="currentColor" stroke="none"/><path d="M26,68 q5,-3.5 10,0 t10,0 t10,0 t10,0 t10,0 t10,0 t10,0" stroke-width="1.5"/>`)},
+  'Yebisu': {vb: '0 0 100 100', c: '#c8321e', f: () => rsq(`<path d="M35,31 C36,15 48,11 62,14 C58,20 60,26 67,31Z" fill="currentColor" stroke-width="1"/><circle cx="50" cy="43" r="15" stroke-width="1.8"/><path d="M40,42 q3,-3.4 6,0 M54,42 q3,-3.4 6,0 M43,50 q7,6.5 14,0" stroke-width="1.7"/><path d="M38,52 C42,70 58,70 62,52" stroke-width="1.5"/><path d="M45,60 l-1,4 M50,62 v4 M55,60 l1,4" stroke-width="1.1"/><path d="M30,72 C36,64 56,64 66,72 C56,80 36,80 30,72Z M66,72 l10,-7 v14z" stroke-width="1.6"/><circle cx="39" cy="71" r="1.4" fill="currentColor" stroke="none"/><path d="M46,66 q4,-4 8,0" stroke-width="1"/>${txt(50, 88, 'ヱビスビール', 7.5)}`)},
+  'Coedo Beniaka': {vb: '0 0 60 130', c: '#2b2b36', f: () => banner(`<g transform="translate(3,3) scale(.9)"><path d="M30,12 V22" stroke-width="2"/><path d="M22,32 L30,22 L38,32Z" fill="currentColor"/><rect x="25" y="32" width="10" height="10"/><path d="M28.5,35 a1.5,1.5 0 0 1 3,0 v4" stroke-width="1"/><path d="M17,52 L30,42 L43,52Z" fill="currentColor"/><rect x="21" y="52" width="18" height="12"/><path d="M25,56 h10" stroke-width="1"/><path d="M12,76 L30,64 L48,76Z" fill="currentColor"/><rect x="17" y="76" width="26" height="22"/><path d="M25,80 v14 M35,80 v14 M17,87 h26" stroke-width="1.2"/><path d="M8,98 h44" stroke-width="2"/></g>${vText(30, 108, 12, '川越', 11)}`)},
+  'Hitachino Nest White Ale': {vb: '0 0 100 100', c: '#8a5a2a', f: () => scal(`<ellipse cx="50" cy="52" rx="17" ry="21" stroke-width="2"/><path d="M36,34 l-3,-9 l9,5 M64,34 l3,-9 l-9,5" stroke-width="1.8"/><circle cx="42" cy="46" r="6" stroke-width="1.6"/><circle cx="58" cy="46" r="6" stroke-width="1.6"/><circle cx="42" cy="46" r="2" fill="currentColor"/><circle cx="58" cy="46" r="2" fill="currentColor"/><path d="M47,52 L50,58 L53,52Z" fill="currentColor"/><path d="M39,64 q3,3 6,0 q3,3 6,0 q3,3 6,0 M42,70 q3,3 6,0 q3,3 6,0" stroke-width="1.3"/><path d="M26,78 H74 M45,73 v5 M55,73 v5" stroke-width="1.8"/>`)},
+  'Kirin Ichiban Shibori': {vb: '0 0 100 100', c: '#b3402a', f: id => circ(id, 'YOKOHAMA · KIRIN', '一番搾り', 8.4, `<circle cx="50" cy="45" r="16" stroke-width="2"/><circle cx="50" cy="45" r="3" fill="currentColor"/><path d="M50,29 V61 M34,45 H66 M38.7,33.7 L61.3,56.3 M61.3,33.7 L38.7,56.3" stroke-width="1.1"/><path d="M50,45 L38,76 M50,45 L62,76 M33,76 H67" stroke-width="2"/><circle cx="50" cy="29" r="1.6" fill="currentColor"/><circle cx="66" cy="45" r="1.6" fill="currentColor"/><circle cx="50" cy="61" r="1.6" fill="currentColor"/><circle cx="34" cy="45" r="1.6" fill="currentColor"/>`)},
+  'Spring Valley Brewery': {vb: '0 0 100 100', c: '#9a3a22', f: () => rsq(`<path d="M22,48 L32,34 H68 L78,48Z" stroke-width="1.8"/><rect x="24" y="48" width="52" height="26" stroke-width="2"/><path d="M60,34 V26 h6 v8" stroke-width="1.6"/>${[30, 44, 58].map(x => `<path d="M${x},68 V58 a5,5 0 0 1 10,0 V68" stroke-width="1.4"/>`).join('')}<path d="M24,54 h52 M20,74 h60" stroke-width="1.1"/>${txt(50, 87, 'YOKOHAMA 赤レンガ', 6.6)}`)},
+  'Asahi Super Dry': {vb: '0 0 100 100', c: '#b8860b', f: id => circ(id, 'SUPER DRY', 'アサヒスーパードライ', 8, `<path d="M34,64 A18,18 0 0 1 66,64 M28,60 l-5,-3 M72,60 l5,-3 M50,36 v-6" stroke-width="1.5"/><path d="M39,34 H61 L57,72 Q50,76 43,72Z" stroke-width="2"/><path d="M38,34 q4,-8 8,-2 q5,-7 9,-1 q5,-3 7,3" stroke-width="1.8"/><circle cx="46" cy="52" r="1.6"/><circle cx="53" cy="46" r="1.3"/><circle cx="51" cy="60" r="1.5"/>`)},
+  'Suntory Premium Malt’s': {vb: '0 0 100 100', c: '#6a3f8c', f: () => rsq(`<path d="M27,62 L27,38 L38,50 L50,32 L62,50 L73,38 L73,62Z" stroke-width="2.2"/><path d="M27,69 H73" stroke-width="2.4"/><circle cx="27" cy="35" r="2.6" fill="currentColor"/><circle cx="50" cy="29" r="2.6" fill="currentColor"/><circle cx="73" cy="35" r="2.6" fill="currentColor"/><circle cx="50" cy="54" r="3" stroke-width="1.4"/>${txt(50, 86, 'プレモル', 8)}`)},
+  'Kirin Fuyu Monogatari': {vb: '0 0 100 100', c: '#2f7da0', f: id => circ(id, 'WINTER STORY', '冬物語', 8.4, `<g stroke-width="1.8">${[0, 60, 120].map(a => `<g transform="rotate(${a} 50 50)"><path d="M50,27 V73 M50,35 l-6,-5 M50,35 l6,-5 M50,65 l-6,5 M50,65 l6,5 M50,44 l-4,-3 M50,44 l4,-3 M50,56 l-4,3 M50,56 l4,3"/></g>`).join('')}</g>`)}
+};
+// Where each beer is, in the app: n = what it is, w = where to get it, q = a map search.
+const BEER = {
+  JP01: [
+    {d: 'Sapporo Classic', jp: 'サッポロクラシック', t: 'Sapporo', n: 'Sold only in Hokkaidō. A clean, easy lager and the local default on every menu.', w: 'Konbini, supermarkets and izakaya all over Hokkaidō. The Sapporo Beer Museum has a tasting set.', q: 'Sapporo Beer Museum'},
+    {d: 'Sorachi 1984', jp: 'ソラチ1984', t: 'Sapporo', n: 'Lemony, herbal lager made with Sorachi Ace, a hop Sapporo bred in Hokkaidō.', w: 'Cans are sold nationwide, 350 ml, about ¥280. On tap at BEER STAND SORACHI in New Chitose Airport (domestic 2F, ANA side, before security, 10:00 to 20:00, cashless, may close around New Year). In Tokyo, some Matsuo Jingisukan branches (Ginza, Akasaka, Shinjuku, Akihabara); call first.', q: 'Beer Stand Sorachi New Chitose Airport'},
+    {d: 'Kaitakushi Beer', jp: '開拓使麦酒', t: 'Sapporo', n: 'A retro recipe from the brewery’s 1876 start.', w: 'Mostly at the Sapporo Beer Museum and the Sapporo Beer Garden next to it.', q: 'Sapporo Beer Garden'},
+    {d: 'Ryūhyō Draft', jp: '流氷ドラフト', t: 'Abashiri', n: 'Blue beer made to look like the Okhotsk drift ice. Made by Abashiri Beer; the ice is out in winter.', w: 'Restaurants and souvenir shops in Abashiri. Ask for ryūhyō.', q: 'Abashiri Beer'}],
+  JP26: [
+    {d: 'Kyoto Brewing Company', jp: '京都醸造', t: 'Kyōto', n: 'Belgian styles and dark beers, poured in a taproom in a former lumber yard. Try Ichigo Ichie.', w: 'The brewery taproom in Kyōto.', q: 'Kyoto Brewing Company taproom'},
+    {d: 'Kyoto Beer Lab', jp: '京都ビアラボ', t: 'Kyōto', n: 'Brews with tea from a nearby farm: the Hojicha Roasted Tea Stout and the Green Tea Pale Ale.', w: 'Its own bar, eight taps and a kitchen.', q: 'Kyoto Beer Lab'},
+    {d: 'Ichijōji Destroy Angel', jp: '一乗寺ブリュワリー', t: 'Kyōto', n: 'The IPA from Ichijōji Brewery in north Kyoto. The name is a deadly mushroom.', w: 'Ichijōji Brewery in north Kyōto.', q: 'Ichijoji Brewery Kyoto'}],
+  JP27: [
+    {d: 'Minoh Beer', jp: '箕面ビール', t: 'Ōsaka', n: 'Ōsaka’s best known craft brewer. Oatmeal Stout, W-IPA and the yuzu ale are the ones to ask for.', w: 'Craft beer bars in Ōsaka, or the brewery in Minoh, a short train ride north.', q: 'Minoh Beer Osaka'}],
+  JP28: [
+    {d: 'Kobe Beer', jp: '神戸ビール', t: 'Kōbe', n: 'A local Kōbe lager, easy to pair with the beef and the harbour.', w: 'Restaurants and bars in Kōbe.', q: 'Kobe Beer brewery'}],
+  JP17: [
+    {d: 'Yuwaku Yuzu Ale', jp: '湯涌ゆずエール', t: 'Kanazawa', n: 'Oriental Brewing, founded 2016, uses local ingredients. Also the Kaga Bōcha Stout and Noto Salt Saison.', w: 'Oriental Brewing in Kanazawa and craft beer bars around town.', q: 'Oriental Brewing Kanazawa'},
+    {d: 'Mont Blanc Ale', jp: 'モンブランエール', t: 'Kanazawa', n: 'A dark ale from Kanazawa Craft, brewed with Noto chestnut paste. Low bitterness.', w: 'Kanazawa Craft and local bars.', q: 'Kanazawa Craft beer'},
+    {d: 'Doris’ Jaguar', jp: 'ドリスジャガー', t: 'Kanazawa', n: 'Brew Classic’s beer that won gold at the 2023 World Beer Cup.', w: 'Brew Classic taproom in Katamachi, six draft beers.', q: 'Brew Classic Kanazawa Katamachi'}],
+  JP20: [
+    {d: 'Yona Yona Ale', jp: 'よなよなエール', t: 'Nagano', n: 'Nagano’s best known pale ale, from Yo-Ho Brewing. The blue can is in the konbini.', w: 'Konbini and supermarkets, or a Yona Yona Beer Kitchen.', q: 'Yona Yona Beer Works'},
+    {d: 'Shiga Kōgen House IPA', jp: '志賀高原ビール', t: 'Shiga Kōgen', n: 'Brewed in the ski valley by Tamamura Honten. Ask for the House IPA after a day on the snow.', w: 'Restaurants and bars around Shiga Kōgen and Yudanaka.', q: 'Shiga Kogen Beer'}],
+  JP22: [
+    {d: 'Baird Beer', jp: 'ベアードビール', t: 'Atami', n: 'Small-batch American style ales from Numazu, up the coast from Atami. Rising Sun Pale Ale is the classic.', w: 'The Baird taproom in Numazu, or bars in Atami and Tokyo.', q: 'Baird Beer Numazu Fishmarket Taproom'}],
+  JP13: [
+    {d: 'Yebisu', jp: 'ヱビスビール', t: 'Tokyo', n: 'Rich all-malt lager. Ebisu station is named after the beer, not the other way round.', w: 'Everywhere, and the Yebisu brewery taproom at Ebisu Garden Place.', q: 'Yebisu Brewery Tokyo Ebisu Garden Place'},
+    {d: 'Coedo Beniaka', jp: 'コエド紅赤', t: 'Tokyo', n: 'Amber lager made with Kawagoe sweet potato. Brewed just outside Tokyo.', w: 'Bars and shops in Tokyo, or a day trip to Kawagoe.', q: 'COEDO Brewery Kawagoe'},
+    {d: 'Hitachino Nest White Ale', jp: '常陸野ネスト', t: 'Tokyo', n: 'The owl on the label. Spiced wheat ale with orange peel, from Ibaraki.', w: 'Craft beer bars and bottle shops across Tokyo.', q: 'Hitachino Nest Tokyo'}],
+  JP14: [
+    {d: 'Kirin Ichiban Shibori', jp: '一番搾り', t: 'Yokohama', n: 'Kirin began in Yokohama in 1870. First-press, malt-only lager.', w: 'Everywhere. In Yokohama, try the Kirin craft taproom below.', q: 'Spring Valley Brewery Yokohama'},
+    {d: 'Spring Valley Brewery', jp: 'スプリングバレー', t: 'Yokohama', n: 'Kirin’s craft arm, named for that first Yokohama brewery. Try the Jazzberry or the 496.', w: 'Spring Valley Brewery taproom in Yokohama.', q: 'Spring Valley Brewery Yokohama'}],
+  ANY: [
+    {d: 'Asahi Super Dry', jp: 'アサヒスーパードライ', t: 'Anywhere', n: 'The crisp, dry lager that defines Japanese beer. Best from a frosted glass.', w: 'Every konbini, vending machine and izakaya.', q: ''},
+    {d: 'Suntory Premium Malt’s', jp: 'プレミアム・モルツ', t: 'Anywhere', n: 'Soft, creamy head and a fuller malt body. The "Master’s Dream" is the fancier one.', w: 'Konbini, supermarkets and most izakaya.', q: ''},
+    {d: 'Kirin Fuyu Monogatari', jp: '冬物語', t: 'Anywhere', n: 'Kirin’s winter special: rounder and softer, out in the cold months.', w: 'Konbini and supermarkets in winter.', q: ''}]};
+const beerAll = () => Object.entries(BEER).flatMap(([id, l]) => l.map(b => ({id, b}))).map((x, i) => ({...x, no: i + 1}));
+const beerPlaces = () => [...foodPlaces().map(([id, stops]) => [id, FOOD[id].en, [...new Set(stops.map(s => s.name))].join(', ')]).filter(([id]) => BEER[id]), ['ANY', 'Anywhere', 'Konbini, vending machines and every izakaya']];
+const BEER_JP = {JP01: '北海道', JP26: '京都', JP27: '大阪', JP28: '兵庫', JP17: '石川', JP20: '長野', JP22: '静岡', JP13: '東京', JP14: '神奈川', ANY: '全国'};
+const beerCountUpdate = () => { const all = beerAll(); $('#beer-count').textContent = ` ${all.filter(x => trip.beer[x.b.d]).length}/${all.length}`; };
+let beerOpen = null, beerMore = false, beerNew = null;
+function beerStampSVG(name, ghost, seed) {
+  const a = BEER_ART[name], id = 'bs' + seed, [w, h] = a.vb.split(' ').slice(2).map(Number);
+  return `<svg viewBox="${a.vb}" class="bk-art" style="color:${ghost ? '#8a7a62' : a.c}" aria-hidden="true">${ghost ? '' : `<filter id="${id}" x="-6%" y="-6%" width="112%" height="112%"><feTurbulence type="fractalNoise" baseFrequency=".85" numOctaves="2" seed="${seed}" result="g"/><feDisplacementMap in="SourceGraphic" in2="g" scale="1.9" result="d"/><feTurbulence type="fractalNoise" baseFrequency=".028" numOctaves="3" seed="${seed + 7}" result="b"/><feColorMatrix in="b" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  3.6 0 0 0 -.62" result="m"/><feComposite in="d" in2="m" operator="in" result="e"/><feColorMatrix in="g" type="matrix" values="0 0 0 0 0  0 0 0 0 0  0 0 0 0 0  6 0 0 0 -1.05" result="sp"/><feComposite in="e" in2="sp" operator="in"/></filter>`}<g fill="none" stroke="currentColor" stroke-linecap="round" stroke-linejoin="round" font-family="'Shippori Mincho','Hiragino Mincho ProN','Yu Mincho',serif" ${ghost ? 'stroke-dasharray="2 3" opacity=".5"' : `filter="url(#${id})"`}>${a.f(id)}</g></svg>`;
+}
+const BEER_W = {'0 0 100 100': 150, '0 0 120 90': 178, '0 0 60 130': 82, '0 0 90 130': 96};
+function renderBeer() {
+  beerCountUpdate();
+  if (view.page !== 'beer') return;
+  const all = beerAll(), got = all.filter(x => trip.beer[x.b.d]).length;
+  const items = x => { const a = BEER_ART[x.b.d], on = Boolean(trip.beer[x.b.d]), n = x.no, rot = ((n * 37) % 11) - 5, dx = ((n * 53) % 41) - 20, wide = BEER_W[a.vb];
+    return `<button type="button" class="bk-st${on ? ' got' : ''}${beerNew === x.b.d ? ' bk-new' : ''}" data-action="beer-open" data-k="${esc(x.b.d)}" aria-label="${esc(x.b.d)}, ${on ? 'stamped' : 'not stamped yet'}" style="--r:${rot}deg;--dx:${dx}px;--w:${wide}px">${beerStampSVG(x.b.d, !on, n)}<span class="bk-cap">No.${String(n).padStart(2, '0')} ${esc(x.b.d)}</span></button>`; };
+  $('#beer').innerHTML = `<div class="bk-wrap"><div class="bk-head"><h2 lang="ja">麦酒印帳</h2><p>Beers worth a stamp along the way. Tap one for more info, or to stamp it once any of us has drunk it.</p><span class="bk-tally"><b>${got}</b>/${all.length}</span></div>
+    ${beerPlaces().map(([id, name, where]) => `<h3 class="bk-place"><span lang="ja">${BEER_JP[id] || ''}</span> ${esc(name)}${where && where !== name ? ` <small>${esc(where)}</small>` : ''}</h3><div class="bk-field">${all.filter(x => x.id === id).map(items).join('')}</div>`).join('')}
+    <p class="fd-src">Picks from <a href="https://www.japan.travel/en/guide/craft-beer/" target="_blank" rel="noopener">Japan National Tourism Organization</a>, <a href="https://visitkanazawa.jp/en/feature/detail_489.html" target="_blank" rel="noopener">Visit Kanazawa</a> and <a href="https://www.lonelyplanet.com/articles/kyoto-ji-biru-craft-beer" target="_blank" rel="noopener">Lonely Planet</a>. Check opening times before you go.</p></div><div id="bk-sheet"></div>`;
+  beerNew = null; renderBeerSheet();
+}
+function renderBeerSheet() {
+  const host = $('#bk-sheet'); if (!host) return;
+  const x = beerOpen && beerAll().find(y => y.b.d === beerOpen);
+  if (!x) { host.innerHTML = ''; return; }
+  const b = x.b, on = Boolean(trip.beer[b.d]);
+  host.innerHTML = `<div class="bk-back" data-action="beer-close"></div><div class="bk-sheet" role="dialog" aria-modal="true" aria-label="${esc(b.d)}"><div class="bk-sh-top"><div><b>${esc(b.d)}</b><span class="fd-jp" lang="ja">${esc(b.jp)}</span><small>${esc(b.t)} · ${on ? 'stamped ✓' : 'not stamped yet'}</small></div><button type="button" class="bk-x" data-action="beer-close" aria-label="Close">×</button></div>
+    ${beerMore ? `<p class="bk-n">${esc(b.n)}</p><p class="bk-w"><b>Where to get it.</b> ${esc(b.w)}</p>${b.q ? `<a class="bk-map" href="https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(b.q)}" target="_blank" rel="noopener">Find it on the map</a>` : ''}` : ''}
+    <div class="bk-btns">${beerMore ? '' : '<button type="button" data-action="beer-more">More info</button>'}<button type="button" class="${on ? '' : 'pri'}" data-action="beer-stamp" data-k="${esc(b.d)}">${on ? 'Remove stamp' : 'Stamp it'}</button></div></div>`;
+  host.querySelector('.bk-btns button')?.focus();
+}
+beerCountUpdate();
+
 // Ideas, Proposals, Checklist, Apps, Phrases and Food map sit under the Other tab; each has a back bar to the menu.
-const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps', phrases: 'Phrases', food: 'Food map'};
+const SUBPAGES = {ideas: 'Ideas', changes: 'Proposals', checklist: 'Checklist', apps: 'Apps', phrases: 'Phrases', food: 'Food map', beer: 'Beer stamps'};
 const PAGES = ['today', 'plan', 'budget', 'other', ...Object.keys(SUBPAGES)];
 function setPage(page) {
   if (!PAGES.includes(page)) page = 'plan';
@@ -3011,6 +3157,7 @@ function setPage(page) {
   if (page === 'apps') return renderApps();
   if (page === 'phrases') return renderPhrases();
   if (page === 'food') return renderFood();
+  if (page === 'beer') return renderBeer();
   if (page === 'today') return renderToday();
   if (page === 'ideas') return renderIdeas();
   if (page === 'checklist') return renderChecklist();
@@ -3694,7 +3841,7 @@ function renderToday() {
     ${spend}</div>`;
   FILES.refresh();
 }
-function renderAll() { renderFood(); renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
+function renderAll() { renderFood(); renderBeer(); renderHeader(); renderStops(); renderProposals(); renderMap(); renderPlayback(); renderToday(); renderIdeas(); renderChecklist(); renderBudget(); }
 const byId = id => trip.stops.find(s => s.id === id);
 
 const ACTIONS = {
@@ -3745,6 +3892,10 @@ const ACTIONS = {
       cat: {flight: 'flights', train: 'transport', stay: 'stay', activity: 'activity'}[b.kind] || 'other', split: 'all', date: (b.dates || [])[0] || '', notes: b.ref ? `Ref ${b.ref}` : ''});
   },
   'food-eat': d => { const w = {...trip.food[d.k]}; w[d.n] = !w[d.n]; if (!w[d.n]) delete w[d.n]; if (Object.keys(w).length) trip.food[d.k] = w; else delete trip.food[d.k]; const top = $('#food').scrollTop; save(); renderFood(); $('#food').scrollTop = top; },
+  'beer-open': d => { beerOpen = d.k; beerMore = false; renderBeerSheet(); },
+  'beer-close': () => { beerOpen = null; renderBeerSheet(); },
+  'beer-more': () => { beerMore = true; renderBeerSheet(); },
+  'beer-stamp': d => { if (trip.beer[d.k]) delete trip.beer[d.k]; else { trip.beer[d.k] = true; beerNew = d.k; } beerOpen = null; const top = $('#beer').scrollTop; save(); renderBeer(); $('#beer').scrollTop = top; },
   'ck-person': d => { const c = trip.checklist.find(x => x.id === d.id); c.by = {...c.by, [d.n]: !c.by?.[d.n]}; c.done = trip.budget.travellers.every(n => c.by[n]); save(); renderChecklist(); },
   'ck-toggle': d => { const c = trip.checklist.find(x => x.id === d.id); c.done = !c.done; save(); renderChecklist(); },
   'ck-delete': d => { const c = trip.checklist.find(x => x.id === d.id); undoable(`Removed ${c.text || 'item'}.`, () => { trip.checklist = trip.checklist.filter(x => x !== c); }); },
@@ -3833,7 +3984,7 @@ if (new URLSearchParams(location.hash.slice(1)).has('install')) {
 ACTIONS.menu = () => setMenu(!$('header').classList.contains('menu-open'));
 function setMenu(open) { $('header').classList.toggle('menu-open', open); $('#menu-btn').setAttribute('aria-expanded', open); }
 document.addEventListener('click', e => { if (!e.target.closest('#menu-btn') && $('header').classList.contains('menu-open')) setMenu(false); }, true);
-document.addEventListener('keydown', e => { if (e.key === 'Escape') setMenu(false); });
+document.addEventListener('keydown', e => { if (e.key === 'Escape') { setMenu(false); if (beerOpen) { beerOpen = null; renderBeerSheet(); } } });
 document.addEventListener('click', e => {
   const el = e.target.closest('[data-action]');
   if (!el || el.tagName === 'SELECT') return;

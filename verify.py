@@ -370,8 +370,8 @@ with sync_playwright() as p:
     tabs = [b.inner_text().split("\n")[0].strip() for b in pg.locator(".tabs button").all()]
     check("tab bar is Today, Plan, Budget, Other", tabs == ["Today", "Plan", "Budget", "Other"], str(tabs))
     pg.click("[data-action=page][data-v=other]"); pg.wait_for_timeout(150)
-    check("Other shows Ideas, Proposals, Checklist, Apps, Phrases and Food map", pg.locator("#other .ot-row").count() == 6)
-    for v, title in [("ideas", "Ideas"), ("changes", "Proposals"), ("checklist", "Checklist"), ("apps", "Apps"), ("phrases", "Phrases"), ("food", "Food map")]:
+    check("Other shows Ideas, Proposals, Checklist, Apps, Phrases, Food map and Beer stamps", pg.locator("#other .ot-row").count() == 7)
+    for v, title in [("ideas", "Ideas"), ("changes", "Proposals"), ("checklist", "Checklist"), ("apps", "Apps"), ("phrases", "Phrases"), ("food", "Food map"), ("beer", "Beer stamps")]:
         pg.click("[data-action=page][data-v=other]"); pg.click(f"#other [data-v={v}]"); pg.wait_for_timeout(150)
         ok = pg.locator("#subbar").is_visible() and pg.locator("#subbar-title").inner_text() == title and pg.locator("[data-action=page][data-v=other]").first.get_attribute("aria-pressed") == "true"
         pg.click("#subbar button"); pg.wait_for_timeout(100)
@@ -390,6 +390,18 @@ with sync_playwright() as p:
     check("ticking a dish fills it in for that person and is kept in the shared plan", pg.locator(".fd-card.got").count() == 1 and pg.evaluate("Object.values(trip.food)[0].Vid && Object.values(trip.food)[0].Sam && !Object.values(trip.food)[0].Miguel") and "2/" not in "" and pg.locator("#food-count").inner_text().strip().startswith("1/"))
     pg.locator(".fd-eat button", has_text="Vid").first.click(); pg.locator(".fd-eat button", has_text="Sam").first.click(); pg.wait_for_timeout(100)
     check("unticking everyone empties the dish again", pg.locator(".fd-card.got").count() == 0 and pg.evaluate("Object.keys(trip.food).length") == 0)
+    pg.click("#subbar button");
+    pg.click("#other [data-v=beer]"); pg.wait_for_timeout(200)
+    check("Beer stamp book is one scrolling page with a stamp for every beer", pg.locator(".bk-st").count() >= 8 and pg.locator(".bk-st .bk-art").count() == pg.locator(".bk-st").count() and pg.locator(".bk-st", has_text="Sorachi 1984").count() == 1)
+    pg.locator(".bk-st", has_text="Sorachi 1984").click(); pg.wait_for_timeout(100)
+    check("tapping a stamp offers More info and Stamp it", pg.locator(".bk-sheet").is_visible() and pg.locator(".bk-btns button").count() == 2)
+    pg.locator("[data-action=beer-more]").click(); pg.wait_for_timeout(100)
+    check("More info says where to get it and links to a map", "Where to get it" in pg.locator(".bk-sheet").inner_text() and pg.locator(".bk-map").count() == 1)
+    pg.locator("[data-action=beer-stamp]").click(); pg.wait_for_timeout(150)
+    check("stamping marks it for everyone and is kept in the shared plan", pg.locator(".bk-st.got").count() == 1 and pg.evaluate("trip.beer['Sorachi 1984'] === true") and pg.locator("#beer-count").inner_text().strip().startswith("1/"))
+    pg.locator(".bk-st.got").click(); pg.locator("[data-action=beer-stamp]").click(); pg.wait_for_timeout(100)
+    check("removing the stamp empties it again", pg.locator(".bk-st.got").count() == 0 and pg.evaluate("Object.keys(trip.beer).length") == 0)
+    pg.click("#subbar button")
     pg.click("#subbar button"); pg.click("#other [data-v=apps]"); pg.wait_for_timeout(150)
     sw_src = (HERE / "sw.js").read_text()
     icons = pg.evaluate("[...APPS, ...APP_ALTS.flatMap(g => g.list)].map(a => a.ic).filter(Boolean)")
