@@ -3647,6 +3647,20 @@ function clocksHTML() {
   return `<div class="td-clocks" id="td-clocks" role="group" aria-label="Local times">${CLOCKS.map(([n, z]) => `<div class="td-clk"><span>${n}</span><b>${f(z, {hour: '2-digit', minute: '2-digit', hour12: false})}</b><small>${day(z)}</small></div>`).join('')}</div>`;
 }
 setInterval(() => { const el = $('#td-clocks'); if (el && view.page === 'today' && !document.hidden) el.outerHTML = clocksHTML(); }, 15000);
+// Hand-written day briefs, shown on Today for the date they match. Offline: they live in the page, not the shared plan.
+const DAY_BRIEFS = {
+  '2026-12-28': {title: 'New Chitose to the hotel', rows: [
+    ['🚆', 'Airport to Sapporo', 'JR Rapid Airport from New Chitose Airport station, about 37 min, roughly every 15 min. Land 19:10, so with bags expect a train around 20:00 to 20:15 and Sapporo Station at about 20:45.'],
+    ['🍺', 'Optional beer stop at Odori', 'Tap Room BEER KOTAN, 3F Parade Building, Minami 2-jo Nishi 3, 2 min from Odori Station. Mondays 17:00 to 23:00, last drink order 22:30 (from Gurunavi, year-end hours not confirmed; call 050-5494-3382). The station bar BEER STAND SORACHI closed on 31 Aug 2026.'],
+    ['🚇', 'Sapporo to the hotel by subway', 'Namboku line to Odori (1 stop), change to the Tozai line for Bus Center-mae (1 stop east).'],
+    ['🚶', 'Walk to the hotel', 'About 5 min from Bus Center-mae to plat hostel keikyu sapporo ichiba, Minami 3-jo Higashi 2-18. Check-in is open until 22:30, so leave the bar by about 21:45.']],
+    maps: 'https://www.google.com/maps/dir/?api=1&origin=New+Chitose+Airport&destination=plat+hostel+keikyu+sapporo+ichiba&travelmode=transit'},
+};
+function dayBriefHTML(iso) {
+  const B = DAY_BRIEFS[iso]; if (!B) return '';
+  return `<div class="td-sec"><h3>${esc(B.title)}</h3><div class="td-card">${B.rows.map(([i, t, d]) => `<div><div class="td-title">${i} ${esc(t)}</div><p class="td-note">${esc(d)}</p></div>`).join('')}
+    <div class="td-links"><a href="${esc(B.maps)}" target="_blank" rel="noopener">Transit directions</a></div></div></div>`;
+}
 function renderToday() {
   if (view.page !== 'today') return;
   const T = tripToday(), el = $('#today'), spend = '<button class="td-spend" data-action="today-spend">+ ¥ Add expense</button>';
@@ -3670,6 +3684,7 @@ function renderToday() {
     <div><p class="td-date">${esc(T.date.toLocaleDateString(undefined, {weekday: 'long', day: 'numeric', month: 'long'}))} · Day ${Math.min(T.d, T.total)} of ${T.total} · ${dayLine}</p>
       <h2 class="td-stop">${esc(s.name)}</h2><p class="td-region">${esc(s.region)}</p></div>
     ${clocksHTML()}
+    ${dayBriefHTML(iso)}
     ${legs ? `<div class="td-sec"><h3>Getting there today</h3>${legs}</div>` : ''}
     ${info.last ? '' : `<div class="td-sec"><h3>Tonight</h3>${stayCard(s, iso)}</div>`}
     ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${bkDayLine(b, iso)}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}${b.fileId ? `<div class="td-links"><button data-action="bk-open" data-id="${b.id}">Open PDF</button></div>` : ''}</div>`).join('')}</div>` : ''}
