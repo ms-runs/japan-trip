@@ -3781,6 +3781,18 @@ function bookingsListHTML(iso) {
     : (past.length ? `<details class="td-bk-earlier"><summary>Earlier, ${past.length}</summary>${past.map(row).join('')}</details>` : '') + rest.map(row).join('');
   return `<div class="td-sec" id="td-bookings"><div class="td-bk-head"><h3>All bookings${list.length ? `, ${list.length}` : ''}</h3><button data-action="bk-new">Add a booking</button></div><div class="td-bk">${body}</div></div>`;
 }
+// The stops still ahead: when we arrive, how many nights, and whether a stay is booked for them.
+function nextStaysHTML(fromI) {
+  const rows = trip.stops.map((s, i) => ({s, i})).filter(({s, i}) => i > fromI && s.nights > 0);
+  if (!rows.length) return '';
+  const body = rows.map(({s, i}) => {
+    const a = dateAt(nightsBefore(i)), iso = ymd(a), out = dateAt(nightsBefore(i) + s.nights);
+    const b = trip.bookings.find(x => x.kind === 'stay' && (x.attach === `stop:${s.id}` || (x.dates[0] && x.dates[0] <= iso && iso < (x.dates[1] || '9999'))));
+    const status = b ? `<span class="td-bk-file ok">${FILE_OK}Booked: ${esc(b.title)}</span>${b.ref ? ` ${refBtn('Booking ref', b.ref)}` : ''}` : '<span class="td-bk-file">Not booked yet</span>';
+    return `<div class="td-card"><div class="td-title">🏨 ${esc(s.name)}</div><div class="td-line">${esc(fmt(a))} to ${esc(fmt(out))} · ${s.nights} night${s.nights === 1 ? '' : 's'}</div>${status}</div>`;
+  }).join('');
+  return `<div class="td-sec"><h3>Next stays</h3>${body}</div>`;
+}
 function stayCard(s, iso) {
   const stays = trip.bookings.filter(b => b.kind === 'stay' && (b.attach === `stop:${s.id}` || (b.dates[0] && b.dates[0] <= iso && iso < (b.dates[1] || '9999'))));
   if (!stays.length) return `<p class="td-empty">No stay booked in ${esc(s.name)} yet.</p>`;
@@ -3841,6 +3853,7 @@ function renderToday() {
     ${dated.length ? `<div class="td-sec"><h3>Booked for today</h3>${dated.map(b => `<div class="td-card"><div class="td-title">${(BK_KINDS[b.kind] || BK_KINDS.other).icon} ${esc(b.title)}</div><div class="td-line">${bkDayLine(b, iso)}</div>${noteHTML(b)}${refBtn('Booking ref', b.ref)}${b.fileId ? `<div class="td-links"><button data-action="bk-open" data-id="${b.id}">Open PDF</button></div>` : ''}</div>`).join('')}</div>` : ''}
     <div class="td-sec"><h3>Phrase of the day</h3>${phraseCard(phraseOfDay(T.d - 1))}</div>
     <details class="td-next"><summary>Tomorrow</summary>${tomHTML}</details>
+    ${nextStaysHTML(info.i)}
     ${bookingsListHTML(iso)}
     ${spend}</div>`;
   FILES.refresh();
